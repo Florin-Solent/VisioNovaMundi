@@ -9,6 +9,7 @@ import { createServer } from 'node:http';
 import { checkTarget, production } from './check-target.mjs';
 import { isCloudflareAnalyticsBeacon, selfTestQaExceptions } from './qa-exceptions.mjs';
 import { inspectJourneyAssets } from './journey-media-check.mjs';
+import { runContrastStateChecks } from './contrast-state-check.mjs';
 
 // Reuse the existing external QA runtime; do not change package dependencies.
 const playwrightVersion = '1.64.0-alpha-1790635538000';
@@ -396,6 +397,8 @@ async function qa(base, chromium) {
       } catch (error) { report.failures.push({ label, error: error.message, browserErrors: errors }); console.error(`FAIL ${label}: ${error.message}`); }
       finally { report.analyticsBeaconsAnswered += analyticsBeacons; await context.close(); }
     }
+    try { report.contrastStates = await runContrastStateChecks(base, browser); }
+    catch (error) { report.contrastStates = error.report; throw error; }
     const imageManifest = JSON.parse(await readFile('src/data/journey-image-variants.json', 'utf8'));
     const imageBytes = new Map(Object.values(imageManifest).flatMap(image => image.variants.map(variant => [new URL(variant.src, base).href, variant.bytes])));
     report.journeyImagePerformance = [];

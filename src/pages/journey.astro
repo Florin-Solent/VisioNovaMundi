@@ -746,7 +746,7 @@ body:has(.film) main#main-content{transform:none!important;}
 .ts-regions{margin:0;}
 .ts-pause{margin-left:auto;min-height:36px;padding:0 14px;border:1px solid #ffffff40;border-radius:999px;background:transparent;color:#e3eef0;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;}
 .ts-pause:hover{border-color:#ffffffa0;}
-.film-motion .ts-kicker,.film-motion:not(.film-split) .title-sequence h1 > span,.film-motion .ts-lines span,.film-motion .ts-actions{opacity:0;animation:ts-rise 1.25s cubic-bezier(.2,.7,.2,1) forwards;}
+.film-motion .ts-kicker,.film-motion:not(.film-split) .title-sequence h1 > span,.film-motion .ts-lines span,.film-motion .ts-actions{opacity:1;animation:ts-rise 1.25s cubic-bezier(.2,.7,.2,1) both;}
 .film-motion .ts-kicker{animation-delay:.2s;}
 .film-motion .title-sequence h1 > span:first-child{animation-delay:.45s;}
 .film-motion .title-sequence h1 > span+span{animation-delay:.75s;}
@@ -754,7 +754,7 @@ body:has(.film) main#main-content{transform:none!important;}
 .film-motion .ts-lines span:nth-child(2){animation-delay:1.85s;}
 .film-motion .ts-lines span:nth-child(3){animation-delay:2.35s;}
 .film-motion .ts-actions{animation-delay:2.9s;}
-@keyframes ts-rise{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes ts-rise{from{transform:translateY(22px)}to{transform:none}}
 
 /* ---------- Prologue ---------- */
 .prologue{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(220px,.75fr);align-items:center;gap:clamp(36px,7vw,120px);max-width:1180px;margin:0 auto;padding:clamp(80px,14vh,160px) var(--gutter);}

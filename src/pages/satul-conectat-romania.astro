@@ -812,6 +812,10 @@ const romaniaResponses = [
     .learning-section :is(.learner-node, .learning-hub, .learning-copy-card) { background: #fff !important; }
     .learning-section :is(.section-heading, .learner-node, .learning-hub, .learning-copy-card) :is(h2, h3, h4, p, span, strong, small, time, .eyebrow) { color: #0b1220 !important; }
 
+    /* Keep readable copy fully opaque during the shared section entrance. */
+    .sc-section.learning-section.vnm-reveal { opacity: 1; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--vnm-reveal-delay, 0ms); }
+    .sc-section.learning-section.vnm-reveal.is-visible { opacity: 1; }
+
     @media (max-width: 380px) {
       .sc-hero { padding-right: 15px; padding-left: 15px; }
       .sc-hero h1 { font-size: 32px; }

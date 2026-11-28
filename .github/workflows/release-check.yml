@@ -78,6 +78,16 @@ jobs:
           VNM_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           VNM_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node scripts/journey-preview-url.mjs
+      - name: Verify contrast through cold loads and animation states on exact hosted preview
+        if: steps.journey-preview.outputs.required == 'true'
+        env:
+          VNM_PREVIEW_COMMIT: ${{ steps.journey-preview.outputs.commit }}
+          VNM_PREVIEW_DEPLOYMENT_ID: ${{ steps.journey-preview.outputs.deployment_id }}
+        run: >-
+          node scripts/contrast-state-check.mjs
+          --url "${{ steps.journey-preview.outputs.url }}"
+          --commit "$VNM_PREVIEW_COMMIT"
+          --deployment-id "$VNM_PREVIEW_DEPLOYMENT_ID"
       - name: Verify hosted Journey interface, media playback and recovery
         if: steps.journey-preview.outputs.required == 'true'
         run: >-
