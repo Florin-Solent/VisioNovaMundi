@@ -20,9 +20,11 @@ if (eventName === 'pull_request') {
     .split(/\r?\n/).filter(Boolean);
   const protectedJourneyPaths = [
     /^src\/pages\/journey\.astro$/,
+    /^src\/pages\/(?:satul-conectat-romania|timeline)\.astro$/,
+    /^src\/layouts\/BaseLayout\.astro$/,
     /^src\/data\/journey-(?:map|image-variants)\.json$/,
     /^public\/(?:images|media)\/journey\//,
-    /^scripts\/(?:journey-media-check|journey-preview-url|release-check|release-mode)\.mjs$/,
+    /^scripts\/(?:contrast-state-check|journey-media-check|journey-preview-url|release-check|release-mode)\.mjs$/,
     /^\.github\/workflows\/release-check\.yml$/,
     /^package(?:-lock)?\.json$/,
   ];

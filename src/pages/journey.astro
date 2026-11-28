@@ -1059,13 +1059,14 @@ body:has(.film) main#main-content{transform:none!important;}
 .split{display:inline;}
 .split .word{display:inline-block;white-space:nowrap;}
 .split .char{display:inline-block;}
-.film-split .title-sequence h1 .char{opacity:0;transform:translateY(.42em) rotateX(-75deg);filter:blur(10px);transform-origin:50% 100%;animation:char-in 1.1s cubic-bezier(.16,.84,.24,1) var(--d) forwards;}
+.film-split .title-sequence h1 .char{opacity:1;transform:translateY(.42em);filter:none;animation:char-rise 1.1s cubic-bezier(.16,.84,.24,1) var(--d) both;}
 .film-split .scene-place .char,.film-split .finale-line .char,.film-split .route-head h2 .char,.film-split .motion-head h2 .char,.film-split .vision h2 .char{opacity:0;transform:translateY(.5em);filter:blur(8px);}
 .film-split .is-in-view .scene-place .char,.film-split .is-playing .finale-line .char,.film-split .route-head.is-in-view h2 .char,.film-split .motion-head.is-in-view h2 .char,.film-split .vision-inner.is-in-view h2 .char{animation:char-in .9s cubic-bezier(.16,.84,.24,1) var(--d) forwards;}
 .film-split .finale.is-playing .finale-line:nth-of-type(3) .char{animation-delay:calc(var(--d) + .7s);}
 .film-split .finale.is-playing .finale-line:nth-of-type(4) .char{animation-delay:calc(var(--d) + 1.4s);}
 .film-split .finale.is-playing .finale-line--last .char{animation-delay:calc(var(--d) + 2.3s);}
 @keyframes char-in{to{opacity:1;transform:none;filter:none}}
+@keyframes char-rise{to{transform:none}}
 .film-split .scene.cinematic-ready .scene-copy{transform:none;}
 
 /* Coordinates */

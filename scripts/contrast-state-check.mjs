@@ -70,10 +70,12 @@ export async function runContrastStateChecks(base, browser) {
       await page.addScriptTag({ path: axePath });
       const visibleState = await page.evaluate(progress => {
         const root = document.querySelector('.title-sequence');
-        const targets = [...root.querySelectorAll('.ts-kicker, h1 > span, .ts-lines span, .ts-actions')];
+        const targets = [...root.querySelectorAll('.ts-kicker, h1 > span, h1 .char, .ts-lines span, .ts-actions')];
+        const headlineChars = targets.filter(element => element.matches('h1 .char'));
+        if (!headlineChars.length) throw new Error('Missing split-letter Journey headline for animation-state QA');
         for (const element of targets) {
           for (const animation of element.getAnimations()) {
-            if (animation.animationName !== 'ts-rise') continue;
+            if (!['ts-rise', 'char-rise', 'char-in'].includes(animation.animationName)) continue;
             const timing = animation.effect.getTiming();
             animation.pause();
             animation.currentTime = Number(timing.delay || 0) + Number(timing.duration) * progress;
@@ -87,13 +89,16 @@ export async function runContrastStateChecks(base, browser) {
         return targets.map(element => ({
           selector: element.className || element.tagName.toLowerCase(),
           opacity: effectiveOpacity(element),
-          animations: element.getAnimations().filter(animation => animation.animationName === 'ts-rise').map(animation => ({ progress: animation.effect.getComputedTiming().progress, currentTime: animation.currentTime })),
+          filter: getComputedStyle(element).filter,
+          animations: element.getAnimations().filter(animation => ['ts-rise', 'char-rise', 'char-in'].includes(animation.animationName)).map(animation => ({ name: animation.animationName, progress: animation.effect.getComputedTiming().progress, currentTime: animation.currentTime })),
         }));
       }, phase);
       const axe = await scanContrast(page, '.title-sequence', label);
       const lowOpacity = visibleState.filter(item => item.opacity > 0 && item.opacity < 0.99);
+      const blurredText = visibleState.filter(item => item.selector === 'char' && item.filter !== 'none');
       report.checks.push({ label, viewport: '390x844', state: visibleState, ...axe });
       if (lowOpacity.length) report.failures.push({ label, error: `Visible semantic opening text is composited below full contrast opacity: ${JSON.stringify(lowOpacity)}` });
+      if (blurredText.length) report.failures.push({ label, error: `Visible split-letter headline remains blurred during its reveal: ${JSON.stringify(blurredText)}` });
       if (axe.violations.length) report.failures.push({ label, error: `axe-core color-contrast violations: ${JSON.stringify(axe.violations)}` });
     } catch (error) {
       report.failures.push({ label, error: error.message });
