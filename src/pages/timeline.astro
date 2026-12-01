@@ -405,7 +405,12 @@ const founderLedConceptMilestones = [
 
   <style>
     .clandestinusSection{padding-top:28px;border-top:1px solid var(--border)}
-    .clandestinusEyebrow{color:#4f46e5}
+    .clandestinusEyebrow{color:#1e3a8a}
+    .clandestinusSection .sectionHead h2{color:#0f172a}
+    .clandestinusSection .sectionHead>p:not(.eyebrow){color:#1e293b}
+    /* Move the section as a whole, but never fade its readable timeline text. */
+    .section.clandestinusSection.vnm-reveal{opacity:1;transition:transform .8s cubic-bezier(.22,1,.36,1) var(--vnm-reveal-delay,0ms)}
+    .section.clandestinusSection.vnm-reveal.is-visible{opacity:1}
     .clandestinusTimeline::before{background:linear-gradient(#4f46e5,#0f766e);opacity:.28}
     .clandestinusTimeline .timelineMarker{background:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.15)}
     .clandestinusTimeline .timelineItem.partners .timelineMarker{background:#d97706;box-shadow:0 0 0 3px rgba(217,119,6,.15)}

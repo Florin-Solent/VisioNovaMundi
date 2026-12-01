@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "release:check": "node scripts/release-check.mjs",
+    "contrast:states": "node scripts/contrast-state-check.mjs",
     "release:smoke": "node scripts/release-check.mjs --smoke",
     "release:full": "node scripts/release-check.mjs --full",
     "journey:media-check": "node scripts/journey-media-check.mjs",
