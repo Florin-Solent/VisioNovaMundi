@@ -265,6 +265,27 @@ async function qa(base, chromium) {
           assert.equal(violations.length, 0, `axe-core found ${violations.length} WCAG 2.2 AA violation(s) on ${route} at ${viewport.width}px: ${JSON.stringify(violations)}`);
         }
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Horizontal overflow at initial viewport');
+        if (route === '/journey/') {
+          const bleedLayout = await page.evaluate(() => {
+            const film = document.querySelector('.film');
+            if (!film) return { missing: true };
+            const filmRect = film.getBoundingClientRect();
+            const clippingAncestors = [];
+            for (let ancestor = film.parentElement; ancestor; ancestor = ancestor.parentElement) {
+              const overflowX = getComputedStyle(ancestor).overflowX;
+              if (!['hidden', 'clip', 'auto', 'scroll'].includes(overflowX)) continue;
+              const rect = ancestor.getBoundingClientRect();
+              if (filmRect.left < rect.left - 1 || filmRect.right > rect.right + 1) {
+                clippingAncestors.push({ element: ancestor.tagName.toLowerCase(), id: ancestor.id || null, className: typeof ancestor.className === 'string' ? ancestor.className : null, overflowX, left: rect.left, right: rect.right });
+              }
+            }
+            return { missing: false, left: filmRect.left, right: filmRect.right, contentWidth: film.scrollWidth, viewportWidth: innerWidth, clippingAncestors };
+          });
+          assert(!bleedLayout.missing, 'Journey full-bleed document is missing');
+          assert(bleedLayout.left >= -1 && bleedLayout.right <= bleedLayout.viewportWidth + 1, `Journey full-bleed surface must fit the viewport: ${JSON.stringify(bleedLayout)}`);
+          assert(bleedLayout.contentWidth <= bleedLayout.viewportWidth + 1, `Journey content must not overflow inside a clipped page shell: ${JSON.stringify(bleedLayout)}`);
+          assert.equal(bleedLayout.clippingAncestors.length, 0, `Journey full-bleed surface is clipped by an ancestor: ${JSON.stringify(bleedLayout.clippingAncestors)}`);
+        }
         assert(await page.title(), 'Missing title');
         assert.equal(await main.locator('h1').count(), 1, 'Expected one page heading');
         assert(await page.locator('meta[name="description"]').getAttribute('content'), 'Missing meta description');
