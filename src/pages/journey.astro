@@ -22,126 +22,105 @@ const chapterImageSizes = (layout: string, mediaIndex: number) => {
 
 // Keep public captions concise and avoid exposing private archive metadata.
 const img = "/images/journey";
+const makeYearChapter = (year: number, countryGroups: { country: string; places: { name: string; date: string }[] }[], text: string, options: Record<string, any> = {}) => ({
+  id: `journey-${year}`, year: String(year), years: String(year),
+  region: countryGroups.length ? "Countries · places · archive dates" : "Archive coverage remains incomplete",
+  place: countryGroups.map((group) => group.country).join(" · ") || "Travel details to recover",
+  tagline: countryGroups.length ? "A year, placed in its own chapter" : "This year remains open in the archive",
+  text,
+  countryGroups,
+  countries: options.countries || "", continents: options.continents || "",
+  coord: options.coord || null, layout: options.layout || "titlecard", list: [],
+  ...options,
+});
+
 const chapters = [
-  {
-    id: "journey-2013", coord: [46.25, 20.15], years: "2013", countries: "hu", continents: "europe",
-    year: "2013", region: "Hungary", place: "Szeged",
-    tagline: "A first recorded horizon beyond home",
-    text: "A Szeged place reference opens this chapter on the banks of the Tisza. The available record does not establish the photograph's capture date or a specific visit.",
-    layout: "panorama",
-    media: [{ src: `${img}/editorial/szeged-garden-2013-scenery.webp`, alt: "A flower garden in Szeged, photographed from close range", cap: "Szeged · 2013 archive reference", pos: "center 60%" }],
-    contexts: [{ title: "City context", text: "After the 1879 Great Flood, residents pledged to build Szeged’s Votive Church. This is city-history context; it does not identify any particular photograph.", href: "https://szegedtourism.hu/en/votive-church-2/" }],
-  },
-  {
-    id: "journey-2014", coord: [44.85, 21.75], years: "2014", countries: "ro gb", continents: "europe",
-    year: "2014", region: "Romania · United Kingdom", place: "A wider horizon",
-    tagline: "Water, woodland and a historic city landmark",
-    text: "Forest, water and rural landscape meet a historic London landmark in this chapter. The available year references do not establish exact travel days or viewpoints.",
-    layout: "split",
-    media: [{ src: `${img}/cinematic/carbunari-wide.webp`, alt: "Rolling hills and open countryside in Romania", cap: "Cărbunari–Șopotu Nou · 2014 archive reference", pos: "center 50%" }],
-  },
-  {
-    id: "journey-2016", coord: [48.4, 9.99], years: "2016 2017", countries: "de", continents: "europe",
-    year: "2016–17", region: "Germany", place: "Ulm",
-    tagline: "A city seen from the Minster",
-    text: "Ulm Minster rises over the Danube city: a civic project of more than five centuries, begun in 1377 and completed in 1890.",
-    layout: "titlecard", theme: "dark",
-    numerals: ["1377", "1890"],
-    list: ["Ulm", "Neu-Ulm"],
-    contexts: [{ title: "Ulm Minster", text: "Construction began in 1377 and the Minster was completed in 1890, a long civic project that became a defining part of Ulm’s cityscape.", href: "https://gruppen.ulm.de/entdecken/sehen-und-erleben/sehenswuerdigkeiten/historisches/muenster-ulm?accessibility_font=sm" }],
-  },
-  {
-    id: "journey-2018", coord: [48.86, 2.35], years: "2018", countries: "fr nl de", continents: "europe",
-    year: "2018", region: "France · Netherlands", place: "Paris & Amsterdam",
-    tagline: "Autumn light, winter water",
-    text: "Paris in November, Amsterdam in December: two cities shaped by centuries of planning, stone and water.",
-    layout: "diptych",
-    media: [
-      { src: `${img}/cinematic/paris-wide.webp`, alt: "The upper sculpted fountain framed by autumn trees in Paris", cap: "Paris · photographed 24 November 2018", pos: "center 70%" },
-      { src: `${img}/editorial/amsterdam-pond-2018-scenery.webp`, alt: "Dark water and flat stepping stones beneath winter trees in Amsterdam", cap: "Amsterdam · photographed 12 December 2018", pos: "center 50%" },
-    ],
-    contexts: [{ title: "Amsterdam canal ring", text: "Amsterdam’s canal ring reflects large-scale hydraulic and urban planning developed across the 16th and 17th centuries.", href: "https://whc.unesco.org/en/list/1349" }],
-  },
-  {
-    id: "journey-2019", coord: [55.95, -3.19], years: "2019", countries: "gb ro", continents: "europe",
-    year: "2019", region: "Scotland · Romania · England", place: "Three horizons",
-    tagline: "Between city streets and Romanian landscapes",
-    text: "Edinburgh in March, the Țara Hațegului museum and nearby landscapes in September, Cambridge in November.",
-    layout: "titlecard", theme: "light",
-    list: ["Edinburgh", "Hațeg", "Cambridge"],
-    listMeta: ["March", "September", "November"],
-  },
-  {
-    id: "journey-2020", coord: [51.48, -0.01], years: "2020", countries: "gb ie", continents: "europe",
-    year: "2020", region: "England · Scotland · Northern Ireland · Ireland", place: "Greenwich to Dublin",
-    tagline: "From the Earth installation to the winter cities",
-    text: "A self portrait beside a giant Earth at the Old Royal Naval College in September; in December, Glasgow, Belfast and Dublin.",
-    layout: "portrait",
-    media: [{ src: `${img}/london-earth-2020.webp`, alt: "Self portrait of Florin with a large Earth installation behind him at the Old Royal Naval College in London", cap: "Greenwich, London · 6 September 2020", pos: "center 42%" }],
-    list: ["London", "Glasgow", "Belfast", "Dublin"],
-    listMeta: ["6 Sep", "21 Dec", "23 Dec", "27 Dec"],
-  },
-  {
-    id: "journey-2021", coord: [51.75, -1.26], years: "2021", countries: "gb", continents: "europe",
-    year: "2021", region: "United Kingdom", place: "Britain",
-    tagline: "Closer journeys, carefully observed",
-    text: "Oxford, the Isle of Wight, Portsmouth, Margate, Southend-on-Sea, Stonehenge and the Dorset coast.",
-    layout: "titlecard", theme: "light",
-    list: ["Oxford", "Stonehenge", "Dorset coast", "Margate", "Portsmouth"],
-    contexts: [
-      { title: "Stonehenge landscape", text: "Stonehenge and Avebury form a wider prehistoric landscape of monuments built and used between about 3700 and 1600 BCE.", href: "https://whc.unesco.org/en/list/373" },
-      { title: "Dorset coast", text: "The Dorset and East Devon coast preserves rock formations spanning the Triassic, Jurassic and Cretaceous periods, about 185 million years of Earth history.", href: "https://whc.unesco.org/en/list/1029" },
-    ],
-  },
-  {
-    id: "journey-2022", coord: [45.65, 13.80], years: "2022", countries: "gb dk at si it de pl us", continents: "europe america_north",
-    year: "2022", region: "Europe · North America", place: "Longer routes",
-    tagline: "New points of reference",
-    text: "A Central European journey through Austria, Slovenia and Trieste; separate New York post and Warsaw album records.",
-    layout: "titlecard", theme: "dark",
-    list: ["Austria", "Slovenia", "Trieste", "New York", "Warsaw"],
-  },
-  {
-    id: "journey-2023", coord: [33.57, -7.59], years: "2022 2023", countries: "ma tr al es", continents: "europe asia africa",
-    year: "2022–23", region: "Africa · Asia · Europe", place: "Morocco & the Mediterranean",
-    tagline: "Tiles, water and many horizons",
-    text: "Morocco, Istanbul, Albania and Spain: a year of movement around the Mediterranean world.",
-    layout: "full",
-    media: [{ src: `${img}/cinematic/morocco-courtyard-wide.webp`, alt: "Blue mosaic tiles and a quiet fountain pool in a Moroccan courtyard", cap: "Morocco · photographed 5 February 2023", pos: "center 50%" }],
-  },
-  {
-    id: "journey-2024", coord: [29.98, 31.13], years: "2024", countries: "ma eg ae cy nl mt gb", continents: "europe asia africa",
-    year: "2024", region: "Egypt · United Arab Emirates · Malta", place: "Ancient stone, island streets",
-    tagline: "From the pyramid fields to the Mediterranean",
-    text: "Morocco, Egypt and the United Arab Emirates early in the year; Cyprus, Amsterdam and Malta later on.",
-    layout: "feature",
-    media: [
-      { src: `${img}/cinematic/giza-wide.webp`, alt: "The pyramids rising from the desert at Giza against a clear blue sky", cap: "Giza, Egypt · photographed 17 January 2024", pos: "center 70%" },
-      { src: `${img}/editorial/valletta-2024-scenery.webp`, alt: "A garden fountain and classical pavilion in Valletta", cap: "Valletta, Malta · photographed 29 December 2024", pos: "center 50%" },
-    ],
-    contexts: [{ title: "Giza and the pyramid fields", text: "The Giza pyramids sit within the wider Memphis and its Necropolis property, where tombs and pyramids trace the development of ancient Egyptian funerary monuments.", href: "https://whc.unesco.org/en/list/86" }],
-  },
-  {
-    id: "journey-2025", coord: [36.8, 10.18], years: "2025", countries: "it sm de fr mc hr ba me tn", continents: "europe africa",
-    year: "2025", region: "Europe · North Africa", place: "Coastlines & shared heritage",
-    tagline: "From Mediterranean gardens to a northern winter",
-    text: "A year of journeys through Italy, the Adriatic and North Africa, ending beside the winter waterfront at Flensburg.",
-    layout: "panorama",
-    media: [
-
-
-      { src: `${img}/flensburg-night-2025.webp`, alt: "Quiet night waterfront in Flensburg, with city lights reflected on the water and no people in view", cap: "Flensburg · 27 December 2025", pos: "center 62%" },
-    ],
-  },
-  {
-    id: "journey-2026", coord: [28.49, -16.31], years: "2026", countries: "es", continents: "africa",
-    year: "2026", region: "Spain · Canary Islands off northwest Africa", place: "Canary Islands",
-    tagline: "Island light in the Atlantic",
-    text: "Volcanic stone, palms and quiet historic squares in Gran Canaria and Tenerife carry the story onward into the Atlantic.",
-    layout: "split", reverse: true, tall: true,
-    media: [{ src: `${img}/editorial/tenerife-church-square-2026.webp`, alt: "A historic Tenerife bell tower framed by palm branches and a quiet square", cap: "Tenerife · photographed 5 February 2026", pos: "center 40%" }],
-    contexts: [{ title: "La Laguna, Tenerife", text: "UNESCO describes La Laguna’s historic plan as two town nuclei, including a grid-planned lower town, with architecture from several periods still active in everyday city life.", href: "https://whc.unesco.org/en/list/929" }],
-  },
+  makeYearChapter(2010, [], "The recovered archive does not identify a destination for this year. This is an evidence gap, not a claim that I did not travel."),
+  makeYearChapter(2011, [], "The recovered archive does not identify a destination for this year. This is an evidence gap, not a claim that I did not travel."),
+  makeYearChapter(2012, [{ country: "Romania", places: [
+    { name: "Văliug", date: "Album entries · 25 May and 20 June 2012" },
+    { name: "Gărâna", date: "Album entries · 17 June 2012" },
+    { name: "Timișoara · Parcul Copiilor", date: "Album entry · 29 June 2012" },
+  ] }], "The album titles and dated photo entries place these Banat landscapes and Timișoara scenes in 2012. Those dates belong to the album entries; they are not separately verified camera-capture dates.", { countries: "ro", continents: "europe", coord: [45.76, 21.23] }),
+  makeYearChapter(2013, [
+    { country: "Hungary", places: [
+      { name: "Budapest", date: "Founder-confirmed year · exact day not recovered" },
+      { name: "Mórahalom", date: "Founder-confirmed year · exact day not recovered" },
+      { name: "Szeged", date: "Album entries · 30 August 2013" },
+    ] },
+    { country: "Romania", places: [
+      { name: "Dognecea", date: "Album entries · 10 May 2013" },
+      { name: "La Trei Ape", date: "Album entries · 19 May 2013" },
+    ] },
+  ], "I confirmed Hungary as the country for this chapter, including Budapest and Mórahalom. The archive also contains a dated Szeged photo album and Romanian place-labelled albums. It does not establish particular attractions, meals or exact visit days in Hungary.", { countries: "hu ro", continents: "europe", coord: [46.25, 20.15], layout: "panorama", media: [{ src: `${img}/editorial/szeged-garden-2013-scenery.webp`, alt: "A flower garden in Szeged, photographed from close range", cap: "Szeged · album entry, 30 August 2013", pos: "center 60%" }], contexts: [{ title: "Szeged · the Votive Church", text: "After the 1879 Great Flood, residents pledged to build Szeged’s Votive Church. This city history gives context to the region; it does not identify a personal visit to the church.", href: "https://szegedtourism.hu/en/votive-church-2/" }] }),
+  makeYearChapter(2014, [
+    { country: "United Kingdom", places: [{ name: "London · Tower of London", date: "Founder-confirmed location and year · exact day not established" }] },
+    { country: "Romania", places: [
+      { name: "Cascada Bigăr", date: "Album entries · 30 August 2014" },
+      { name: "Cărbunari–Șopotu Nou", date: "2014 archive reference · day not established" },
+      { name: "Băile Herculane", date: "2014 archive reference · day not established" },
+    ] },
+  ], "I identified the portrait at the Tower of London as mine and confirmed it was taken there in 2014. The Tower’s layered history as fortress and royal complex gives this scene its setting. Romanian albums add waterfalls and countryside to the year’s archive.", { countries: "gb ro", continents: "europe", coord: [51.51, -0.08], layout: "split", media: [{ src: `${img}/cinematic/carbunari-wide.webp`, alt: "Rolling hills and open countryside in Romania", cap: "Cărbunari–Șopotu Nou · 2014 archive reference", pos: "center 50%" }], contexts: [{ title: "Tower of London", text: "Founded after the Norman Conquest, the Tower developed as a royal residence and defensive complex. The historical context describes the landmark you identified in your portrait; it does not imply a visit to particular rooms or exhibits.", href: "https://www.hrp.org.uk/tower-of-london/tower-of-london-world-heritage-site/" }, { title: "Cheile Nerei–Beușnița", text: "Bigăr is part of a protected landscape of waterfalls, forest and karst formations in southwest Romania.", href: "https://mmediu.ro/en/parcul-national-cheile-nerei-beusnita/" }] }),
+  makeYearChapter(2015, [{ country: "United Kingdom", places: [
+    { name: "London · Victoria and Albert Museum", date: "Post with photographs · 8 January 2015" },
+    { name: "Edgware", date: "Location/photo entry · 23 June 2015" },
+  ] }], "The archive includes a January post with photographs at the Victoria and Albert Museum and a June Edgware photo entry. The museum’s collections span art, design and performance; the surviving post establishes the museum visit, but not which galleries or objects I saw.", { countries: "gb", continents: "europe", coord: [51.50, -0.18], contexts: [{ title: "Victoria and Albert Museum", text: "The V&A describes itself as the world’s leading museum of art, design and performance. This gives context to the documented visit without assigning a specific exhibition to it.", href: "https://www.vam.ac.uk/info/about-us" }] }),
+  makeYearChapter(2016, [
+    { country: "Germany", places: [
+      { name: "Ulm · Minster", date: "Place/photo entries · 19 and 24 September 2016" },
+      { name: "Neu-Ulm", date: "Photo entries · 24 and 31 December 2016" },
+    ] },
+    { country: "United Kingdom", places: [{ name: "London", date: "Several London place entries during 2016; local activities are not expanded here" }] },
+  ], "Ulm and Neu-Ulm appear in the dated archive, including a Minster entry. The separate founder-confirmed visit to the place associated with Albert Einstein’s birth is not assigned to a year here. Ulm’s City Archive identifies the historic address as Bahnhofstraße 20; the original house was destroyed, so the story names the site rather than implying a surviving birthplace museum visit.", { countries: "de gb", continents: "europe", coord: [48.40, 9.99], layout: "titlecard", contexts: [{ title: "Ulm · Einstein’s birthplace", text: "The Ulm City Archive identifies the 1879 birthplace as the former address Bahnhofstraße 20. The original building no longer survives.", href: "https://stadtarchiv.ulm.de/stadtarchiv/haus-der-stadtgeschichte-stadtarchiv-ulm/bestaende/schaetze" }, { title: "Ulm Minster", text: "Construction of the Minster began in 1377 and was completed in 1890, a long civic project that shaped Ulm’s skyline.", href: "https://tourismus.ulm.de/en/discover/ulm-and-neu-ulm/sights/historical-sights/muenster-ulm" }] }),
+  makeYearChapter(2017, [{ country: "Germany", places: [{ name: "Ulm · Fort Oberer Kuhberg", date: "Place/photo entry · 9 April 2017" }] }], "A 2017 location entry places Fort Oberer Kuhberg in the archive. The former federal fortress later held an early Nazi concentration camp in 1933–35. The record does not identify which spaces or interpretation I encountered.", { countries: "de", continents: "europe", coord: [48.38, 9.97], contexts: [{ title: "Fort Oberer Kuhberg", text: "The site’s fortress history and its use as an early concentration camp are both necessary to understanding the place.", href: "https://tourismus.ulm.de/de/entdecken/sehen-und-erleben/sehenswuerdigkeiten/bundesfestung/fort-oberer-kuhberg-ulm" }] }),
+  makeYearChapter(2018, [
+    { country: "France", places: [{ name: "Paris", date: "Place/photo entries · 19–24 November 2018" }, { name: "Versailles", date: "Place entry · 19 November 2018" }] },
+    { country: "Netherlands", places: [{ name: "Amsterdam", date: "Album entries · 12 December 2018" }] },
+    { country: "Germany", places: [{ name: "Ulm", date: "Photo entry · 7 February 2018" }] },
+  ], "The dated records place Paris and Versailles in November, Amsterdam in December, and Ulm earlier in the year. The archive supports these city chapters; it does not establish which museums or monuments were entered unless a record names them.", { countries: "fr nl de", continents: "europe", coord: [48.86, 2.35], layout: "diptych", media: [{ src: `${img}/cinematic/paris-wide.webp`, alt: "The upper sculpted fountain framed by autumn trees in Paris", cap: "Paris · photo entry, 24 November 2018", pos: "center 70%" }, { src: `${img}/editorial/amsterdam-pond-2018-scenery.webp`, alt: "Dark water and flat stepping stones beneath winter trees in Amsterdam", cap: "Amsterdam · album photo entry, 12 December 2018", pos: "center 50%" }], contexts: [{ title: "Paris and Versailles", text: "The place entries locate the archive in these historic urban settings. No specific museum, palace interior or attraction is attributed to the visit without a matching record.", href: "https://www.chateauversailles.fr/" }, { title: "Amsterdam canal ring", text: "The canal ring reflects large-scale hydraulic and urban planning developed across the 16th and 17th centuries.", href: "https://whc.unesco.org/en/list/1349" }] }),
+  makeYearChapter(2019, [
+    { country: "United Kingdom", places: [{ name: "Edinburgh", date: "Place entries · 15–21 March 2019" }, { name: "Bournemouth · Durdle Door", date: "Place/photo entries · 9–10 June 2019" }, { name: "Cambridge", date: "Founder travel review · November 2019" }] },
+    { country: "Romania", places: [{ name: "Deva · Hațeg", date: "Place/photo entries · September 2019" }, { name: "Reșița", date: "Place entries · March and September 2019" }] },
+  ], "The year’s archive moves between Scotland, England and Romania. Edinburgh place entries date to March; the Romanian records include Deva, Hațeg and Reșița in September. These records locate the chapters but do not assign unverified activities or personal feelings.", { countries: "gb ro", continents: "europe", coord: [55.95, -3.19], layout: "titlecard", theme: "light", list: ["Edinburgh", "Bournemouth · Durdle Door", "Deva · Hațeg", "Reșița", "Cambridge"] }),
+  makeYearChapter(2020, [
+    { country: "United Kingdom", places: [{ name: "London · Greenwich", date: "Portrait and place entry · 6 September 2020" }, { name: "Glasgow", date: "Location entry · 21 December 2020" }, { name: "Belfast", date: "Location entry · 23 December 2020" }] },
+    { country: "Ireland", places: [{ name: "Dublin", date: "Location entry · 27 December 2020" }] },
+  ], "The London Earth portrait is dated 6 September 2020. Later December place entries follow Glasgow, Belfast and Dublin. I keep those entries in the archive’s source-date order, without implying that upload dates alone establish the exact travel day.", { countries: "gb ie", continents: "europe", coord: [51.48, -0.01], layout: "portrait", media: [{ src: `${img}/london-earth-2020.webp`, alt: "Self portrait of Florin with a large Earth installation behind him at the Old Royal Naval College in London", cap: "Greenwich, London · 6 September 2020", pos: "center 42%" }] }),
+  makeYearChapter(2021, [
+    { country: "United Kingdom", places: [{ name: "Stonehenge · Oxford · Isle of Wight", date: "2021 archive place references" }, { name: "Bath · Dorset · Ipswich · Margate · Portsmouth · Southend-on-Sea", date: "2021 archive place entries; individual dates vary" }] },
+    { country: "Switzerland", places: [{ name: "Basel", date: "Location entry · 24 September 2021" }] },
+  ], "The archive records a range of British places, including Stonehenge and coastal landscapes, alongside a Basel location entry in September. Stonehenge’s wider prehistoric landscape offers historical context; no particular monument visit is inferred from the place label alone.", { countries: "gb ch", continents: "europe", coord: [51.18, -1.83], list: ["Stonehenge", "Dorset coast", "Bath", "Portsmouth", "Basel"], contexts: [{ title: "Stonehenge and Avebury", text: "The World Heritage landscape includes monuments built and used between about 3700 and 1600 BCE.", href: "https://whc.unesco.org/en/list/373" }, { title: "Dorset and East Devon coast", text: "The coast preserves rock formations spanning the Triassic, Jurassic and Cretaceous periods.", href: "https://whc.unesco.org/en/list/1029" }] }),
+  makeYearChapter(2022, [
+    { country: "Denmark", places: [{ name: "Vejle", date: "Location entry · 29 June 2022" }, { name: "Copenhagen", date: "Founder-confirmed visit; album photo entries · 2 July 2022" }] },
+    { country: "Germany · Austria · Slovenia · Italy", places: [{ name: "Frankfurt · Klagenfurt · Ljubljana · Bled · Kranjska Gora · Trieste", date: "Place entries · July–August 2022; dates differ by city" }] },
+    { country: "United Kingdom", places: [{ name: "Bath · Brighton · Bournemouth · Cardiff · Bristol", date: "Place entries · across 2022" }] },
+    { country: "United States · Poland · Czechia", places: [{ name: "New York · Warsaw · Prague", date: "New York · 21 September; Warsaw · 29 December; Prague · 31 December 2022" }] },
+  ], "Copenhagen is confirmed by both your account and the album’s 2 July 2022 photo entries. The wider year index also places archive references across Central Europe and the United States. A date label here identifies the the archive record unless a separate capture date is stated.", { countries: "dk de at si it gb us pl cz", continents: "europe america_north", coord: [55.68, 12.57], layout: "titlecard", theme: "dark", list: ["Copenhagen", "Klagenfurt · Ljubljana · Bled · Trieste", "New York", "Warsaw", "Prague"], contexts: [{ title: "Copenhagen", text: "The city’s layers include historic harbours, palaces, museums and design institutions. The archive does not identify which of these you visited.", href: "https://www.visitcopenhagen.com/copenhagen/things-to-do/museums-and-attractions/history-museums-in-copenhagen" }] }),
+  makeYearChapter(2023, [
+    { country: "Morocco", places: [{ name: "Casablanca", date: "Album record · 8 February 2023" }, { name: "Marrakech", date: "Album records · 11 and 15 February 2023" }] },
+    { country: "Türkiye · Czechia", places: [{ name: "Istanbul", date: "Album record · 27 March 2023" }, { name: "Prague", date: "Album record · 4 January 2023" }] },
+    { country: "Albania · Greece", places: [{ name: "Tirana · Tepelenë · Sarandë · Athens", date: "Place entries · September 2023" }] },
+    { country: "Portugal", places: [{ name: "Faro", date: "Place entry · 28 October 2023" }, { name: "Lisbon · Almada", date: "Lisbon · 30 October–1 November; Almada date not resolved" }, { name: "Porto", date: "Place entry · 3 November 2023" }] },
+    { country: "Spain · United Kingdom", places: [{ name: "Barcelona · Alicante · Birmingham · Liverpool · Stoke-on-Trent", date: "Place entries · June–October 2023" }] },
+  ], "In Faro I remember the seaside, long beaches, sunshine and local food. In Porto I explored museums and cultural heritage. The archive provides October–November city records; it does not identify a particular restaurant, dish or Porto museum. Lisbon and Almada remain place references without a specific activity assigned.", { countries: "ma tr cz al gr pt es gb", continents: "europe asia africa", coord: [41.15, -8.61], layout: "full", media: [{ src: `${img}/cinematic/morocco-courtyard-wide.webp`, alt: "Blue mosaic tiles and a quiet fountain pool in a Moroccan courtyard", cap: "Morocco · archive media record, February 2023", pos: "center 50%" }], contexts: [{ title: "Porto · historic centre", text: "Porto’s historic centre, the Luiz I Bridge and the Monastery of Serra do Pilar form an urban landscape with a history extending over two millennia. You confirmed exploring Porto’s heritage and museums; no specific site is named without matching evidence.", href: "https://whc.unesco.org/en/list/755" }, { title: "Faro · Ria Formosa and the Algarve", text: "Faro sits beside the Ria Formosa lagoon system and has a historic centre shaped by Mediterranean and North African histories. The local visitor guide describes the region’s beaches and seafood traditions; these give context to your remembered seaside and food experience, not a claim about a specific meal.", href: "https://www.visitportugal.com/en/destinos/algarve/73803" }] }),
+  makeYearChapter(2024, [
+    { country: "Morocco", places: [{ name: "Tangier · Fez · Rabat · Casablanca · Marrakech", date: "Place/photo entries · January 2024" }, { name: "Ouzoud", date: "Location entry · November 2024" }] },
+    { country: "Egypt", places: [{ name: "Giza", date: "Photo record · 17 January; place entry · 27 January 2024" }, { name: "Alexandria · Cairo · Luxor", date: "Place entries · 1–13 February 2024" }] },
+    { country: "United Arab Emirates", places: [{ name: "Abu Dhabi · Sheikh Zayed Grand Mosque · Dubai", date: "Place entries · 16–27 February 2024" }] },
+    { country: "Cyprus · Netherlands · Malta", places: [{ name: "Larnaca · Amsterdam · Valletta · Mdina", date: "Place entries · March, August and December 2024" }] },
+  ], "The archive’s place and photo entries span North Africa, Egypt, the Gulf and the Mediterranean. Giza’s photo entry is dated 17 January, while other cities are represented by location entries. Cultural context in the expanded city entries is separated from claims about which sites I personally entered.", { countries: "ma eg ae cy nl mt", continents: "europe asia africa", coord: [29.98, 31.13], layout: "feature", media: [{ src: `${img}/cinematic/giza-wide.webp`, alt: "The pyramids rising from the desert at Giza against a clear blue sky", cap: "Giza, Egypt · photo entry, 17 January 2024", pos: "center 70%" }, { src: `${img}/editorial/valletta-2024-scenery.webp`, alt: "A garden fountain and classical pavilion in Valletta", cap: "Valletta, Malta · photo entry, 29 December 2024", pos: "center 50%" }], contexts: [{ title: "Giza and the pyramid fields", text: "The pyramids belong to the wider Memphis and its Necropolis World Heritage property, tracing the development of ancient Egyptian funerary monuments.", href: "https://whc.unesco.org/en/list/86" }] }),
+  makeYearChapter(2025, [
+    { country: "Italy · Vatican City · San Marino", places: [{ name: "Venice · Bologna · Florence · Vatican City · San Marino", date: "Place entries · 3–11 February 2025" }] },
+    { country: "Germany", places: [{ name: "Hamburg · Glücksburg · Flensburg", date: "Place entries · April–May and December 2025" }] },
+    { country: "France · Monaco", places: [{ name: "Nice · Cannes · Île Saint-Honorat · Saint-Tropez · Monaco", date: "Place entries · July 2025" }] },
+    { country: "Croatia · Bosnia and Herzegovina · Montenegro", places: [{ name: "Split · Supetar · Dubrovnik · Mostar · Kravice Waterfalls · Kotor · Budva · Podgorica", date: "Place entries · August–September 2025" }] },
+    { country: "Tunisia", places: [{ name: "Tunis · Sidi Bou Saïd · L’Ariana", date: "Place entries · 26–28 November 2025" }] },
+  ], "The archive’s 2025 place entries move through Italian cities, the northern German coast, the French Riviera, the Adriatic and North Africa. Dates shown are source-record dates; the grouped country list does not imply one continuous itinerary.", { countries: "it va sm de fr mc hr ba me tn", continents: "europe africa", coord: [36.8, 10.18], layout: "panorama", media: [{ src: `${img}/flensburg-night-2025.webp`, alt: "Quiet night waterfront in Flensburg, with city lights reflected on the water and no people in view", cap: "Flensburg · Photo entries · 26–30 December 2025", pos: "center 62%" }] }),
+  makeYearChapter(2026, [{ country: "Spain", places: [
+    { name: "Canary Islands · Gran Canaria · Las Palmas de Gran Canaria", date: "Place entries · 2–4 February 2026" },
+    { name: "Tenerife · Santa Cruz de Tenerife", date: "Place entries · 7 and 10 February; photo entry · 5 February" },
+    { name: "San Cristóbal de La Laguna", date: "Place entry · 10 February; photo entry · 8 February 2026" },
+  ] }], "Spain is the country heading. Beneath it, the archive places the journey in the Canary Islands, with records for Gran Canaria, Tenerife, Santa Cruz de Tenerife and San Cristóbal de La Laguna. These dates are labelled by their source type rather than treated as confirmed travel days.", { countries: "es", continents: "africa", coord: [28.49, -16.31], layout: "split", reverse: true, tall: true, media: [{ src: `${img}/editorial/tenerife-church-square-2026.webp`, alt: "A historic Tenerife bell tower framed by palm branches and a quiet square", cap: "Tenerife · photo entry, 5 February 2026", pos: "center 40%" }], contexts: [{ title: "La Laguna, Tenerife", text: "UNESCO describes La Laguna’s historic plan as two town nuclei, including a grid-planned lower town, with architecture from several periods still active in everyday city life.", href: "https://whc.unesco.org/en/list/929" }] }),
 ];
 
 const heroSlides = [
@@ -162,35 +141,16 @@ const clips = [
   { name: "dubai-23", title: "Dubai", cap: "Burj Khalifa above reflecting water" },
 ];
 
-const chapterByYear: Record<number, string> = {
-  2013: "journey-2013",
-  2014: "journey-2014",
-  2016: "journey-2016",
-  2017: "journey-2016",
-  2018: "journey-2018",
-  2019: "journey-2019",
-  2020: "journey-2020",
-  2021: "journey-2021",
-  2022: "journey-2022",
-  2023: "journey-2023",
-  2024: "journey-2024",
-  2025: "journey-2025",
-  2026: "journey-2026",
-};
-const yearNotes: Record<number, string> = {
-  2010: "The timeline begins here; no travel story is published for this year.",
-  2011: "No travel story is published for this year.",
-  2012: "Timișoara remains in the atlas without an assigned travel year because available dates do not establish when the visit occurred.",
-  2015: "A London-area reference appears for this year; available timestamps do not establish a visit date.",
-};
+const chapterByYear = Object.fromEntries(chapters.map((chapter) => [Number(chapter.year), chapter.id])) as Record<number, string>;
 const timelineStartYear = 2010;
 const timelineEndYear = Math.max(2026, new Date().getFullYear());
 const timelineYears = Array.from({ length: timelineEndYear - timelineStartYear + 1 }, (_, index) => {
   const year = timelineStartYear + index;
   const target = chapterByYear[year];
-  const places = atlasData.destinations.filter((destination: any) => (destination.years || []).includes(String(year))).map((destination: any) => destination.name);
-  const chapter = chapters.find((item) => item.years.split(/\s+/).includes(String(year)));
-  const note = yearNotes[year] || (places.length ? places.join(" · ") : target ? chapter?.place || "Chapter evidence is summarised below." : "No destination details are published for this year.");
+  const chapter = chapters.find((item) => item.year === String(year));
+  const note = chapter?.countryGroups.length
+    ? chapter.countryGroups.map((group) => `${group.country}: ${group.places.map((place) => place.name).join(", ")}`).join(" · ")
+    : "Travel details remain to be recovered; this is not evidence that no travel occurred.";
   return { year, target, note };
 });
 ---
@@ -251,15 +211,15 @@ const timelineYears = Array.from({ length: timelineEndYear - timelineStartYear +
     <nav class="yearline-nav" aria-label={`Select a year from ${timelineStartYear} to ${timelineEndYear}`}>
       <ol>
         {timelineYears.map(({ year, target, note }) => (
-          <li class:list={{ "yearline-item--documented": Boolean(target), "yearline-item--open": !target }}>
-            <a href={target ? `#${target}` : "#journey-map"} data-year-select data-year={year} data-note={note} aria-label={`${year} · ${note}`}>
+          <li class:list={{ "yearline-item--documented": Boolean(chapters.find((chapter) => chapter.year === String(year))?.countryGroups.length), "yearline-item--open": !chapters.find((chapter) => chapter.year === String(year))?.countryGroups.length }}>
+            <a href={target ? `#${target}` : "#journey-map"} data-year-select data-year={year} data-note={note} aria-label={`${year} · open the year chapter and show its country and city records on the atlas`}>
               <span>{year}</span>
             </a>
           </li>
         ))}
       </ol>
     </nav>
-    <p class="yearline-status" id="yearline-status" role="status" aria-live="polite">Select a year to show archive place references on the atlas. Dates reflect the source record and do not automatically confirm a visit.</p>
+    <p class="yearline-status" id="yearline-status" role="status" aria-live="polite">Choose a year to open its country and city records and synchronise the atlas. Archive dates are labelled by source type.</p>
   </section>
 
   <JourneyAtlas />
@@ -306,9 +266,21 @@ const timelineYears = Array.from({ length: timelineEndYear - timelineStartYear +
           </div>
         )}
         <div class="scene-copy">
-          <p class="scene-year"><span class="scene-num">{String(index + 1).padStart(2, "0")}</span><span>{chapter.year}</span><span class="scene-region">{chapter.region}</span><span class="scene-coord" aria-hidden="true" data-lat={chapter.coord[0]} data-lon={chapter.coord[1]}>{Math.abs(chapter.coord[0]).toFixed(2)}° {chapter.coord[0] >= 0 ? "N" : "S"} · {Math.abs(chapter.coord[1]).toFixed(2)}° {chapter.coord[1] >= 0 ? "E" : "W"}</span></p>
+          <p class="scene-year"><span class="scene-num">{String(index + 1).padStart(2, "0")}</span><span>{chapter.year}</span><span class="scene-region">{chapter.region}</span>{chapter.coord && <span class="scene-coord" aria-hidden="true" data-lat={chapter.coord[0]} data-lon={chapter.coord[1]}>{Math.abs(chapter.coord[0]).toFixed(2)}° {chapter.coord[0] >= 0 ? "N" : "S"} · {Math.abs(chapter.coord[1]).toFixed(2)}° {chapter.coord[1] >= 0 ? "E" : "W"}</span>}</p>
           <h3 class="scene-place">{chapter.place}</h3>
           <p class="scene-tagline">{chapter.tagline}</p>
+          {chapter.countryGroups.length > 0 && (
+            <div class="scene-country-groups" aria-label={`Countries and city records for ${chapter.year}`}>
+              {chapter.countryGroups.map((group) => (
+                <details class="scene-country-group">
+                  <summary><span>{group.country}</span><small>{group.places.length} {group.places.length === 1 ? "place" : "places"}</small></summary>
+                  <ul>
+                    {group.places.map((place) => <li><span>{place.name}</span><small>{place.date}</small></li>)}
+                  </ul>
+                </details>
+              ))}
+            </div>
+          )}
           <p class="scene-text">{chapter.text}</p>
           {chapter.layout === "portrait" && chapter.list && (
             <ul class="scene-stops">
@@ -861,6 +833,17 @@ body:has(.film) main#main-content{transform:none!important;}
 .scene-place{margin:0;font:400 clamp(40px,6.4vw,92px)/.98 var(--serif);letter-spacing:-.035em;color:#112b38;}
 .scene-tagline{margin:12px 0 0;font:italic 400 clamp(20px,2.2vw,28px)/1.3 var(--serif);color:#2563eb;}
 .scene-text{max-width:56ch;margin:20px 0 0;font:400 clamp(17px,1.5vw,19.5px)/1.65 var(--serif);color:#385363;}
+.scene-country-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;max-width:950px;margin:18px 0 4px;}
+.scene-country-group{align-self:start;border:1px solid #c9d8dd;border-radius:6px;background:#f8fafc;color:#112b38;}
+.scene-country-group summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;padding:9px 12px;cursor:pointer;list-style:none;color:#112b38;font:700 13px/1.35 var(--sans);}
+.scene-country-group summary::-webkit-details-marker{display:none;}
+.scene-country-group summary:after{content:"+";color:#2563eb;font-size:18px;font-weight:400;transition:transform .2s ease;}
+.scene-country-group[open] summary:after{transform:rotate(45deg);}
+.scene-country-group summary small{margin-left:auto;color:#3e5563;font:500 11px/1.3 var(--sans);}
+.scene-country-group ul{display:grid;gap:0;margin:0;padding:0 12px 8px;list-style:none;}
+.scene-country-group li{display:grid;gap:3px;padding:8px 0;border-top:1px solid #e3eef0;font:600 13px/1.4 var(--sans);color:#112b38;}
+.scene-country-group li small{font:400 11px/1.45 var(--sans);color:#3e5563;}
+.scene-country-group summary:focus-visible{outline:2px solid #2563eb;outline-offset:2px;border-radius:4px;}
 .scene-photo{position:relative;margin:0;overflow:hidden;background:#c9d8dd;}
 .scene-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1);}
 .scene-photo figcaption{position:absolute;right:14px;bottom:12px;left:auto;max-width:calc(100% - 28px);padding:5px 10px;border-radius:3px;background:#102741a6;color:#e3eef0;font:600 11px/1.4 var(--sans);letter-spacing:.06em;backdrop-filter:blur(4px);}

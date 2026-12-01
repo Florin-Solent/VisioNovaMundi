@@ -12,7 +12,9 @@
         21.223448,
         45.758821
       ],
-      "years": []
+      "years": [
+        "2012"
+      ]
     },
     {
       "id": "szeged",
@@ -950,7 +952,9 @@
         21.23639,
         45.75222
       ],
-      "years": []
+      "years": [
+        "2012"
+      ]
     },
     {
       "id": "edgware",
@@ -1077,6 +1081,96 @@
       "years": [
         "2023"
       ]
+    },
+    {
+      "id": "budapest",
+      "name": "Budapest",
+      "countryCode": "HUN",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        19.040236,
+        47.497913
+      ],
+      "years": [
+        "2013"
+      ],
+      "evidenceSummary": "Founder-confirmed destination and year; the exact day and specific attractions are not established."
+    },
+    {
+      "id": "morahalom",
+      "name": "Mórahalom",
+      "countryCode": "HUN",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        19.885,
+        46.217
+      ],
+      "years": [
+        "2013"
+      ],
+      "evidenceSummary": "Founder-confirmed destination and year; the exact day and specific activities are not established."
+    },
+    {
+      "id": "copenhagen",
+      "name": "Copenhagen",
+      "countryCode": "DNK",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        12.568337,
+        55.676098
+      ],
+      "years": [
+        "2022"
+      ],
+      "evidenceSummary": "Founder-confirmed visit; Facebook album photo records dated 2 July 2022."
+    },
+    {
+      "id": "lisbon",
+      "name": "Lisbon",
+      "countryCode": "PRT",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -9.139337,
+        38.722252
+      ],
+      "years": [
+        "2023"
+      ],
+      "evidenceSummary": "Facebook place records from 30 October to 1 November 2023; personal attraction details are not established."
+    },
+    {
+      "id": "santa-cruz-de-tenerife",
+      "name": "Santa Cruz de Tenerife",
+      "countryCode": "ESP",
+      "continent": "Africa",
+      "kind": "city",
+      "coordinates": [
+        -16.251846,
+        28.463629
+      ],
+      "years": [
+        "2026"
+      ],
+      "evidenceSummary": "Facebook place records in February 2026; dates identify the archive records."
+    },
+    {
+      "id": "podgorica",
+      "name": "Podgorica",
+      "countryCode": "MNE",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        19.259364,
+        42.43042
+      ],
+      "years": [
+        "2025"
+      ],
+      "evidenceSummary": "Facebook place-index record in September 2025; the record date is not treated as an exact travel date."
     }
   ],
   "countryLabels": [

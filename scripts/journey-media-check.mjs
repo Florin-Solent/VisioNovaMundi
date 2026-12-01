@@ -18,6 +18,15 @@ export const journeyClipNames = Object.freeze([
 ]);
 
 const expectedYears = Array.from({ length: 17 }, (_, index) => String(2010 + index));
+const expectedAtlasMarkers = 82;
+const chronologyMarkers = new Map([
+  ['budapest', '2013'],
+  ['morahalom', '2013'],
+  ['copenhagen', '2022'],
+  ['lisbon', '2023'],
+  ['santa-cruz-de-tenerife', '2026'],
+  ['podgorica', '2025'],
+]);
 const expectedSources = new Set(journeyClipNames.flatMap(name => [
   `/media/journey/cinematic/${name}.mp4`,
   `/media/journey/cinematic/${name}.webm`,
@@ -309,8 +318,14 @@ export async function checkJourneyMedia({ base, browser, root = resolve('dist'),
     // Exercise the hosted atlas and timeline, not only their generated markup.
     const atlas = page.locator('[data-journey-atlas]');
     const markers = atlas.locator('[data-atlas-marker]');
-    assert.equal(await markers.count(), 76, 'Hosted atlas must expose the 76 supported place references');
-    assert.equal(await atlas.locator('.atlas-story').count(), 31, 'Hosted atlas must expose the 31 supported cultural stories');
+    assert.equal(await markers.count(), expectedAtlasMarkers, 'Hosted atlas must expose all supported place references');
+    for (const [id, year] of chronologyMarkers) {
+      const marker = atlas.locator(`[data-atlas-marker="${id}"]`);
+      assert.equal(await marker.count(), 1, `Hosted atlas must expose the supported ${id} marker`);
+      const markerYears = (await marker.getAttribute('data-years') || '').split(/\s+/);
+      assert(markerYears.includes(year), `Hosted atlas marker ${id} must be linked to ${year}`);
+    }
+    assert.equal(await atlas.locator('.atlas-story').count(), 37, 'Hosted atlas must expose all supported cultural stories');
     const mapSemantics = await atlas.locator('[data-atlas-map]').evaluate(map => ({
       role: map.getAttribute('role'),
       title: document.getElementById(map.getAttribute('aria-labelledby')?.split(' ')[0] || '')?.textContent?.trim(),
@@ -434,7 +449,7 @@ export async function checkJourneyMedia({ base, browser, root = resolve('dist'),
 
     report.hostedAcceptance = {
       mapMarkers: markerMeta.length, countryOutlinesMatched: markerMeta.filter(item => item.hasCountryOutline).length,
-      culturalStories: 31, timelineYears: years.length, atlasYearFilter: true, timelineKeyboardNavigation: true,
+      culturalStories: 37, timelineYears: years.length, atlasYearFilter: true, timelineKeyboardNavigation: true,
       citySearch: true, countryFilter: true, regionFilter: true,
       markerKeyboardSelection: true, zoomAndWorldReset: true, countryLabelsToggle: true,
       palette: 'VNM blue tokens matched', contrastRatios: contrast, accessibleNames: true, imageAltAttributes: true,
@@ -456,7 +471,7 @@ export async function checkJourneyMedia({ base, browser, root = resolve('dist'),
       assert(await mobilePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Mobile Journey has horizontal overflow during clip playback');
       const mobileAtlas = mobilePage.locator('[data-journey-atlas]');
       const mobileMarkers = mobileAtlas.locator('[data-atlas-marker]');
-      assert.equal(await mobileMarkers.count(), 76, 'Mobile atlas must expose the 76 supported place references');
+      assert.equal(await mobileMarkers.count(), expectedAtlasMarkers, 'Mobile atlas must expose all supported place references');
       await mobileAtlas.locator('#atlas-year').selectOption('2024');
       const mobileYearPlaces = await mobileMarkers.evaluateAll(items => items
         .filter(marker => !marker.classList.contains('is-filtered-out'))
@@ -489,7 +504,7 @@ export async function checkJourneyMedia({ base, browser, root = resolve('dist'),
       await mobilePage.waitForFunction(name => document.querySelector('[data-atlas-selected-name]')?.textContent?.trim() === name, mobileName);
       await mobileAtlas.locator('[data-atlas-reset]').click();
       assert(await mobilePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Mobile atlas interactions introduced horizontal overflow');
-      report.mobileAtlas = { markers: 76, yearFilter: true, markerSelection: true, noHorizontalOverflow: true };
+      report.mobileAtlas = { markers: expectedAtlasMarkers, yearFilter: true, markerSelection: true, noHorizontalOverflow: true };
     } finally { await mobileContext.close(); }
 
     for (const viewport of [{ width: 1440, height: 900 }, { width: 820, height: 900 }, { width: 390, height: 844 }]) {

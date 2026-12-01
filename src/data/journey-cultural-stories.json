@@ -332,7 +332,7 @@
   {
     "id": "london",
     "name": "London",
-    "yearLabel": "2014 · 2015",
+    "yearLabel": "2014 · 2015 · 2020",
     "mapId": "london",
     "sections": [
       {
@@ -340,24 +340,16 @@
         "text": "London’s history is visible along the Thames: Roman foundations, medieval power, royal institutions, industrial growth and a continually changing modern city."
       },
       {
-        "heading": "Two confirmed moments",
-        "text": "The Tower of London portrait provides a founder-confirmed 2014 landmark and year. The 2020 portrait places you beside the Earth installation at the Old Royal Naval College in Greenwich."
+        "heading": "Tower of London · 2014",
+        "text": "I identified my photograph at the Tower as a 2014 moment. Founded after the Norman Conquest, the Tower developed as a fortress and royal complex. This context does not claim that I visited particular rooms or exhibitions."
       },
       {
-        "heading": "Food and neighbourhoods",
-        "text": "London’s food culture reflects the people and communities that have shaped the city, from long-established markets to cuisines carried by migration."
+        "heading": "Victoria and Albert Museum · 2015",
+        "text": "A post dated 8 January 2015 records my visit to the V&A. The museum’s collections span art, design and performance; the surviving post does not identify a gallery or exhibition."
       },
       {
-        "heading": "Kew · gardens as living science",
-        "text": "Founded as a botanic garden in 1759, Kew later became a public garden and a scientific institution for plant and fungal research."
-      },
-      {
-        "heading": "Science Museum · innovation in public view",
-        "text": ""
-      },
-      {
-        "heading": "Other London records",
-        "text": "I have not assigned a specific scene or wildlife encounter to either without rechecking those original clips."
+        "heading": "Greenwich · 2020",
+        "text": "A 6 September 2020 portrait places me beside the Earth installation at the Old Royal Naval College. The year and setting are documented; no additional London activity is attached to this moment."
       }
     ],
     "sources": [
@@ -370,15 +362,11 @@
         "url": "https://ornc.org/"
       },
       {
-        "title": "Kew · History of the Gardens",
-        "url": "https://www.kew.org/about-us/history-of-kew"
-      },
-      {
-        "title": "Science Museum · About us",
-        "url": "https://www.sciencemuseum.org.uk/about-us"
+        "title": "Victoria and Albert Museum · About us",
+        "url": "https://www.vam.ac.uk/info/about-us"
       }
     ],
-    "firstPerson": "This chapter places London in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "London appears in several chapters of my archive: the Tower portrait in 2014, a documented V&A visit in 2015, and the Greenwich Earth portrait in 2020. I keep the account to those supported moments."
   },
   {
     "id": "paris",
@@ -696,7 +684,7 @@
       },
       {
         "heading": "A later museum encounter",
-        "text": "The 2024 location record names Moco Museum, housed in Villa Alsberg on Museumplein. Its collection focuses on modern and contemporary art."
+        "text": "The 2024 location entry names Moco Museum, housed in Villa Alsberg on Museumplein. Its collection focuses on modern and contemporary art."
       }
     ],
     "sources": [
@@ -715,7 +703,7 @@
     "name": "Ulm",
     "yearLabel": "2016 · 2017",
     "mapId": "ulm",
-    "firstPerson": "This chapter places Ulm in its wider cultural context. Specific personal experiences appear only where the available evidence supports them.",
+    "firstPerson": "I visited Ulm and the place associated with Albert Einstein’s birth. The archive also contains Minster and Neu-Ulm records from 2016 and Fort Oberer Kuhberg in 2017. I have not matched the Einstein stop to a precise year or day.",
     "sections": [
       {
         "heading": "The Minster and a civic skyline",
@@ -723,7 +711,7 @@
       },
       {
         "heading": "A fort with a difficult later history",
-        "text": "Fort Oberer Kuhberg formed part of Ulm’s nineteenth-century federal fortress. In 1933–35, part of it was used as an early Nazi concentration camp; this history is essential to interpreting the site. The 2017 location record does not state what rooms or interpretation I saw."
+        "text": "Fort Oberer Kuhberg formed part of Ulm’s nineteenth-century federal fortress. In 1933–35, part of it was used as an early Nazi concentration camp; this history is essential to interpreting the site. The 2017 location entry does not state what rooms or interpretation I saw."
       }
     ],
     "sources": [
@@ -740,9 +728,9 @@
   {
     "id": "timisoara",
     "name": "Timișoara",
-    "yearLabel": "2012 · 2013",
+    "yearLabel": "2012",
     "mapId": "timisoara",
-    "firstPerson": "This chapter places Timișoara in its wider cultural context. Specific personal experiences appear only where the available evidence supports them.",
+    "firstPerson": "The recovered album includes a Timișoara Parcul Copiilor entry dated 29 June 2012. This is the album-entry date, not a verified camera-capture date; the park label does not establish what I did there.",
     "sections": [
       {
         "heading": "A city shaped by many administrations",
@@ -757,6 +745,136 @@
       {
         "title": "Timișoara · A short history",
         "url": "https://visit-timisoara.com/firsts/"
+      }
+    ]
+  },
+  {
+    "id": "budapest",
+    "name": "Budapest",
+    "yearLabel": "2013",
+    "mapId": "budapest",
+    "firstPerson": "I confirmed Budapest as one of my 2013 destinations. The archive and my recollection do not establish the exact day, attractions or activities, so this chapter offers city context without turning landmarks into claimed visits.",
+    "sections": [
+      {
+        "heading": "A capital across the Danube",
+        "text": "Budapest’s World Heritage area brings together the river banks, Buda Castle Quarter and Andrássy Avenue. The city’s urban landscape reflects distinct histories on the Buda and Pest sides and later nineteenth-century growth."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Budapest · UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/400/"
+      }
+    ]
+  },
+  {
+    "id": "morahalom",
+    "name": "Mórahalom",
+    "yearLabel": "2013",
+    "mapId": "morahalom",
+    "firstPerson": "I confirmed Mórahalom as a 2013 destination. I have not recovered a specific attraction or activity from the archive, so none is attributed to my visit.",
+    "sections": [
+      {
+        "heading": "A town in the southern Great Plain",
+        "text": "Mórahalom’s tourism information highlights the Szent Erzsébet thermal bath as a local landmark. This is destination context only; the available personal evidence does not show that I visited it."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Visit Mórahalom · Szent Erzsébet Thermal Bath",
+        "url": "https://www.visitmorahalom.hu/hu/latnivalo/szent-erzsebet-morahalmi-gyogyfurdo-6782-morahalom-szent-laszlo-park-4"
+      }
+    ]
+  },
+  {
+    "id": "copenhagen",
+    "name": "Copenhagen",
+    "yearLabel": "2022",
+    "mapId": "copenhagen",
+    "firstPerson": "I confirmed my Copenhagen visit. The Album photo entries are dated 2 July 2022, which supports the year but does not establish a camera capture time or particular attraction. I have not recovered a specific activity from the material reviewed.",
+    "sections": [
+      {
+        "heading": "Harbour, palaces and public history",
+        "text": "Copenhagen’s historical layers can be explored through its harbour, royal sites, museums and design institutions. Nyhavn began as a busy port and remains a public waterfront; neither it nor any museum is named as a personal stop in my archive."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Visit Copenhagen · History museums",
+        "url": "https://www.visitcopenhagen.com/copenhagen/things-to-do/museums-and-attractions/history-museums-in-copenhagen"
+      },
+      {
+        "title": "Visit Copenhagen · Nyhavn",
+        "url": "https://www.visitcopenhagen.com/copenhagen/planning/nyhavn-gdk474735"
+      }
+    ]
+  },
+  {
+    "id": "faro",
+    "name": "Faro",
+    "yearLabel": "2023",
+    "mapId": "faro",
+    "firstPerson": "In Faro I remember the seaside, long beaches, sunshine and local food. The archive contains a place entry dated 28 October 2023. I have not tied the food memory to a particular restaurant or dish.",
+    "sections": [
+      {
+        "heading": "Ria Formosa and the old town",
+        "text": "Faro stands beside the Ria Formosa lagoon system, with an old town shaped by centuries of Mediterranean exchange. The coast, islands and beaches are part of the Algarve landscape that frames my seaside memory."
+      },
+      {
+        "heading": "Food memory, kept specific",
+        "text": "I remember enjoying local food, but the archive does not identify a venue or meal. Algarve seafood traditions are useful cultural context, not a claim about what I ate."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Visit Portugal · A day out in Faro",
+        "url": "https://www.visitportugal.com/en/destinos/algarve/73803"
+      }
+    ]
+  },
+  {
+    "id": "porto",
+    "name": "Porto",
+    "yearLabel": "2023",
+    "mapId": "porto",
+    "firstPerson": "In Porto I explored museums and the city’s cultural heritage. A place entry is dated 3 November 2023, but the material reviewed does not identify which museum I visited, so no individual museum is attributed to me.",
+    "sections": [
+      {
+        "heading": "A historic urban landscape",
+        "text": "Porto’s historic centre, the Luiz I Bridge and the Monastery of Serra do Pilar form an urban landscape with a history extending over two millennia, shaped by the Douro and the city’s connections to the sea."
+      },
+      {
+        "heading": "Museums as cultural infrastructure",
+        "text": "The city’s museums range from national art collections to transport, sacred art and contemporary culture. My experience of visiting museums is confirmed; the specific institutions remain unverified."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Historic Centre of Oporto · UNESCO",
+        "url": "https://whc.unesco.org/en/list/755"
+      },
+      {
+        "title": "Visit Porto · Cultural attractions",
+        "url": "https://visitporto.travel/index.php/en-GB/attraction/culture"
+      }
+    ]
+  },
+  {
+    "id": "lisbon",
+    "name": "Lisbon",
+    "yearLabel": "2023",
+    "mapId": "lisbon",
+    "firstPerson": "The archive records place references in Lisbon from 30 October to 1 November 2023. It does not identify an attraction, museum, meal or activity, so this entry keeps the destination open for a more personal recollection.",
+    "sections": [
+      {
+        "heading": "A city shaped by the estuary",
+        "text": "Lisbon’s relationship with the Tagus and Atlantic helped shape its maritime history, hills, public spaces and architecture. This is city context; the archive does not name a specific site from the visit."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Visit Lisboa · Official visitor guide",
+        "url": "https://www.visitlisboa.com/en"
       }
     ]
   }
