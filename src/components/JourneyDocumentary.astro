@@ -7,6 +7,7 @@ import storyBank from "../data/journey-v3-story-bank.json";
 import placeContexts from "../data/journey-place-context.json";
 import imageVariants from "../data/journey-image-variants.json";
 import illustrationRegister from "../data/journey-v3-illustrations.json";
+import commonsPreviewRegister from "../data/journey-v3-commons-preview.json";
 import { createPublicJourneyStories } from "../lib/journey-story-data";
 
 const canonicalCountry: Record<string, string> = {
@@ -16,13 +17,21 @@ const canonicalCountry: Record<string, string> = {
 const countryByCode = new Map(countryData.features.map((feature: any) => [feature.properties.iso3, feature.properties.name]));
 const countryName = (code: string) => canonicalCountry[code] || countryByCode.get(code) || code;
 const fold = (value = "") => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-const blockedPublicText = /\b(?:archive|album|evidence|place reference|location label|photo entry|post date|record period|candidate|source date|date not established|unverified|private review)\b|not a claim|does not imply|does not establish|without claiming|without assigning|no specific|not recalled|your\s/i;
+const blockedPublicText = /\b(?:archive|album|evidence|place reference|location label|photo entry|post date|post dated|record period|candidate|source date|date not established|unverified|private review|illustrative reference|original photographs?|not recorded|not recalled|documented|supported moments|surviving post)\b|not a claim|does not imply|does not establish|without claiming|without assigning|no specific|atlas uses an approximate|regional marker|the memory includes|precise .{1,60} not|records? my visit/i;
 const cleanText = (value = "") => value.split(/(?<=[.!?])\s+/).filter((sentence) => !blockedPublicText.test(sentence)).join(" ").trim();
 const publicStories = createPublicJourneyStories(authoredStories, storyBank, placeContexts);
-const previewIllustrations = import.meta.env.DEV ? (illustrationRegister as any[]).map((item) => ({
-  ...item,
-  src: `http://127.0.0.1:4330/images/${encodeURIComponent(item.filename)}`,
-})) : [];
+const previewIllustrations = import.meta.env.DEV ? [
+  ...(illustrationRegister as any[]).map((item) => ({
+    ...item,
+    src: `http://127.0.0.1:4330/images/${encodeURIComponent(item.filename)}`,
+  })),
+  ...(commonsPreviewRegister as any[]).map((item) => ({
+    ...item,
+    src: `http://127.0.0.1:4330/images/${encodeURIComponent(item.filename)}`,
+    destination: item.destination,
+    note: item.status,
+  })),
+] : [];
 const storyFor = (destination: any, year: string) => {
   const related = publicStories.filter((story: any) => story.mapId === destination.id || story.id === destination.id);
   const yearStory = related.find((story: any) =>
@@ -82,6 +91,10 @@ const illustrationGallery: Record<string, any[]> = {};
 for (const [label, placeId] of Object.entries(illustrationDestination)) {
   illustrationGallery[placeId] = previewIllustrations.filter((item: any) => item.destination === label);
 }
+for (const item of previewIllustrations.filter((entry: any) => entry.destinationId)) {
+  illustrationGallery[item.destinationId] ||= [];
+  illustrationGallery[item.destinationId].push(item);
+}
 
 const image = (src: string) => (imageVariants as any)[src] || { src };
 const years = Array.from({ length: 21 }, (_, index) => String(2006 + index));
@@ -95,7 +108,7 @@ const mappedPlaces = (atlasData.destinations as any[]).flatMap((destination) =>
     photo: destination.id === "london" && year === "2016" ? approvedPhotos["london-walk"]
       : destination.id === "london" && year === "2020" ? approvedPhotos["london-earth"]
       : approvedPhotos[destination.id] || null,
-    illustrations: illustrationGallery[destination.id] || [],
+    illustrations: (illustrationGallery[destination.id] || []).filter((item: any) => !item.years?.length || item.years.includes(year)),
   })),
 );
 const yearViews = years.map((year) => {
@@ -124,24 +137,47 @@ const safeSections = (story: any) => {
   const sentences = narrative.split(/(?<=[.!?])\s+/).filter(Boolean);
   const foodPattern = /food|cuisine|culinary|gastronom|dish|restaurant|coffee|cooking|pastr|baker|tagine|couscous|polenta|sarmale|goulash|seafood|wine|local table/i;
   const landmarkPattern = /museum|palace|cathedral|church|tower|bridge|square|landmark|park|fort|monument|castle|mosque|madrasa|harbour|waterfall|beach|lake|old town|basilica|temple|garden|theatre|opera|citadel|unesco/i;
-  const food = [...sections.filter((s: any) => foodPattern.test(`${s.heading} ${s.text}`)).map((s: any) => s.text), ...sentences.filter((s: string) => foodPattern.test(s))];
-  const landmarks = [...sections.filter((s: any) => landmarkPattern.test(`${s.heading} ${s.text}`) && !foodPattern.test(`${s.heading} ${s.text}`)).map((s: any) => s.text), ...sentences.filter((s: string) => landmarkPattern.test(s) && !foodPattern.test(s))];
-  const history = [...sections.filter((s: any) => !foodPattern.test(`${s.heading} ${s.text}`) && !landmarkPattern.test(`${s.heading} ${s.text}`)).map((s: any) => s.text), ...sentences.filter((s: string) => !foodPattern.test(s) && !landmarkPattern.test(s))];
-  const unique = (items: string[]) => [...new Set(items)].filter(Boolean);
-  return [
-    { heading: "History & architecture", text: unique(history).join(" ") || narrative },
-    { heading: "Museums & landmarks", text: unique(landmarks).join(" ") },
-    { heading: "Food & local life", text: unique(food).join(" ") },
-    ...sections.filter((section: any) => !foodPattern.test(`${section.heading} ${section.text}`) && !landmarkPattern.test(`${section.heading} ${section.text}`) && section.heading !== "History & architecture")
-      .map((section: any) => ({ heading: section.heading, text: section.text })),
+  const food: string[] = [];
+  const landmarks: string[] = [];
+  const history: string[] = [];
+  const seen = new Set<string>();
+  const addSentence = (sentence: string, heading = "") => {
+    const text = cleanText(sentence.trim());
+    const key = text.toLocaleLowerCase();
+    if (!text || seen.has(key)) return;
+    seen.add(key);
+    const subject = `${heading} ${text}`;
+    if (foodPattern.test(subject)) food.push(text);
+    else if (landmarkPattern.test(subject)) landmarks.push(text);
+    else history.push(text);
+  };
+  for (const section of sections) {
+    const sentences = section.text.split(/(?<=[.!?])\s+/).filter(Boolean);
+    for (const sentence of sentences) addSentence(sentence, section.heading);
+  }
+  for (const sentence of narrative.split(/(?<=[.!?])\s+/).filter(Boolean)) addSentence(sentence);
+  const result = [
+    { heading: "History & architecture", text: history.join(" ") },
+    { heading: "Museums & landmarks", text: landmarks.join(" ") },
+    { heading: "Food & local life", text: food.join(" ") },
   ].filter((section) => section.text);
+  if (result.length) return result;
+  return narrative ? [{ heading: "Place and culture", text: narrative }] : [];
 };
 
 const shortDescription = (place: any) => {
   const personal = cleanText(place.story?.firstPerson || "");
+  const genericVisit = /^I (?:remember )?visiting .{1,100}(?:around|in) 20\d{2}\.?$/i.test(personal);
+  if (personal && !genericVisit && !/here i place that journey|part of my travel story/i.test(personal)) return personal;
+  const sourceText = [place.story?.narrative || "", ...(place.story?.sections || []).map((section: any) => section.text || "")]
+    .map((text) => cleanText(text))
+    .filter(Boolean)
+    .join(" ");
+  const sentences = [...new Set(sourceText.split(/(?<=[.!?])\s+/).filter(Boolean))];
+  const description = sentences.slice(0, 2).join(" ");
+  if (description) return description;
   if (personal && !/here i place that journey|part of my travel story/i.test(personal)) return personal;
-  const narrative = cleanText(place.story?.narrative || "");
-  return narrative.split(/(?<=[.!?])\s+/).slice(0, 2).join(" ") || `A city chapter from ${place.year}.`;
+  return "";
 };
 ---
 
@@ -220,7 +256,7 @@ const shortDescription = (place: any) => {
                               <div class="card-meta"><time datetime={year}>{year}</time><span>{place.kind === "city" ? "City" : "Place"}</span></div>
                               <h4>{place.name}</h4>
                               <p class="destination-description">{shortDescription(place)}</p>
-                              {personal && !/^(this chapter|the archive|the available evidence|specific personal experiences)/i.test(personal) && <p class="personal-line">{personal}</p>}
+                              {personal && personal !== shortDescription(place) && !/^(this chapter|the archive|the available evidence|specific personal experiences|i (?:remember )?visiting .{1,100}(?:around|in) 20\d{2}\.?$)/i.test(personal) && !/here i place that journey|part of my travel story/i.test(personal) && <p class="personal-line">{personal}</p>}
                               <details class="story-details">
                                 <summary>Explore the story <span aria-hidden="true">＋</span></summary>
                                 <div class="story-content">

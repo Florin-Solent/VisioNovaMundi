@@ -5,7 +5,13 @@ import { basename, extname, resolve, sep } from 'node:path';
 const base = resolve('output/release-qa/early-romanian-photo-review');
 const imageRoot = resolve(base, 'images');
 const records = JSON.parse(await readFile(resolve(base, 'approval-register.json'), 'utf8'));
-const allowed = new Set(records.map(record => basename(record.thumbnail)));
+const commonsRecords = await readFile(resolve(base, 'commons-register.json'), 'utf8')
+  .then(JSON.parse)
+  .catch(() => []);
+const allowed = new Set([
+  ...records.map(record => basename(record.thumbnail)),
+  ...commonsRecords.map(record => basename(record.filename)),
+]);
 const mime = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 
 const server = createServer(async (request, response) => {

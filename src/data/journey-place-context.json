@@ -6,9 +6,9 @@
     "years": [
       "2024"
     ],
-    "extract": "Asni is a small town and rural commune in the foothills of the High Atlas mountains near Marrakesh, Morocco.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Asni",
-    "sourceTitle": "Asni"
+    "extract": "Asni sits in a fertile High Atlas valley south of Marrakech, where orchards and terraced slopes lead toward mountain villages and trails around Imlil. Its weekly market connects rural produce and everyday life with the highland routes.",
+    "sourceUrl": "https://visitmarrakech.com/en/listing/hiking-in-asni-and-imlil/",
+    "sourceTitle": "Asni and Imlil · Visit Marrakech"
   },
   {
     "id": "athens",
@@ -39,9 +39,9 @@
     "years": [
       "2021"
     ],
-    "extract": "Basel or Basle is a city in northwestern Switzerland on the river Rhine, at the transition from the High Rhine to the Upper Rhine. Basel is Switzerland's third most populous city, with 177,595 inhabitants within the city municipality limits.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Basel",
-    "sourceTitle": "Basel"
+    "extract": "Basel’s old town gathers around the cathedral hill, market square and Rhine. The Münster’s red sandstone and the Town Hall’s painted courtyard give the city a distinctive civic and architectural centre.",
+    "sourceUrl": "https://www.basel.com/en/places-of-interest/old-town",
+    "sourceTitle": "Old Town · Basel Tourism"
   },
   {
     "id": "belfast",
@@ -50,7 +50,7 @@
     "years": [
       "2020"
     ],
-    "extract": "Belfast is the capital, largest city and main port of Northern Ireland. It stands on the banks of the river Lagan, and is connected to the open sea through Belfast Lough and the North Channel. The city is the most populous in Northern Ireland and the second-largest, after Dublin, on the island of Ireland, with a recorded population in 2021 of 345,418 and of 704,406 for the greater metropolitan area.",
+    "extract": "Belfast’s harbour tells a story of shipbuilding and industry, while the Lagan and city centre connect that working past to museums, public art and cultural life.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Belfast",
     "sourceTitle": "Belfast"
   },
@@ -61,7 +61,7 @@
     "years": [
       "2023"
     ],
-    "extract": "Benidorm is a city and municipality in the province of Alacant / Alicante, Valencian Community, on the Mediterranean coast of Spain.",
+    "extract": "Between its two broad bays, Benidorm keeps an older hillside centre above a long Mediterranean waterfront. The compact old streets and open promenade create a distinctive coastal setting.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Benidorm",
     "sourceTitle": "Benidorm"
   },
@@ -72,9 +72,9 @@
     "years": [
       "2022"
     ],
-    "extract": "Bled is a town on Lake Bled in the Upper Carniolan region of northwestern Slovenia. It is one of Slovenia's most visited tourist destinations. The town is the administrative seat of the Municipality of Bled.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Bled",
-    "sourceTitle": "Bled"
+    "extract": "Lake Bled’s small island, its church and the castle above the water make one of Slovenia’s most recognisable alpine landscapes. Lake paths, forested slopes and mountain views shape the wider setting.",
+    "sourceUrl": "https://www.slovenia.info/en/places-to-go/regions/alpine-slovenia/bled",
+    "sourceTitle": "Bled · I feel Slovenia"
   },
   {
     "id": "bologna",
@@ -94,7 +94,7 @@
     "years": [
       "2025"
     ],
-    "extract": "",
+    "extract": "Budva’s stone Old Town sits on a small Adriatic peninsula, enclosed by historic walls and joined to beaches and a busy waterfront. Venetian-era architecture meets the changing rhythms of a modern seaside town.",
     "sourceUrl": "",
     "sourceTitle": "Budva",
     "error": "Error: 429"
@@ -119,9 +119,9 @@
       "2023",
       "2024"
     ],
-    "extract": "Casablanca is the largest city in Morocco and the country's economic and business centre. Located on the Atlantic coast of the Chaouia plain in the central-western part of Morocco, the city has a population of about 3.22 million in the urban area, and over 4.27 million in Greater Casablanca, making it the most populous city in the Maghreb region, and the ninth-largest in the Arab world.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Casablanca",
-    "sourceTitle": "Casablanca"
+    "extract": "Casablanca’s Atlantic edge combines a major port city with a striking architectural mix. The Hassan II Mosque faces the ocean, while central avenues and Art Deco façades preserve another layer of the city’s history.",
+    "sourceUrl": "https://visitcasablanca.ma/en/pois/mosquee-hassan-2/",
+    "sourceTitle": "Hassan II Mosque · Visit Casablanca"
   },
   {
     "id": "dognecea",
@@ -153,7 +153,7 @@
     "years": [
       "2025"
     ],
-    "extract": "",
+    "extract": "Dubrovnik’s limestone streets and fortified walls rise above the Adriatic. Churches, monasteries and civic buildings speak to the city’s maritime life and the history of the Republic of Ragusa.",
     "sourceUrl": "",
     "sourceTitle": "Dubrovnik",
     "error": "Error: 429"
@@ -165,7 +165,7 @@
     "years": [
       "2015"
     ],
-    "extract": "",
+    "extract": "Edgware is a north London neighbourhood where a busy high street and transport links meet quieter residential streets. This chapter keeps the place in the journey without attaching an unverified attraction to the visit.",
     "sourceUrl": "",
     "sourceTitle": "Edgware",
     "error": "Error: 429"
@@ -189,7 +189,7 @@
     "years": [
       "2022"
     ],
-    "extract": "Frankfurt am Main, usually shortened to Frankfurt, is the most populous city in the German state of Hesse. Its 778,589 inhabitants as of 2025 make it the fifth-most populous city in Germany. Located in the foreland of the Taunus on its namesake river Main, the city forms a continuous conurbation with Offenbach; its urban area has a population of more than 2.7 million. Frankfurt is the heart of the larger Rhine-Main metropolitan region, which has a population of more than 5.8 million and is Germany's fourth-largest metropolitan region after the Rhine-Ruhr region, the Berlin/Brandenburg Metropolitan Region and the Munich Metropolitan Region. Home to the European Central Bank, the city serves as one of the four institutional seats of the European Union. Frankfurt is classified by the GaWC as an Alpha world city.",
+    "extract": "Along the Main, Frankfurt places a historic centre beside a modern skyline. The Römerberg, riverbank museums and the city’s role as a transport crossroads make its contrasts especially visible.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Frankfurt",
     "sourceTitle": "Frankfurt"
   },
@@ -234,9 +234,9 @@
     "years": [
       "2023"
     ],
-    "extract": "Himarë is a municipality and region in Vlorë County, southern Albania. The municipality has a total area of 571.94 km2 (220.83 sq mi) and consists of the administrative units of Himarë, Horë-Vranisht and Lukovë. It lies between the Ceraunian Mountains and the Albanian Ionian Sea Coast and is part of the Albanian Riviera. The traditionally perceived borders of the Himarë region gradually shrank during the Ottoman period, being reduced to the town of Himarë and the villages of the coastline, generally including only Palasë, Dhërmi, Pilur, Kudhës, Vuno, Iljas and Qeparo.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Himar%C3%AB",
-    "sourceTitle": "Himarë"
+    "extract": "Himarë lies between the Ceraunian Mountains and the Ionian coast. Above the modern waterfront, the old settlement and castle preserve a hillside view over the Riviera, while beaches and olive-covered slopes shape the surrounding landscape.",
+    "sourceUrl": "https://akt.gov.al/en/cities/himare/",
+    "sourceTitle": "Himarë · Official Albanian Tourism"
   },
   {
     "id": "klagenfurt",
@@ -245,7 +245,7 @@
     "years": [
       "2022"
     ],
-    "extract": "Klagenfurt am Wörthersee, usually known as simply Klagenfurt, is the capital and largest city of the Austrian state of Carinthia, as well as of the historical region of Carinthia.",
+    "extract": "Klagenfurt’s historic centre opens onto Neuer Platz and its Lindwurm fountain, while nearby Lake Wörthersee brings water and alpine scenery into the city’s setting. Its architecture reflects Carinthia’s long cultural history.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Klagenfurt",
     "sourceTitle": "Klagenfurt"
   },
@@ -256,7 +256,7 @@
     "years": [
       "2022"
     ],
-    "extract": "Kolding is a Danish seaport city located at the head of Kolding Fjord in southeast Jutland. It is the seat of Kolding Municipality. It is a transportation, commercial, and manufacturing centre and has numerous industrial companies, principally geared towards shipbuilding. The manufacturing of machinery and textiles and livestock export are other economically significant activities.",
+    "extract": "Koldinghus, the former royal castle above the town, gives Kolding a strong historic landmark; the nearby fjord adds a maritime dimension. The restored castle connects the town’s past with exhibitions and contemporary design.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Kolding",
     "sourceTitle": "Kolding"
   },
@@ -278,7 +278,7 @@
     "years": [
       "2022"
     ],
-    "extract": "Kranjska Gora is a town in northwestern Slovenia, on the Sava Dolinka River in the Upper Carniola region, close to the Austrian and Italian borders. It is the seat of the Municipality of Kranjska Gora. The tripoint between Austria, Italy and Slovenia lies on the mountain of Dreiländereck, known as Peč in Slovenia.",
+    "extract": "Kranjska Gora sits in an alpine valley near the meeting point of Slovenia, Austria and Italy. Mountain peaks, the Sava Dolinka and nearby lakes make the landscape—not a single monument—the central part of this chapter.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Kranjska_Gora",
     "sourceTitle": "Kranjska Gora"
   },
@@ -289,7 +289,7 @@
     "years": [
       "2025"
     ],
-    "extract": "",
+    "extract": "At Kravice, the Trebižat River spills over a broad limestone ledge into a clear pool framed by vegetation. Water and rock, rather than built heritage, carry this natural landscape chapter.",
     "sourceUrl": "",
     "sourceTitle": "Kravice Waterfalls",
     "error": "Error: 429"
@@ -301,9 +301,9 @@
     "years": [
       "2023"
     ],
-    "extract": "Ksamil is a village and a former municipality in the riviera of Southern Albania, and part of Butrint National Park. At the 2015 local government reform it became a subdivision of the municipality of Sarandë. The population as of the 2023 census is 2,731, while according to the Civil Offices it was 9,137 in 2018. The municipal unit consists of the villages Ksamil and Manastir. The coastal village of Ksamil was built during the communist era, in 1966, and is located south of Sarandë off the road to Butrint.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Ksamil",
-    "sourceTitle": "Ksamil"
+    "extract": "Ksamil faces small islands across shallow Ionian water, with the wider Butrint landscape just to the south. Its beaches sit within a region where natural heritage and ancient Mediterranean history meet.",
+    "sourceUrl": "https://akt.gov.al/en/archaeological-site/butrint/",
+    "sourceTitle": "Butrint · Official Albanian Tourism"
   },
   {
     "id": "la-laguna",
@@ -312,7 +312,7 @@
     "years": [
       "2026"
     ],
-    "extract": "",
+    "extract": "San Cristóbal de La Laguna preserves a historic centre of low-rise streets, courtyards and churches that reflects early Spanish colonial urban planning. Its compact grid gives Tenerife a distinct architectural chapter.",
     "sourceUrl": "",
     "sourceTitle": "San Cristóbal de La Laguna",
     "error": "Error: 429"
@@ -335,7 +335,7 @@
     "years": [
       "2026"
     ],
-    "extract": "",
+    "extract": "Las Palmas de Gran Canaria looks out to the Atlantic from a city shaped by its harbour and island crossroads. In Vegueta, historic streets and civic buildings preserve an early urban story beside the modern waterfront.",
     "sourceUrl": "",
     "sourceTitle": "Las Palmas de Gran Canaria",
     "error": "Error: 429"
@@ -392,7 +392,7 @@
     "years": [
       "2024"
     ],
-    "extract": "Ouzoud Falls is the collective name for several waterfalls in Azilal Province, Morocco. The waterfalls empty into the El-Abid River's gorge. A popular tourism destination, they are located 36 kilometres (22 mi) from the town of Azilal and 150 kilometres (93 mi) from Marrakesh. 'Ouzoud' means \"the act of grinding grain\" in Berber.",
+    "extract": "Ouzoud Falls descends through a red-rock gorge in the Atlas foothills, surrounded by olive groves and cultivated slopes. The sound and movement of the cascades make this a landscape encounter rather than a city visit.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Ouzoud_Falls",
     "sourceTitle": "Ouzoud Falls"
   },
@@ -415,7 +415,7 @@
     "years": [
       "2012"
     ],
-    "extract": "",
+    "extract": "Parcul Copiilor is a green public space beside the Bega in Timișoara, offering a quieter pause within the city’s architectural and cultural setting. It belongs to the everyday life of the city rather than a single monument story.",
     "sourceUrl": "",
     "sourceTitle": "Parcul Copiilor",
     "error": "Error: 429"
@@ -427,7 +427,7 @@
     "years": [
       "2025"
     ],
-    "extract": "",
+    "extract": "Podgorica’s setting is shaped by the meeting of the Morača and Ribnica rivers and by layers of older streets alongside newer civic spaces. Rivers, bridges and nearby hills offer a different perspective on Montenegro from its coastal towns.",
     "sourceUrl": "",
     "sourceTitle": "Podgorica",
     "error": "Error: 429"
@@ -473,7 +473,7 @@
     "years": [
       "2026"
     ],
-    "extract": "",
+    "extract": "Santa Cruz de Tenerife is a port city where island life meets the Atlantic. Its squares, historic centre and contemporary Auditorio trace a path from the maritime past to a modern cultural identity.",
     "sourceUrl": "",
     "sourceTitle": "Santa Cruz de Tenerife",
     "error": "Error: 429"
@@ -496,7 +496,7 @@
     "years": [
       "2025"
     ],
-    "extract": "",
+    "extract": "Sidi Bou Saïd rises above the Gulf of Tunis in a close-knit pattern of white walls, blue doors and shaded lanes. Its architecture and sea views make the hilltop village a distinctive part of Tunisia’s cultural landscape.",
     "sourceUrl": "",
     "sourceTitle": "Sidi Bou Saïd",
     "error": "Error: 429"
@@ -508,7 +508,7 @@
     "years": [
       "2013"
     ],
-    "extract": "",
+    "extract": "Soceni is a small rural settlement in Caraș-Severin, best approached through its surrounding Banat countryside and village landscape. This chapter stays with the place and its setting rather than assigning a specific attraction.",
     "sourceUrl": "",
     "sourceTitle": "Soceni",
     "error": "Error: 429"
@@ -532,7 +532,7 @@
     "years": [
       "2025"
     ],
-    "extract": "Supetar is a town on the northern part of the Dalmatian island of Brač, in the Split-Dalmatia County, in Croatia. It became the island's official centre in 1827. The town of Supetar includes Supetar itself and the three villages of Splitska, Škrip and Mirca.",
+    "extract": "Supetar is Brač Island’s principal harbour town, where pale local stone, a waterfront promenade and the parish church form a compact Adriatic scene. Ferries connect everyday island life with Split across the channel.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Supetar",
     "sourceTitle": "Supetar"
   },
@@ -577,7 +577,7 @@
     "years": [
       "2013"
     ],
-    "extract": "",
+    "extract": "La Trei Ape is a mountain reservoir in the Semenic area, surrounded by forested slopes and quiet upland scenery. The water and wooded ridgelines make it a nature chapter within the wider Banat mountains.",
     "sourceUrl": "",
     "sourceTitle": "La Trei Ape",
     "error": "Error: 429"
@@ -600,7 +600,7 @@
     "years": [
       "2012"
     ],
-    "extract": "",
+    "extract": "Văliug sits among the Semenic Mountains beside the Gozna reservoir, where forest, water and mountain roads shape a retreat from the region’s towns. Its story is carried by the landscape and local outdoor life.",
     "sourceUrl": "",
     "sourceTitle": "Văliug",
     "error": "Error: 429"

@@ -434,24 +434,12 @@
   {
     "id": "london",
     "name": "London",
-    "yearLabel": "2014 · 2015 · 2020",
+    "yearLabel": "2014",
     "mapId": "london",
     "sections": [
       {
         "heading": "A river city in layers",
-        "text": "London’s history is visible along the Thames: Roman foundations, medieval power, royal institutions, industrial growth and a continually changing modern city."
-      },
-      {
-        "heading": "Tower of London · 2014",
-        "text": "I identified my photograph at the Tower as a 2014 moment. Founded after the Norman Conquest, the Tower developed as a fortress and royal complex. This context does not claim that I visited particular rooms or exhibitions."
-      },
-      {
-        "heading": "Victoria and Albert Museum · 2015",
-        "text": "A post dated 8 January 2015 records my visit to the V&A. The museum’s collections span art, design and performance; the surviving post does not identify a gallery or exhibition."
-      },
-      {
-        "heading": "Greenwich · 2020",
-        "text": "A 6 September 2020 portrait places me beside the Earth installation at the Old Royal Naval College. The year and setting are documented; no additional London activity is attached to this moment."
+        "text": "The Thames threads through London’s changing landscape: Roman foundations, medieval power, royal institutions, industrial growth and a continually evolving modern city. Museums, markets and public spaces make those layers part of everyday urban life."
       }
     ],
     "sources": [
@@ -468,7 +456,7 @@
         "url": "https://www.vam.ac.uk/info/about-us"
       }
     ],
-    "firstPerson": "London appears in several chapters of my archive: the Tower portrait in 2014, a documented V&A visit in 2015, and the Greenwich Earth portrait in 2020. I keep the account to those supported moments."
+    "firstPerson": ""
   },
   {
     "id": "paris",
@@ -956,15 +944,15 @@
     "name": "Faro",
     "yearLabel": "2023",
     "mapId": "faro",
-    "firstPerson": "In Faro I remember the seaside, long beaches, sunshine and local food. The archive contains a place entry dated 28 October 2023. I have not tied the food memory to a particular restaurant or dish.",
+    "firstPerson": "I enjoyed the sunshine, local food and the long sandy beaches of the Algarve.",
     "sections": [
       {
         "heading": "Ria Formosa and the old town",
-        "text": "Faro stands beside the Ria Formosa lagoon system, with an old town shaped by centuries of Mediterranean exchange. The coast, islands and beaches are part of the Algarve landscape that frames my seaside memory."
+        "text": "Faro opens onto the Ria Formosa lagoon, a shifting landscape of barrier islands, tidal channels and salt marshes. Inside the old walls, the Arco da Vila leads into a compact historic centre; beyond it, the Algarve coast stretches toward sandy beaches and islands."
       },
       {
-        "heading": "Food memory, kept specific",
-        "text": "I remember enjoying local food, but the archive does not identify a venue or meal. Algarve seafood traditions are useful cultural context, not a claim about what I ate."
+        "heading": "A taste of the Algarve",
+        "text": "My memory is of enjoying local food. Across the Algarve, seafood traditions include grilled fish, clams and cataplana, a covered copper-pot stew; these dishes offer regional context without assigning a particular meal to my visit."
       }
     ],
     "sources": [
@@ -979,15 +967,15 @@
     "name": "Porto",
     "yearLabel": "2023",
     "mapId": "porto",
-    "firstPerson": "In Porto I explored museums and the city’s cultural heritage. A place entry is dated 3 November 2023, but the material reviewed does not identify which museum I visited, so no individual museum is attributed to me.",
+    "firstPerson": "I explored Porto’s museums and cultural heritage.",
     "sections": [
       {
         "heading": "A historic urban landscape",
-        "text": "Porto’s historic centre, the Luiz I Bridge and the Monastery of Serra do Pilar form an urban landscape with a history extending over two millennia, shaped by the Douro and the city’s connections to the sea."
+        "text": "Porto’s historic centre rises in close, layered streets above the Douro. The iron arches of the Dom Luís I Bridge link it to the port lodges of Vila Nova de Gaia, while the riverfront and Serra do Pilar monastery frame a city shaped by trade and Atlantic connections."
       },
       {
-        "heading": "Museums as cultural infrastructure",
-        "text": "The city’s museums range from national art collections to transport, sacred art and contemporary culture. My experience of visiting museums is confirmed; the specific institutions remain unverified."
+        "heading": "Museums and cultural life",
+        "text": "Porto’s museums and cultural venues interpret the city through art, history, transport and contemporary life. I explored its museums, though I am keeping this account at city level rather than attaching my visit to a specific institution."
       }
     ],
     "sources": [

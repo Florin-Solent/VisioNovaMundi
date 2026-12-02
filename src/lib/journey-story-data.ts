@@ -4,7 +4,7 @@ const publicSections = (sections: any[] = []) => sections.filter((section) =>
 );
 
 const yearTokens = (label = "") => label.split(/[·,–-]/).map((year) => year.trim()).filter(Boolean);
-const privateEditorialText = /\b(?:archive|album|evidence|place reference|location label|photo entry|post date|record period|candidate|source date|date not established|unverified)\b|(?:does not|not) (?:establish|identify|prove|claim)|place label|location tag/i;
+const privateEditorialText = /\b(?:archive|album|evidence|place reference|location label|photo entry|post date|post dated|record period|candidate|source date|date not established|unverified|documented|supported moments|surviving post)\b|(?:does not|not) (?:establish|identify|prove|claim)|place label|location tag|records? my visit|no additional .* attached/i;
 const cleanParagraph = (value = "") => value
   .split(/(?<=[.!?])\s+/)
   .filter((sentence) => !privateEditorialText.test(sentence))
@@ -13,7 +13,15 @@ const cleanParagraph = (value = "") => value
 const cleanSections = (sections: any[] = []) => publicSections(sections)
   .map((section) => ({ ...section, text: cleanParagraph(section.text) }))
   .filter((section) => section.text && !privateEditorialText.test(section.heading));
-const cleanFirstPerson = (value = "") => privateEditorialText.test(value) ? "" : value;
+const genericFirstPerson = /^I (?:remember )?visiting .+(?:around|in) 20\d{2}\.?$/i;
+const cleanFirstPerson = (value = "") => value
+  .split(/(?<=[.!?])\s+/)
+  .filter((sentence) => !privateEditorialText.test(sentence)
+    && !genericFirstPerson.test(sentence.trim())
+    && !/^(?:I visited .+\. )?Here I place that journey alongside the history and cultural life of the place\.?$/i.test(sentence.trim())
+    && !/\b(?:original photographs?|illustrative reference|lost (?:photos|photographs)|not recorded|not recalled|not remembered|no surviving photograph|specific personal experience)\b/i.test(sentence))
+  .join(" ")
+  .trim();
 
 export const createPublicJourneyStories = (authored: any[], storyBank: any[], placeContexts: any[]) => {
   const cleanedAuthored = authored.map((story) => ({
@@ -45,6 +53,8 @@ export const createPublicJourneyStories = (authored: any[], storyBank: any[], pl
     .map((item) => item.id)));
   const unmatchedBank = storyBank.filter((story) => !coveredBankStories.has(story.id)).map((story) => ({
     ...story,
+    firstPerson: cleanFirstPerson(story.firstPerson || ""),
+    narrative: cleanParagraph(story.narrative || ""),
     sections: cleanSections(story.sections || []),
   }));
   const coveredIds = new Set([...merged, ...unmatchedBank].flatMap((story) => [story.id, story.mapId].filter(Boolean)));

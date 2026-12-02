@@ -204,9 +204,11 @@
     "country": "United Kingdom",
     "mapId": "london",
     "narrative": "Founded after the Great Exhibition of 1851, the V&A is the world's largest museum of decorative arts and design. Its halls hold Raphael's Cartoons, fashion and textiles, Tipu's Tiger, Islamic art and the Cast Courts.",
-    "firstPerson": "I remember visiting Victoria and Albert Museum, London around 2015.",
+    "firstPerson": "I explored the Victoria and Albert Museum in 2015.",
     "sections": [],
-    "sources": []
+    "sources": [
+      { "title": "Victoria and Albert Museum · About us", "url": "https://www.vam.ac.uk/info/about-us" }
+    ]
   },
   {
     "id": "bank-ulm-2016",
@@ -292,9 +294,12 @@
     "country": "United Kingdom",
     "mapId": "london",
     "narrative": "Maritime Greenwich is a UNESCO site, home to the Royal Observatory and the Prime Meridian (0° longitude), the Cutty Sark and the Painted Hall. Richmond Park, a royal park since 1625, shelters herds of red and fallow deer.",
-    "firstPerson": "I remember visiting Greenwich and Richmond Park, London around 2020.",
+    "firstPerson": "I explored Greenwich and Richmond Park in 2020.",
     "sections": [],
-    "sources": []
+    "sources": [
+      { "title": "Maritime Greenwich · UNESCO World Heritage Centre", "url": "https://whc.unesco.org/en/list/795/" },
+      { "title": "Old Royal Naval College · Helios and Earth installations", "url": "https://ornc.org/helios-artwork/luke-jerrams-artworks-in-the-painted-hall/" }
+    ]
   },
   {
     "id": "bank-glasgow-and-belfast-2020",
@@ -429,15 +434,32 @@
     "sources": []
   },
   {
-    "id": "bank-tirana-and-sarande-2023",
-    "name": "Tirana and Sarandë",
+    "id": "bank-tirana-2023",
+    "name": "Tirana",
     "yearLabel": "2023",
     "country": "Albania",
     "mapId": "tirana",
-    "narrative": "Tirana has Skanderbeg Square, the Et'hem Bey Mosque and brightly painted buildings, plus the Bunk'Art museums on the communist era. Sarandë sits on the Ionian coast across from Corfu, near the ancient city of Butrint (UNESCO) and the beaches of Ksamil. Tepelenë has the fortress of Ali Pasha.",
-    "firstPerson": "I remember visiting Tirana and Sarandë around 2023.",
+    "narrative": "Tirana’s central square is named for Skanderbeg, the 15th-century leader associated with Albanian resistance to Ottoman expansion. Nearby, the Et’hem Bey Mosque preserves an Ottoman-era layer of the city, while Bunk’Art uses former Cold War bunkers to interpret Albania’s recent history. Brightly painted façades add a more contemporary chapter to the capital’s streets.",
+    "firstPerson": "I remember visiting Tirana around 2023.",
     "sections": [],
-    "sources": []
+    "sources": [
+      { "title": "Official Tirana Tourism · A one-day city route", "url": "https://akt.gov.al/en/itineraries/1-day-tour-in-Tirana/" },
+      { "title": "Official Tirana Tourism · Skanderbeg Square", "url": "https://akt.gov.al/en/skanderbeg-monument-and-square/" }
+    ]
+  },
+  {
+    "id": "bank-sarande-2023",
+    "name": "Sarandë",
+    "yearLabel": "2023",
+    "country": "Albania",
+    "mapId": "saranda",
+    "narrative": "Sarandë curves around an Ionian bay opposite Corfu. Its waterfront looks across a sea corridor that has connected southern Albania with Greece for centuries. Inland, the archaeological landscape of Butrint preserves Greek, Roman, Byzantine and Venetian layers; the beaches and small islands around Ksamil belong to the same southern coastal setting.",
+    "firstPerson": "I remember visiting Sarandë around 2023.",
+    "sections": [],
+    "sources": [
+      { "title": "Official Albanian Tourism · Sarandë", "url": "https://akt.gov.al/en/cities/Saranda/" },
+      { "title": "Official Albanian Tourism · Butrint", "url": "https://akt.gov.al/en/archaeological-site/butrint/" }
+    ]
   },
   {
     "id": "bank-faro-2023",
