@@ -1,0 +1,843 @@
+[
+  {
+    "id": "bank-bargau-mountains-2006",
+    "name": "Bârgău Mountains",
+    "yearLabel": "2006",
+    "country": "Romania",
+    "mapId": "bargau-region",
+    "narrative": "A wooded mountain land in northern Transylvania, crossed by the Tihuța Pass (the \"Borgo Pass\" of Bram Stoker's *Dracula*). Villages of timber houses, hay meadows and steep forest roads give the region a quiet, unhurried character. Local tables lean on smoked meats, polenta with sour cream and fresh cheese.",
+    "firstPerson": "I remember travelling through Bârgău Mountains around 2006.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-bistrita-2006",
+    "name": "Bistrița",
+    "yearLabel": "2006",
+    "country": "Romania",
+    "mapId": "bistrita",
+    "narrative": "A town founded by Transylvanian Saxons in the Middle Ages, centred on a long market square lined with arcaded merchant houses. The Evangelical Church, with its tall Gothic spire, dominates the skyline. Stoker's Jonathan Harker passes through \"Bistritz\" at the start of his journey to Dracula's castle, so the town has a gentle literary reputation.",
+    "firstPerson": "I remember travelling through Bistrița around 2006.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-cluj-napoca-2006",
+    "name": "Cluj-Napoca",
+    "yearLabel": "2006",
+    "country": "Romania",
+    "mapId": "cluj-napoca",
+    "narrative": "Transylvania's student capital, with a Gothic landmark in St Michael's Church on Piața Unirii and the birthplace of King Matthias Corvinus a few streets away. The Botanical Garden, Central Park and the old university quarter give the city its green and youthful mood. Cafés and bakeries serve cozonac, papanași and strong coffee.",
+    "firstPerson": "I remember travelling through Cluj-Napoca around 2006.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-otelu-rosu-2007",
+    "name": "Oțelu Roșu",
+    "yearLabel": "2007",
+    "country": "Romania",
+    "mapId": "otelu-rosu",
+    "narrative": "An industrial town in the Banat shaped by iron and steel since Habsburg times, when it was called Ferdinandsberg. Its story is one of workers' neighbourhoods, foundries and a community built around a single industry. It sits close to the wooded hills of Caraș-Severin.",
+    "firstPerson": "I remember travelling through Oțelu Roșu around 2007.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-caransebes-2007",
+    "name": "Caransebeș",
+    "yearLabel": "2007",
+    "country": "Romania",
+    "mapId": "caransebes",
+    "narrative": "An old crossroads town in the Banat with a long history of Roman, medieval and Habsburg layers. It is remembered for the Battle of Karansebes of 1788, a legendary night of panic in the Austrian army. Mountains rise to the south toward Retezat and Țarcu.",
+    "firstPerson": "I remember travelling through Caransebeș around 2007.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-lugoj-2008",
+    "name": "Lugoj",
+    "yearLabel": "2008",
+    "country": "Romania",
+    "mapId": "lugoj",
+    "narrative": "A Banat town on the Timiș River, known for its multi-ethnic past and its musical tradition, which produced composers such as Tiberiu Brediceanu and Filaret Barbu. Churches of several faiths stand close together. Local cooking mixes Romanian, Hungarian, Swabian and Serbian influences.",
+    "firstPerson": "I remember travelling through Lugoj around 2008.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-motru-2008",
+    "name": "Motru",
+    "yearLabel": "2008",
+    "country": "Romania",
+    "mapId": "motru",
+    "narrative": "A town of Oltenia that grew with the lignite industry in the twentieth century. Its story is about post-war planning, mining families and the landscape of lakes and open pits that followed. It shows another side of Romania's industrial heritage.",
+    "firstPerson": "I remember travelling through Motru around 2008.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-poiana-marului-caras-severin-2009",
+    "name": "Poiana Mărului (Caraș-Severin)",
+    "yearLabel": "2009",
+    "country": "Romania",
+    "mapId": "poiana-marului-caras",
+    "narrative": "A village in the Banat mountains close to the Semenic range, with forest, meadows and clear streams. This is the village in Caraș-Severin, not the resort of the same name in Brașov County. Traditional Banat food includes sarmale, polenta and home-made plum brandy.",
+    "firstPerson": "I remember travelling through Poiana Mărului (Caraș-Severin) around 2009.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-garana-and-valiug-2012",
+    "name": "Gărâna and Văliug",
+    "yearLabel": "2012",
+    "country": "Romania",
+    "mapId": "garana",
+    "narrative": "Gărâna is a mountain village founded in the nineteenth century by Bohemian German settlers, and today hosts a well-known summer jazz festival. Nearby Văliug Lake is a reservoir on the Bârzava river among spruce forest. Together they make a classic Banat mountain escape.",
+    "firstPerson": "I remember visiting Gărâna and Văliug around 2012.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-cheile-carasului-and-pestera-valeaga-2012",
+    "name": "Cheile Carașului and Peștera Văleaga",
+    "yearLabel": "2012",
+    "country": "Romania",
+    "mapId": "valeaga-cave-2012",
+    "narrative": "The Caraș gorge cuts through limestone in the Semenic–Cheile Carașului National Park, with cliffs, trails, caves and karst springs. Peștera Văleaga is signposted within the trail network.",
+    "firstPerson": "I remember visiting Cheile Carașului and Peștera Văleaga around 2012.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-timisoara-2012",
+    "name": "Timișoara",
+    "yearLabel": "2012",
+    "country": "Romania",
+    "mapId": "timisoara",
+    "narrative": "The Banat's capital and a city of firsts: the first in continental Europe with electric street lighting (1884) and the place where the December 1989 Revolution began. Piața Victoriei, Union Square, the Orthodox Cathedral and the parks, including Parcul Copiilor, make it a city of walkable beauty and Secession-style façades.",
+    "firstPerson": "I remember visiting Timișoara around 2012.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-szeged-2013",
+    "name": "Szeged",
+    "yearLabel": "2013",
+    "country": "Hungary",
+    "mapId": "szeged",
+    "narrative": "Rebuilt after the great flood of 1879, Szeged is known for the twin-spired Votive Church, its Art Nouveau squares and its paprika and fish-soup (halászlé) tradition. The Tisza river runs through the city.",
+    "firstPerson": "I remember visiting Szeged around 2013.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-budapest-2013",
+    "name": "Budapest",
+    "yearLabel": "2013",
+    "country": "Hungary",
+    "mapId": "budapest",
+    "narrative": "The Parliament on the Danube, Buda Castle, the Chain Bridge and the thermal baths are the signature images of the city. The Great Market Hall sells paprika, lángos and Hungarian salami, and the ruin bars of the Jewish Quarter have become part of its culture.",
+    "firstPerson": "I remember visiting Budapest around 2013.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-morahalom-2013",
+    "name": "Mórahalom",
+    "yearLabel": "2013",
+    "country": "Hungary",
+    "mapId": "morahalom",
+    "narrative": "A small town near the Serbian border, known for the Szent Erzsébet thermal spa and for its flat sandy landscape of orchards and farms.",
+    "firstPerson": "I remember visiting Mórahalom around 2013.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-dognecea-soceni-and-lacul-trei-ape-2013",
+    "name": "Dognecea, Soceni and Lacul Trei Ape",
+    "yearLabel": "2013",
+    "country": "Romania",
+    "mapId": "dognecea",
+    "narrative": "Villages and landscapes of the Banat hills: forest, lakes and old mining-era settlements. Trei Ape is a reservoir lake near Brebu Nou, popular with local families.",
+    "firstPerson": "I remember visiting Dognecea, Soceni and Lacul Trei Ape around 2013.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-tower-of-london-2014",
+    "name": "Tower of London",
+    "yearLabel": "2014",
+    "country": "United Kingdom",
+    "mapId": "tower-of-london",
+    "narrative": "Begun by William the Conqueror around 1078, the White Tower anchors a fortress that has served as a palace, armoury, mint and prison. It houses the Crown Jewels, the famous ravens and the Yeoman Warders (Beefeaters), whose stories of Anne Boleyn and the Princes in the Tower bring the walls to life. UNESCO World Heritage.",
+    "firstPerson": "I remember visiting Tower of London around 2014.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-bigar-waterfall-cheile-nerei-beusnita-2014",
+    "name": "Bigăr Waterfall (Cheile Nerei–Beușnița)",
+    "yearLabel": "2014",
+    "country": "Romania",
+    "mapId": "cascada-bigar",
+    "narrative": "Bigăr Falls pours over a moss-covered rock face in a veil of water, inside a protected landscape of gorges, forest and karst springs.",
+    "firstPerson": "I remember visiting Bigăr Waterfall (Cheile Nerei–Beușnița) around 2014.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-baile-herculane-2014",
+    "name": "Băile Herculane",
+    "yearLabel": "2014",
+    "country": "Romania",
+    "mapId": "baile-herculane",
+    "narrative": "One of Europe's oldest spa towns, used by the Romans as *Ad Aquas Herculi Sacras*. The Habsburg bathhouses and Belle Époque hotels line the Cerna valley, with a statue of Hercules in the centre.",
+    "firstPerson": "I remember visiting Băile Herculane around 2014.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-victoria-and-albert-museum-london-2015",
+    "name": "Victoria and Albert Museum, London",
+    "yearLabel": "2015",
+    "country": "United Kingdom",
+    "mapId": "london",
+    "narrative": "Founded after the Great Exhibition of 1851, the V&A is the world's largest museum of decorative arts and design. Its halls hold Raphael's Cartoons, fashion and textiles, Tipu's Tiger, Islamic art and the Cast Courts.",
+    "firstPerson": "I remember visiting Victoria and Albert Museum, London around 2015.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-ulm-2016",
+    "name": "Ulm",
+    "yearLabel": "2016–2017",
+    "country": "Germany",
+    "mapId": "ulm",
+    "narrative": "Ulm Minster's spire, at about 161 m, is the tallest church tower in the world, finished in 1890 after construction began in 1377. The city is also Albert Einstein's birthplace (1879, the house no longer stands) and the old Fishermen's Quarter by the Danube. Fort Oberer Kuhberg, once a federal fortress, was an early Nazi concentration camp in 1933–35 and now serves as a memorial.",
+    "firstPerson": "I remember visiting Ulm around 2016–2017.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-paris-2018",
+    "name": "Paris",
+    "yearLabel": "2018",
+    "country": "France",
+    "mapId": "paris",
+    "narrative": "The Seine's banks are a UNESCO site, with Notre-Dame, the Louvre, the Eiffel Tower (1889) and the cafés of Saint-Germain and Montmartre. Bakeries, crêperies and bistros are part of the daily culture.",
+    "firstPerson": "I remember visiting Paris around 2018.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-versailles-2018",
+    "name": "Versailles",
+    "yearLabel": "2018",
+    "country": "France",
+    "mapId": "versailles",
+    "narrative": "Louis XIV's palace, with the Hall of Mirrors, the royal apartments and André Le Nôtre's formal gardens, symbolises the absolute monarchy of France. The Treaty of Versailles was signed here in 1919.",
+    "firstPerson": "I remember visiting Versailles around 2018.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-amsterdam-2018",
+    "name": "Amsterdam",
+    "yearLabel": "2018",
+    "country": "Netherlands",
+    "mapId": "amsterdam",
+    "narrative": "The seventeenth-century canal ring is UNESCO-listed. Highlights include the Rijksmuseum, the Moco Museum with modern and street art, and bicycle-filled streets. Warm stroopwafels and herring are classic street food.",
+    "firstPerson": "I remember visiting Amsterdam around 2018.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-edinburgh-2019",
+    "name": "Edinburgh",
+    "yearLabel": "2019",
+    "country": "United Kingdom",
+    "mapId": "edinburgh",
+    "narrative": "The Old and New Towns are a UNESCO site, with the castle on its volcanic rock, the Royal Mile and Arthur's Seat above the city. The Camera Obscura and World of Illusions has delighted visitors since the Victorian era.",
+    "firstPerson": "I remember visiting Edinburgh around 2019.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-cambridge-2019",
+    "name": "Cambridge",
+    "yearLabel": "2019",
+    "country": "United Kingdom",
+    "mapId": "cambridge",
+    "narrative": "A university city since the 13th century, with King's College Chapel (1446–1515) and a river lined with colleges. Isaac Newton, Charles Darwin, and Crick and Watson's DNA discovery belong to its scientific legacy.",
+    "firstPerson": "I remember visiting Cambridge around 2019.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-durdle-door-2019",
+    "name": "Durdle Door",
+    "yearLabel": "2019",
+    "country": "United Kingdom",
+    "mapId": "durdle-door",
+    "narrative": "A natural limestone arch on the Jurassic Coast, a UNESCO site with layers of rock from the Triassic to the Cretaceous. The pebble beach and turquoise cove make it one of England's iconic seascapes.",
+    "firstPerson": "I remember visiting Durdle Door around 2019.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-greenwich-and-richmond-park-london-2020",
+    "name": "Greenwich and Richmond Park, London",
+    "yearLabel": "2020",
+    "country": "United Kingdom",
+    "mapId": "london",
+    "narrative": "Maritime Greenwich is a UNESCO site, home to the Royal Observatory and the Prime Meridian (0° longitude), the Cutty Sark and the Painted Hall. Richmond Park, a royal park since 1625, shelters herds of red and fallow deer.",
+    "firstPerson": "I remember visiting Greenwich and Richmond Park, London around 2020.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-glasgow-and-belfast-2020",
+    "name": "Glasgow and Belfast",
+    "yearLabel": "2020",
+    "country": "United Kingdom",
+    "mapId": "glasgow",
+    "narrative": "Glasgow offers Kelvingrove Art Gallery, the medieval cathedral and Charles Rennie Mackintosh's design legacy. Belfast has Titanic Belfast on the old shipyard and its political murals, a living history of the city.",
+    "firstPerson": "I remember visiting Glasgow and Belfast around 2020.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-dublin-2020",
+    "name": "Dublin",
+    "yearLabel": "2020",
+    "country": "Ireland",
+    "mapId": "dublin",
+    "narrative": "Trinity College shelters the Book of Kells, the Guinness Storehouse tells the story of Ireland's most famous stout, and the Georgian squares and Temple Bar give the city its literary and musical charm.",
+    "firstPerson": "I remember visiting Dublin around 2020.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-stonehenge-2021",
+    "name": "Stonehenge",
+    "yearLabel": "2021",
+    "country": "United Kingdom",
+    "mapId": "stonehenge",
+    "narrative": "Raised in stages between roughly 3000 and 2000 BCE on Salisbury Plain, Stonehenge combines enormous sarsen stones with bluestones brought from Wales. It aligns with the midsummer sunrise and midwinter sunset, and forms a World Heritage landscape with Avebury.",
+    "firstPerson": "I remember visiting Stonehenge around 2021.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-copenhagen-2022",
+    "name": "Copenhagen",
+    "yearLabel": "2022",
+    "country": "Denmark",
+    "mapId": "copenhagen",
+    "narrative": "Nyhavn's coloured harbour houses date from the seventeenth century. Tivoli Gardens (1843), the National Museum, Rosenborg Castle and the design museums show a city of royal history and modern design. Smørrebrød, pastries and Danish coffee are everyday pleasures.",
+    "firstPerson": "I remember visiting Copenhagen around 2022.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-ljubljana-bled-and-kranjska-gora-2022",
+    "name": "Ljubljana, Bled and Kranjska Gora",
+    "yearLabel": "2022",
+    "country": "Slovenia",
+    "mapId": "ljubljana",
+    "narrative": "Ljubljana is a compact capital with Jože Plečnik's architecture, the Dragon Bridge and a castle above the old town. Lake Bled has an island church and a clifftop castle, and the local kremšnita cream cake is famous. Kranjska Gora sits at the edge of Triglav National Park.",
+    "firstPerson": "I remember visiting Ljubljana, Bled and Kranjska Gora around 2022.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-trieste-2022",
+    "name": "Trieste",
+    "yearLabel": "2022",
+    "country": "Italy",
+    "mapId": "trieste",
+    "narrative": "A Habsburg port on the Adriatic, with Piazza Unità d'Italia opening to the sea, and Miramare Castle on the cliff. It is a city of coffee houses and literature; James Joyce lived here.",
+    "firstPerson": "I remember visiting Trieste around 2022.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-warsaw-2022",
+    "name": "Warsaw",
+    "yearLabel": "2022",
+    "country": "Poland",
+    "mapId": "warsaw",
+    "narrative": "The Old Town was rebuilt after destruction in the Second World War and is UNESCO-listed. Highlights are the Royal Castle, the POLIN Museum of the History of Polish Jews and Chopin heritage. Pierogi, żurek and potato dishes anchor the local food.",
+    "firstPerson": "I remember visiting Warsaw around 2022.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-bath-the-roman-baths-2022",
+    "name": "Bath: The Roman Baths",
+    "yearLabel": "2022",
+    "country": "United Kingdom",
+    "mapId": "bath",
+    "narrative": "Aquae Sulis grew around a natural hot spring of about 46°C, with a temple to Sulis Minerva, and the Georgian city of Bath is UNESCO-listed for its terraces and Royal Crescent. Sally Lunn buns and afternoon tea are local traditions.",
+    "firstPerson": "I remember visiting Bath: The Roman Baths around 2022.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-cardiff-castle-2022",
+    "name": "Cardiff Castle",
+    "yearLabel": "2022",
+    "country": "United Kingdom",
+    "mapId": "cardiff",
+    "narrative": "A Roman fort, a Norman keep and extravagant Victorian interiors by William Burges for the Marquess of Bute sit inside the castle in the heart of Cardiff. Welsh cakes and rarebit are traditional treats.",
+    "firstPerson": "I remember visiting Cardiff Castle around 2022.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-marrakech-2023",
+    "name": "Marrakech",
+    "yearLabel": "2023",
+    "country": "Morocco",
+    "mapId": "marrakech",
+    "narrative": "The medina is UNESCO-listed, with Jemaa el-Fnaa square and its night stalls, the Koutoubia minaret, the Bahia Palace and the souks. Majorelle Garden offers calm in cobalt blue, and the table is full of tagine, couscous and mint tea.",
+    "firstPerson": "I remember visiting Marrakech around 2023.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-istanbul-2023",
+    "name": "Istanbul",
+    "yearLabel": "2023",
+    "country": "Türkiye",
+    "mapId": "istanbul",
+    "narrative": "Hagia Sophia (537), the Blue Mosque (1616), Topkapı Palace and the Grand Bazaar (1461) stand on the Bosphorus between Europe and Asia. Simit, Turkish tea, baklava and fish sandwiches are the street-food classics.",
+    "firstPerson": "I remember visiting Istanbul around 2023.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-athens-2023",
+    "name": "Athens",
+    "yearLabel": "2023",
+    "country": "Greece",
+    "mapId": "athens",
+    "narrative": "The Acropolis and the Parthenon (447–432 BCE) crown the city, with the Acropolis Museum, the Ancient Agora and the lanes of Plaka below. Souvlaki, feta and olives are everyday food.",
+    "firstPerson": "I remember visiting Athens around 2023.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-tirana-and-sarande-2023",
+    "name": "Tirana and Sarandë",
+    "yearLabel": "2023",
+    "country": "Albania",
+    "mapId": "tirana",
+    "narrative": "Tirana has Skanderbeg Square, the Et'hem Bey Mosque and brightly painted buildings, plus the Bunk'Art museums on the communist era. Sarandë sits on the Ionian coast across from Corfu, near the ancient city of Butrint (UNESCO) and the beaches of Ksamil. Tepelenë has the fortress of Ali Pasha.",
+    "firstPerson": "I remember visiting Tirana and Sarandë around 2023.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-faro-2023",
+    "name": "Faro",
+    "yearLabel": "2023",
+    "country": "Portugal",
+    "mapId": "faro",
+    "narrative": "The Ria Formosa lagoon, the old walled town (Cidade Velha) and the Chapel of Bones at the Carmo Church define Faro. The Algarve table has grilled fish, clams and cataplana seafood stew.",
+    "firstPerson": "I remember visiting Faro around 2023.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-porto-2023",
+    "name": "Porto",
+    "yearLabel": "2023",
+    "country": "Portugal",
+    "mapId": "porto",
+    "narrative": "The Ribeira riverfront and the historic centre are UNESCO-listed. The double-deck Luiz I Bridge (1886), the azulejo-tiled São Bento station and the port-wine cellars of Vila Nova de Gaia tell the city's story, and a francesinha is the local heavyweight sandwich.",
+    "firstPerson": "I remember visiting Porto around 2023.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-lisbon-and-almada-2023",
+    "name": "Lisbon and Almada",
+    "yearLabel": "2023",
+    "country": "Portugal",
+    "mapId": "lisbon",
+    "narrative": "Lisbon's hills hold Alfama, Tram 28, Belém Tower and Jerónimos Monastery, with the great earthquake of 1755 in its history. Pastéis de nata are the signature pastry. Across the Tagus, Almada's Cristo Rei (1959), inspired by Rio's Christ the Redeemer, has panoramic views.",
+    "firstPerson": "I remember visiting Lisbon and Almada around 2023.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-barcelona-2023",
+    "name": "Barcelona",
+    "yearLabel": "2023",
+    "country": "Spain",
+    "mapId": "barcelona",
+    "narrative": "Gaudí's Sagrada Família (begun 1882), Park Güell and Casa Batlló, the Gothic Quarter and the Boqueria market give the city its identity. Tapas, pa amb tomàquet and crema catalana are classic.",
+    "firstPerson": "I remember visiting Barcelona around 2023.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-canterbury-cathedral-2023",
+    "name": "Canterbury Cathedral",
+    "yearLabel": "2023",
+    "country": "United Kingdom",
+    "mapId": "canterbury",
+    "narrative": "Mother church of English Christianity and a UNESCO site, where Thomas Becket was murdered in 1170, which drew pilgrims, including Chaucer's. Its medieval stained glass is among the finest in Britain.",
+    "firstPerson": "I remember visiting Canterbury Cathedral around 2023.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-fez-and-rabat-2024",
+    "name": "Fez and Rabat",
+    "yearLabel": "2024",
+    "country": "Morocco",
+    "mapId": "fes",
+    "narrative": "Fes el-Bali is among the world's largest car-free medieval cities, with the Chouara tanneries, Bou Inania Madrasa and Al-Qarawiyyin (859), one of the oldest continuously operating universities. Rabat's Hassan Tower, the Mausoleum of Mohammed V and the whitewashed Kasbah of the Udayas are part of a UNESCO capital.",
+    "firstPerson": "I remember visiting Fez and Rabat around 2024.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-giza-2024",
+    "name": "Giza",
+    "yearLabel": "2024",
+    "country": "Egypt",
+    "mapId": "giza",
+    "narrative": "The Great Pyramid of Khufu (about 2560 BCE) and the Sphinx stand on the edge of Cairo, part of the Memphis and its Necropolis World Heritage property.",
+    "firstPerson": "I remember visiting Giza around 2024.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-cairo-2024",
+    "name": "Cairo",
+    "yearLabel": "2024",
+    "country": "Egypt",
+    "mapId": "cairo",
+    "narrative": "Islamic Cairo's mosques, the Citadel, the Khan el-Khalili bazaar and the Egyptian Museum with its Tutankhamun treasures. Koshari, ful medames and fresh bread are local staples.",
+    "firstPerson": "I remember visiting Cairo around 2024.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-alexandria-2024",
+    "name": "Alexandria",
+    "yearLabel": "2024",
+    "country": "Egypt",
+    "mapId": "alexandria-egypt",
+    "narrative": "Founded by Alexander the Great, with the modern Bibliotheca Alexandrina (2002), the Citadel of Qaitbay on the site of the ancient Pharos lighthouse, and the catacombs of Kom el Shoqafa. Fresh seafood on the Corniche is the local pleasure.",
+    "firstPerson": "I remember visiting Alexandria around 2024.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-luxor-2024",
+    "name": "Luxor",
+    "yearLabel": "2024",
+    "country": "Egypt",
+    "mapId": "luxor",
+    "narrative": "Ancient Thebes, with Karnak Temple, Luxor Temple, the Valley of the Kings and Hatshepsut's temple, on the banks of the Nile.",
+    "firstPerson": "I remember visiting Luxor around 2024.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-dubai-2024",
+    "name": "Dubai",
+    "yearLabel": "2024",
+    "country": "United Arab Emirates",
+    "mapId": "dubai",
+    "narrative": "The Burj Khalifa (828 m) rises above fountains, while Al Fahidi Historical Neighbourhood, the Dubai Creek abras and the gold and spice souks show the older city. Machboos, luqaimat and Arabic coffee are classics.",
+    "firstPerson": "I remember visiting Dubai around 2024.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-abu-dhabi-2024",
+    "name": "Abu Dhabi",
+    "yearLabel": "2024",
+    "country": "United Arab Emirates",
+    "mapId": "abu-dhabi",
+    "narrative": "The Sheikh Zayed Grand Mosque (2007) is a landmark of white marble, with some of the world's largest hand-knotted carpets and chandeliers. Louvre Abu Dhabi (2017) brings world art under a lattice dome.",
+    "firstPerson": "I remember visiting Abu Dhabi around 2024.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-larnaca-2024",
+    "name": "Larnaca",
+    "yearLabel": "2024",
+    "country": "Cyprus",
+    "mapId": "larnaca",
+    "narrative": "The Church of Saint Lazarus (ninth century), the palm-lined Finikoudes promenade, and Hala Sultan Tekke beside the salt lake, where flamingos winter. Halloumi, meze and Cypriot coffee are everyday food.",
+    "firstPerson": "I remember visiting Larnaca around 2024.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-valletta-and-mdina-2024",
+    "name": "Valletta and Mdina",
+    "yearLabel": "2024",
+    "country": "Malta",
+    "mapId": "valletta",
+    "narrative": "Valletta was founded in 1566 by the Knights of St John after the Great Siege. St John's Co-Cathedral holds Caravaggio's *Beheading of St John*, and the Upper Barrakka Gardens overlook the Grand Harbour. Mdina, the \"Silent City\", was the island's medieval capital. Pastizzi, ftira and rabbit stew are traditional.",
+    "firstPerson": "I remember visiting Valletta and Mdina around 2024.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-venice-bologna-and-florence-2025",
+    "name": "Venice, Bologna and Florence",
+    "yearLabel": "2025",
+    "country": "Italy",
+    "mapId": "bologna",
+    "narrative": "Venice rises from a lagoon with St Mark's Basilica, the Doge's Palace and the Grand Canal. Bologna has the world's oldest university (1088), leaning towers, UNESCO porticoes and tagliatelle al ragù. Florence has Brunelleschi's dome (1436), the Uffizi, Ponte Vecchio and the Galileo museum.",
+    "firstPerson": "I remember visiting Venice, Bologna and Florence around 2025.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-vatican-city-2025",
+    "name": "Vatican City",
+    "yearLabel": "2025",
+    "country": "Vatican City",
+    "mapId": "vatican-city",
+    "narrative": "St Peter's Basilica and the Vatican Museums, with Michelangelo's Sistine Chapel ceiling (1508–12) and Raphael's Rooms, in the smallest sovereign state in the world.",
+    "firstPerson": "I remember visiting Vatican City around 2025.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-san-marino-2025",
+    "name": "San Marino",
+    "yearLabel": "2025",
+    "country": "San Marino",
+    "mapId": "san-marino",
+    "narrative": "One of the world's oldest republics, tradition dates it to 301 CE. Three towers crown Mount Titano in a UNESCO historic centre.",
+    "firstPerson": "I remember visiting San Marino around 2025.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "cannes-2025",
+    "name": "Cannes",
+    "yearLabel": "2025",
+    "country": "France",
+    "mapId": "cannes",
+    "narrative": "Cannes is known for La Croisette and its international film festival, a meeting point for cinema and the Mediterranean coast.",
+    "firstPerson": "I remember visiting Cannes around 2025.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "nice-2025",
+    "name": "Nice",
+    "yearLabel": "2025",
+    "country": "France",
+    "mapId": "nice",
+    "narrative": "Nice’s Promenade des Anglais, Vieux Nice and Musée Matisse speak to the city’s Mediterranean and artistic character. Socca and salade niçoise are part of its regional food culture.",
+    "firstPerson": "I remember visiting Nice around 2025.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "ile-saint-honorat-2025",
+    "name": "Île Saint-Honorat",
+    "yearLabel": "2025",
+    "country": "France",
+    "mapId": "ile-saint-honorat",
+    "narrative": "Île Saint-Honorat is home to Lérins Abbey, where the island’s monastic community maintains a wine-making tradition.",
+    "firstPerson": "I remember visiting Île Saint-Honorat around 2025.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "saint-tropez-2025",
+    "name": "Saint-Tropez",
+    "yearLabel": "2025",
+    "country": "France",
+    "mapId": "saint-tropez",
+    "narrative": "Saint-Tropez’s harbour and citadel hold the memory of a Mediterranean port town. Tarte tropézienne is among its well-known local specialities.",
+    "firstPerson": "I remember visiting Saint-Tropez around 2025.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-monaco-2025",
+    "name": "Monaco",
+    "yearLabel": "2025",
+    "country": "Monaco",
+    "mapId": "monaco",
+    "narrative": "The Prince's Palace, the Monte-Carlo Casino (Charles Garnier, 1863) and the Oceanographic Museum, once directed by Jacques Cousteau, sit in a city-state on the Mediterranean.",
+    "firstPerson": "I remember visiting Monaco around 2025.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-split-supetar-and-dubrovnik-2025",
+    "name": "Split, Supetar and Dubrovnik",
+    "yearLabel": "2025",
+    "country": "Croatia",
+    "mapId": "split",
+    "narrative": "Split grew inside Diocletian's Palace (about 305 CE), now a living UNESCO town. Supetar is a harbour town on the island of Brač. Dubrovnik's two-kilometre walls, the Stradun and the Rector's Palace recall the independent Republic of Ragusa. Black risotto and grilled seafood are Dalmatian staples.",
+    "firstPerson": "I remember visiting Split, Supetar and Dubrovnik around 2025.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-mostar-and-kravice-waterfalls-2025",
+    "name": "Mostar and Kravice Waterfalls",
+    "yearLabel": "2025",
+    "country": "Bosnia and Herzegovina",
+    "mapId": "mostar",
+    "narrative": "Mostar's Stari Most, built in 1566, was destroyed in 1993 and rebuilt in 2004. The Kravice waterfalls on the Trebižat river form a wide natural amphitheatre for swimming. Ćevapi and Bosnian coffee are local traditions.",
+    "firstPerson": "I remember visiting Mostar and Kravice Waterfalls around 2025.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-kotor-budva-and-podgorica-2025",
+    "name": "Kotor, Budva and Podgorica",
+    "yearLabel": "2025",
+    "country": "Montenegro",
+    "mapId": "kotor",
+    "narrative": "The Bay of Kotor is a fjord-like inlet with a Venetian-walled old town and the Cathedral of St Tryphon (1166). Budva has a walled old town and beaches, and Podgorica is the modern capital.",
+    "firstPerson": "I remember visiting Kotor, Budva and Podgorica around 2025.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-tunis-and-sidi-bou-said-2025",
+    "name": "Tunis and Sidi Bou Said",
+    "yearLabel": "2025",
+    "country": "Tunisia",
+    "mapId": "tunis",
+    "narrative": "Tunis has a UNESCO medina, the Zitouna Mosque and the Bardo Museum with its Roman mosaics. Sidi Bou Said is a blue-and-white village above the Gulf of Tunis, near ancient Carthage. Brik, couscous and harissa are national dishes.",
+    "firstPerson": "I remember visiting Tunis and Sidi Bou Said around 2025.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "flensburg-2025",
+    "name": "Flensburg",
+    "yearLabel": "2025",
+    "country": "Germany",
+    "mapId": "flensburg",
+    "narrative": "Flensburg’s fjord harbour and Nordertor recall the city’s maritime and rum-trading past.",
+    "firstPerson": "I remember visiting Flensburg around 2025.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "hamburg-2025",
+    "name": "Hamburg",
+    "yearLabel": "2025",
+    "country": "Germany",
+    "mapId": "hamburg",
+    "narrative": "Hamburg’s Speicherstadt warehouse district records the city’s port and trading history, while the Elbphilharmonie, opened in 2017, adds a striking contemporary landmark to the harbour.",
+    "firstPerson": "I remember visiting Hamburg around 2025.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "gluecksburg-2025",
+    "name": "Glücksburg",
+    "yearLabel": "2025",
+    "country": "Germany",
+    "mapId": "gluecksburg",
+    "narrative": "Glücksburg is known for its Renaissance water castle, set beside the Flensburg Fjord and surrounded by the town’s coastal landscape.",
+    "firstPerson": "I remember visiting Glücksburg around 2025.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "bank-tenerife-las-palmas-and-la-laguna-2026",
+    "name": "Tenerife, Las Palmas and La Laguna",
+    "yearLabel": "2026",
+    "country": "Spain",
+    "mapId": "tenerife",
+    "narrative": "Mount Teide (3,715 m) is Spain's highest peak, in a volcanic national park. La Laguna's grid-planned historic town is UNESCO-listed (1999), and Las Palmas has the Vegueta quarter and Las Canteras beach. Papas arrugadas with mojo sauce are a signature dish.",
+    "firstPerson": "I remember visiting Tenerife, Las Palmas and La Laguna around 2026.",
+    "sections": [],
+    "sources": []
+  },
+  {
+    "id": "prague",
+    "name": "Prague",
+    "yearLabel": "2022 · 2023",
+    "country": "Czechia",
+    "mapId": "prague",
+    "narrative": "Prague’s historic centre brings together the Old Town, Lesser Town and New Town across a cityscape shaped from the medieval period onward. Prague Castle, St Vitus Cathedral, Charles Bridge and the Vltava riverfront give the city an architectural story of royal power, faith and urban life. Prague became part of my journey at the turn of 2022–23, in a winter of city lights and riverside views.",
+    "firstPerson": "Prague is part of my travel story across the winter turn of 2022–23.",
+    "sections": [
+      {
+        "heading": "A city shaped across centuries",
+        "text": "UNESCO describes Prague’s historic centre as an exceptional urban ensemble, with buildings and streetscapes spanning Romanesque, Gothic, Baroque and later periods. The city’s setting on both banks of the Vltava connects its historic quarters."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Historic Centre of Prague · UNESCO",
+        "url": "https://whc.unesco.org/en/list/616/"
+      }
+    ]
+  },
+  {
+    "id": "new-york",
+    "name": "New York",
+    "yearLabel": "2022",
+    "country": "United States",
+    "mapId": "new-york",
+    "narrative": "New York’s story is shaped by its harbour, five boroughs and centuries of migration. In 2022, my journey included Stranger Things: The Experience at the Brooklyn Navy Yard, where a contemporary immersive production brought the fictional world of Hawkins into a historic industrial setting.",
+    "firstPerson": "In 2022, I experienced Stranger Things: The Experience at Brooklyn Navy Yard.",
+    "sections": [
+      {
+        "heading": "A city of arrivals and reinvention",
+        "text": "New York’s boroughs carry distinct neighbourhood histories and communities shaped by successive waves of migration. Brooklyn Navy Yard adds another layer: a former shipbuilding site adapted for creative and public uses."
+      },
+      {
+        "heading": "An immersive story in a historic setting",
+        "text": "The New York Stranger Things experience opened at Duggal Greenhouse in the Brooklyn Navy Yard in 2022, using the setting for an interactive story built around Hawkins, its laboratory and the Upside Down."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Stranger Things: The Experience in New York · Netflix",
+        "url": "https://about.netflix.com/en/news/stranger-things-the-experience-new-york-city"
+      },
+      {
+        "title": "The Newest New Yorkers 2026 · NYC Department of City Planning",
+        "url": "https://www.nyc.gov/assets/planning/newest-new-yorkers-2026/Ch2.html"
+      }
+    ]
+  },
+  {
+    "id": "oxford",
+    "name": "Oxford",
+    "yearLabel": "2021",
+    "country": "United Kingdom",
+    "mapId": "oxford",
+    "narrative": "Oxford’s historic streets and collegiate buildings form a city where university life is woven into the wider urban fabric. Teaching existed here by 1096, while the university developed over centuries as a collection of colleges, halls, libraries and civic spaces rather than a single campus. My 2021 journey brought me to Oxford; the story here reflects the city’s living relationship between learning and place.",
+    "firstPerson": "I visited Oxford in 2021 and found a city whose academic history is part of its streetscape.",
+    "sections": [
+      {
+        "heading": "A university within a city",
+        "text": "The University of Oxford traces teaching in the city to 1096, while explaining that it has no single clear foundation date. Its colleges and academic buildings sit among the streets and civic life of Oxford."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Our history · University of Oxford",
+        "url": "https://www.ox.ac.uk/about/the-university/history"
+      }
+    ]
+  }
+]

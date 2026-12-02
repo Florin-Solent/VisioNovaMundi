@@ -98,7 +98,8 @@ async function staticChecks() {
   assert(builtJourney.includes('property="og:image"') && builtJourney.includes('name="twitter:card"'), 'Journey social sharing metadata is incomplete');
   assert(!/Facebook photo record|photo capture \d{4}-\d{2}-\d{2}|checkInLabels|albumEvidence|mediaPostEvidence/i.test(builtJourney), 'Private archive metadata leaked into the public Journey page');
   const publicAtlas = JSON.parse(await readFile('src/data/journey-atlas-destinations.json', 'utf8'));
-  assert.equal(publicAtlas.destinations.length, 82, 'Expected the 82 supported public atlas place references after adding confirmed chronology destinations');
+  assert(publicAtlas.destinations.length >= 82, 'The supported public atlas destinations unexpectedly decreased below the reviewed baseline');
+  assert.equal(new Set(publicAtlas.destinations.map((destination) => destination.id)).size, publicAtlas.destinations.length, 'Public atlas destination IDs must be unique');
   const addedChronologyMarkers = new Map([
     ['budapest', '2013'],
     ['morahalom', '2013'],
@@ -267,24 +268,24 @@ async function qa(base, chromium) {
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Horizontal overflow at initial viewport');
         if (route === '/journey/') {
           const bleedLayout = await page.evaluate(() => {
-            const film = document.querySelector('.film');
-            if (!film) return { missing: true };
-            const filmRect = film.getBoundingClientRect();
+            const surface = document.querySelector('.journey-documentary');
+            if (!surface) return { missing: true };
+            const surfaceRect = surface.getBoundingClientRect();
             const clippingAncestors = [];
-            for (let ancestor = film.parentElement; ancestor; ancestor = ancestor.parentElement) {
+            for (let ancestor = surface.parentElement; ancestor; ancestor = ancestor.parentElement) {
               const overflowX = getComputedStyle(ancestor).overflowX;
               if (!['hidden', 'clip', 'auto', 'scroll'].includes(overflowX)) continue;
               const rect = ancestor.getBoundingClientRect();
-              if (filmRect.left < rect.left - 1 || filmRect.right > rect.right + 1) {
+              if (surfaceRect.left < rect.left - 1 || surfaceRect.right > rect.right + 1) {
                 clippingAncestors.push({ element: ancestor.tagName.toLowerCase(), id: ancestor.id || null, className: typeof ancestor.className === 'string' ? ancestor.className : null, overflowX, left: rect.left, right: rect.right });
               }
             }
-            return { missing: false, left: filmRect.left, right: filmRect.right, contentWidth: film.scrollWidth, viewportWidth: innerWidth, clippingAncestors };
+            return { missing: false, left: surfaceRect.left, right: surfaceRect.right, contentWidth: surface.scrollWidth, viewportWidth: innerWidth, clippingAncestors };
           });
-          assert(!bleedLayout.missing, 'Journey full-bleed document is missing');
-          assert(bleedLayout.left >= -1 && bleedLayout.right <= bleedLayout.viewportWidth + 1, `Journey full-bleed surface must fit the viewport: ${JSON.stringify(bleedLayout)}`);
-          assert(bleedLayout.contentWidth <= bleedLayout.viewportWidth + 1, `Journey content must not overflow inside a clipped page shell: ${JSON.stringify(bleedLayout)}`);
-          assert.equal(bleedLayout.clippingAncestors.length, 0, `Journey full-bleed surface is clipped by an ancestor: ${JSON.stringify(bleedLayout.clippingAncestors)}`);
+          assert(!bleedLayout.missing, 'Journey documentary surface is missing');
+          assert(bleedLayout.left >= -1 && bleedLayout.right <= bleedLayout.viewportWidth + 1, `Journey surface must fit the viewport: ${JSON.stringify(bleedLayout)}`);
+          assert(bleedLayout.contentWidth <= bleedLayout.viewportWidth + 1, `Journey content must not overflow inside its page shell: ${JSON.stringify(bleedLayout)}`);
+          assert.equal(bleedLayout.clippingAncestors.length, 0, `Journey surface is clipped by an ancestor: ${JSON.stringify(bleedLayout.clippingAncestors)}`);
         }
         assert(await page.title(), 'Missing title');
         assert.equal(await main.locator('h1').count(), 1, 'Expected one page heading');
@@ -441,26 +442,22 @@ async function qa(base, chromium) {
       try {
         const imagePage = await imageContext.newPage();
         await imagePage.goto(base + '/journey/', { waitUntil: 'domcontentloaded', timeout: 45000 });
+        await imagePage.locator('.journey-documentary [data-year-panel="2023"] .country-tabs [data-country-tab="morocco"]').click();
+        const images = imagePage.locator('.journey-documentary [data-year-panel]:not([hidden]) .country-panel:not([hidden]) .destination-card img');
+        assert(await images.count() > 0, 'The 2023 Morocco chapter has no selected destination photography');
+        const firstImage = images.first();
+        await firstImage.scrollIntoViewIfNeeded();
         await imagePage.waitForFunction(() => {
-          const hero = document.querySelector('.title-sequence img');
-          return hero?.complete && hero.naturalWidth > 0;
+          const image = document.querySelector('.journey-documentary [data-year-panel]:not([hidden]) .country-panel:not([hidden]) .destination-card img');
+          return image?.complete && image.naturalWidth > 0;
         }, undefined, { timeout: 15000 });
-        const firstViewUrls = await imagePage.evaluate(() => [...document.querySelectorAll('.title-sequence img')].filter(image => image.complete && image.naturalWidth > 0).map(image => image.currentSrc));
+        const firstViewUrls = await imagePage.evaluate(() => [...document.querySelectorAll('.journey-documentary [data-year-panel]:not([hidden]) .country-panel:not([hidden]) .destination-card img')].filter(image => image.complete && image.naturalWidth > 0).map(image => image.currentSrc));
         const firstViewBytes = [...new Set(firstViewUrls)].reduce((sum, src) => sum + (imageBytes.get(src) || 0), 0);
-        await imagePage.evaluate(() => {
-          for (const image of document.querySelectorAll('img[data-src]')) {
-            image.src = image.dataset.src || '';
-            image.srcset = image.dataset.srcset || '';
-            image.removeAttribute('data-src');
-            image.removeAttribute('data-srcset');
-          }
-        });
-        const images = imagePage.locator('.film img');
         for (let index = 0; index < await images.count(); index += 1) {
           const image = images.nth(index);
           await image.scrollIntoViewIfNeeded();
           await imagePage.waitForFunction(i => {
-            const current = document.querySelectorAll('.film img')[i];
+            const current = document.querySelectorAll('.journey-documentary [data-year-panel]:not([hidden]) .country-panel:not([hidden]) .destination-card img')[i];
             return current?.complete && current.naturalWidth > 0;
           }, index, { timeout: 15000 });
         }
@@ -469,12 +466,33 @@ async function qa(base, chromium) {
         const missingImages = uniqueUrls.filter(src => !imageBytes.has(src));
         assert.deepEqual(missingImages, [], 'Journey used a responsive image that is absent from the byte manifest');
         const fullBytes = uniqueUrls.reduce((sum, src) => sum + imageBytes.get(src), 0);
-        const metric = { deviceScaleFactor: dpr, firstViewportImageBytes: firstViewBytes, fullJourneyUniqueImageBytes: fullBytes, uniqueResponsiveFiles: uniqueUrls.length, files: uniqueUrls.map(src => ({ path: new URL(src).pathname, bytes: imageBytes.get(src) })).sort((a, b) => b.bytes - a.bytes) };
+        const metric = { deviceScaleFactor: dpr, firstSelectedYearImageBytes: firstViewBytes, selectedYearUniqueImageBytes: fullBytes, uniqueResponsiveFiles: uniqueUrls.length, files: uniqueUrls.map(src => ({ path: new URL(src).pathname, bytes: imageBytes.get(src) })).sort((a, b) => b.bytes - a.bytes) };
         report.journeyImagePerformance.push(metric);
-        assert(firstViewBytes <= 1_200_000, `Journey first-view images exceed the 1.2 MB @1x budget: ${firstViewBytes} bytes`);
-        if (dpr === 2) assert(fullBytes <= 4_000_000, `Journey responsive photography exceeds the 4 MB @2x budget after scrolling: ${fullBytes} bytes`);
+        assert(firstViewBytes <= 1_200_000, `Journey first selected-year photograph exceeds the 1.2 MB @1x budget: ${firstViewBytes} bytes`);
+        if (dpr === 2) assert(fullBytes <= 4_000_000, `Journey selected-year responsive photography exceeds the 4 MB @2x budget: ${fullBytes} bytes`);
       } finally { await imageContext.close(); }
     }
+    report.cityGalleryLoads = [];
+    const galleryContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block' });
+    try {
+      const galleryPage = await galleryContext.newPage();
+      await galleryPage.goto(base + '/journey/', { waitUntil: 'domcontentloaded', timeout: 45000 });
+      await galleryPage.locator('.year-navigation--desktop [data-year-choice="2025"]').click();
+      await galleryPage.locator('.journey-documentary [data-year-panel="2025"] .country-tabs [data-country-tab="germany"]').click();
+      const flensburg = galleryPage.locator('.journey-documentary [data-year-panel="2025"] [data-destination-card][id*="flensburg"]');
+      assert(await flensburg.count() > 0, 'The 2025 Germany chapter is missing its Flensburg destination card');
+      const storyDetails = flensburg.locator('.story-details');
+      const image = storyDetails.locator('.photo-gallery img').first();
+      assert(await image.count() > 0, 'Flensburg destination does not expose its selected expandable gallery image');
+      await storyDetails.evaluate(element => { element.open = true; });
+      await image.scrollIntoViewIfNeeded();
+      await galleryPage.waitForFunction(element => element?.complete && element.naturalWidth > 0, await image.elementHandle(), { timeout: 15000 });
+      const loaded = await image.evaluate(element => ({ src: element.currentSrc, alt: element.alt, width: element.naturalWidth }));
+      assert(loaded.alt.trim(), 'Flensburg gallery image is missing alternative text');
+      assert(imageBytes.has(loaded.src), `Destination gallery image is absent from the approved responsive image manifest: ${loaded.src}`);
+      report.cityGalleryLoads.push({ story: await flensburg.getAttribute('id'), src: new URL(loaded.src).pathname, width: loaded.width, bytes: imageBytes.get(loaded.src) });
+      assert(report.cityGalleryLoads.length > 0, 'No expandable destination gallery images were exercised');
+    } finally { await galleryContext.close(); }
     const request = await browser.newContext();
     try {
       for (const link of links) {

@@ -1,0 +1,525 @@
+---
+import JourneyAtlas from "./JourneyAtlas.astro";
+import atlasData from "../data/journey-atlas-destinations.json";
+import countryData from "../data/world-countries-50m.json";
+import authoredStories from "../data/journey-cultural-stories.json";
+import storyBank from "../data/journey-v3-story-bank.json";
+import placeContexts from "../data/journey-place-context.json";
+import imageVariants from "../data/journey-image-variants.json";
+import illustrationRegister from "../data/journey-v3-illustrations.json";
+import { createPublicJourneyStories } from "../lib/journey-story-data";
+
+const canonicalCountry: Record<string, string> = {
+  TUR: "Türkiye", CZE: "Czechia", USA: "United States", GBR: "United Kingdom",
+  BIH: "Bosnia and Herzegovina", VAT: "Vatican City",
+};
+const countryByCode = new Map(countryData.features.map((feature: any) => [feature.properties.iso3, feature.properties.name]));
+const countryName = (code: string) => canonicalCountry[code] || countryByCode.get(code) || code;
+const fold = (value = "") => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const blockedPublicText = /\b(?:archive|album|evidence|place reference|location label|photo entry|post date|record period|candidate|source date|date not established|unverified|private review)\b|not a claim|does not imply|does not establish|without claiming|without assigning|no specific|not recalled|your\s/i;
+const cleanText = (value = "") => value.split(/(?<=[.!?])\s+/).filter((sentence) => !blockedPublicText.test(sentence)).join(" ").trim();
+const publicStories = createPublicJourneyStories(authoredStories, storyBank, placeContexts);
+const previewIllustrations = import.meta.env.DEV ? (illustrationRegister as any[]).map((item) => ({
+  ...item,
+  src: `http://127.0.0.1:4330/images/${encodeURIComponent(item.filename)}`,
+})) : [];
+const storyFor = (destination: any, year: string) => {
+  const related = publicStories.filter((story: any) => story.mapId === destination.id || story.id === destination.id);
+  const yearStory = related.find((story: any) =>
+    String(story.yearLabel || "").split(/[·,–-]/).map((part: string) => part.trim()).includes(year),
+  );
+  if (yearStory) return yearStory;
+
+  // Do not carry a personal story from another year into this chapter. Use
+  // undated place context for a neutral cultural introduction instead.
+  const context = (placeContexts as any[]).find((place) => place.id === destination.id);
+  if (context) return {
+    id: destination.id,
+    mapId: destination.id,
+    name: destination.name,
+    yearLabel: year,
+    firstPerson: "",
+    narrative: context.extract || "",
+    sections: context.extract ? [{ heading: "Place and culture", text: context.extract }] : [],
+    sources: context.sourceUrl ? [{ title: `${context.sourceTitle || destination.name} · background`, url: context.sourceUrl }] : [],
+  };
+  if (destination.id === "london") return {
+    id: "london-place-context",
+    mapId: "london",
+    name: "London",
+    yearLabel: year,
+    firstPerson: "",
+    narrative: "London’s museums, architecture and public spaces bring together many layers of the city’s history. The Thames remains a defining thread through its landscapes and institutions.",
+    sections: [{ heading: "A city shaped by the Thames", text: "London’s museums, architecture and public spaces bring together many layers of the city’s history. The Thames remains a defining thread through its landscapes and institutions." }],
+    sources: [],
+  };
+  return undefined;
+};
+
+const approvedPhotos: Record<string, { src: string; alt: string; caption: string; kind: "founder" | "approved" }> = {
+  "carbunari-sopotu-nou": { src: "/images/journey/cinematic/carbunari-wide.webp", alt: "Forest, hills and river landscape in southwest Romania", caption: "Cărbunari–Șopotu Nou · 2014", kind: "approved" },
+  szeged: { src: "/images/journey/editorial/szeged-garden-2013-scenery.webp", alt: "Flower garden in Szeged", caption: "Szeged · 2013", kind: "approved" },
+  paris: { src: "/images/journey/cinematic/paris-wide.webp", alt: "Paris fountain and surrounding architecture", caption: "Paris · 2018", kind: "approved" },
+  amsterdam: { src: "/images/journey/editorial/amsterdam-pond-2018-scenery.webp", alt: "Still pond and leafy park in Amsterdam", caption: "Amsterdam · 2018", kind: "approved" },
+  marrakech: { src: "/images/journey/cinematic/morocco-courtyard-wide.webp", alt: "Moroccan courtyard framed by traditional architecture", caption: "Marrakech · 2023", kind: "approved" },
+  giza: { src: "/images/journey/cinematic/giza-wide.webp", alt: "The pyramids rising above the desert at Giza", caption: "Giza · 2024", kind: "approved" },
+  valletta: { src: "/images/journey/editorial/valletta-2024-scenery.webp", alt: "Garden pavilion and fountain in Valletta", caption: "Valletta · 2024", kind: "approved" },
+  flensburg: { src: "/images/journey/cinematic/flensburg-night-wide.webp", alt: "Flensburg harbour at night with lights reflected on the water", caption: "Flensburg · 2025", kind: "approved" },
+  "la-laguna": { src: "/images/journey/editorial/tenerife-church-square-2026.webp", alt: "Historic church tower above a town square in La Laguna", caption: "San Cristóbal de La Laguna · 2026", kind: "approved" },
+  "london-walk": { src: "/images/journey/london-walk-2016.webp", alt: "Florin walking between London buildings with the Shard ahead", caption: "London · 2016", kind: "founder" },
+  "london-earth": { src: "/images/journey/london-earth-2020.webp", alt: "Florin beside the Earth installation at the Old Royal Naval College in Greenwich", caption: "Greenwich, London · 2020", kind: "founder" },
+};
+const approvedGalleryExtras: Record<string, { src: string; alt: string; caption: string; kind: "approved" }[]> = {
+  flensburg: [{ src: "/images/journey/flensburg-night-2025.webp", alt: "Night view of Flensburg with the waterfront and city lights", caption: "Flensburg · 2025", kind: "approved" }],
+};
+
+const illustrationDestination: Record<string, string> = {
+  "2006 · Bârgău region": "bargau-region", "2006 · Bistrița": "bistrita", "2006 · Cluj-Napoca": "cluj-napoca",
+  "2007 · Oțelu Roșu": "otelu-rosu", "2007 · Caransebeș": "caransebes", "2008 · Lugoj": "lugoj",
+  "2008 · Motru": "motru", "2009 · Poiana Mărului, Caraș-Severin": "poiana-marului-caras",
+};
+const illustrationGallery: Record<string, any[]> = {};
+for (const [label, placeId] of Object.entries(illustrationDestination)) {
+  illustrationGallery[placeId] = previewIllustrations.filter((item: any) => item.destination === label);
+}
+
+const image = (src: string) => (imageVariants as any)[src] || { src };
+const years = Array.from({ length: 21 }, (_, index) => String(2006 + index));
+const mappedPlaces = (atlasData.destinations as any[]).flatMap((destination) =>
+  (destination.years || []).map((year: string) => ({
+    ...destination,
+    year,
+    country: countryName(destination.countryCode),
+    story: storyFor(destination, year),
+    anchor: `atlas-story-${destination.id}-${year}`,
+    photo: destination.id === "london" && year === "2016" ? approvedPhotos["london-walk"]
+      : destination.id === "london" && year === "2020" ? approvedPhotos["london-earth"]
+      : approvedPhotos[destination.id] || null,
+    illustrations: illustrationGallery[destination.id] || [],
+  })),
+);
+const yearViews = years.map((year) => {
+  const places = mappedPlaces.filter((place) => place.year === year);
+  const countries = [...new Set(places.map((place) => place.country))].sort((a, b) => a.localeCompare(b));
+  const groups = countries.map((country) => ({ country, places: places.filter((place) => place.country === country).sort((a, b) => a.name.localeCompare(b.name)) }));
+  return { year, places, groups, countries };
+});
+const currentYear = "2023";
+const openingPortrait = approvedPhotos["london-earth"];
+const clips = [
+  { name: "edinburgh-06", title: "Edinburgh", cap: "Still water beneath bare winter branches" },
+  { name: "edinburgh-10", title: "Edinburgh", cap: "A garden stream moving over stone" },
+  { name: "richmond-pond", title: "Richmond Park", cap: "Richmond Park · 2020" },
+  { name: "richmond-grassland", title: "Richmond Park", cap: "Richmond Park · 2020" },
+  { name: "morocco-minaret", title: "Morocco", cap: "A minaret against the sky" },
+  { name: "morocco-garden", title: "Morocco", cap: "Palms and shade in a garden" },
+  { name: "istanbul-16", title: "Istanbul", cap: "A waterfront and crossing over the water" },
+  { name: "dubai-23", title: "Dubai", cap: "Burj Khalifa above reflecting water" },
+];
+
+const safeSections = (story: any) => {
+  const sections = (story?.sections || []).map((section: any) => ({ heading: cleanText(section.heading || ""), text: cleanText(section.text || "") }))
+    .filter((section: any) => section.heading && section.text && !blockedPublicText.test(section.heading));
+  const narrative = cleanText(story?.narrative || "");
+  const sentences = narrative.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const foodPattern = /food|cuisine|culinary|gastronom|dish|restaurant|coffee|cooking|pastr|baker|tagine|couscous|polenta|sarmale|goulash|seafood|wine|local table/i;
+  const landmarkPattern = /museum|palace|cathedral|church|tower|bridge|square|landmark|park|fort|monument|castle|mosque|madrasa|harbour|waterfall|beach|lake|old town|basilica|temple|garden|theatre|opera|citadel|unesco/i;
+  const food = [...sections.filter((s: any) => foodPattern.test(`${s.heading} ${s.text}`)).map((s: any) => s.text), ...sentences.filter((s: string) => foodPattern.test(s))];
+  const landmarks = [...sections.filter((s: any) => landmarkPattern.test(`${s.heading} ${s.text}`) && !foodPattern.test(`${s.heading} ${s.text}`)).map((s: any) => s.text), ...sentences.filter((s: string) => landmarkPattern.test(s) && !foodPattern.test(s))];
+  const history = [...sections.filter((s: any) => !foodPattern.test(`${s.heading} ${s.text}`) && !landmarkPattern.test(`${s.heading} ${s.text}`)).map((s: any) => s.text), ...sentences.filter((s: string) => !foodPattern.test(s) && !landmarkPattern.test(s))];
+  const unique = (items: string[]) => [...new Set(items)].filter(Boolean);
+  return [
+    { heading: "History & architecture", text: unique(history).join(" ") || narrative },
+    { heading: "Museums & landmarks", text: unique(landmarks).join(" ") },
+    { heading: "Food & local life", text: unique(food).join(" ") },
+    ...sections.filter((section: any) => !foodPattern.test(`${section.heading} ${section.text}`) && !landmarkPattern.test(`${section.heading} ${section.text}`) && section.heading !== "History & architecture")
+      .map((section: any) => ({ heading: section.heading, text: section.text })),
+  ].filter((section) => section.text);
+};
+
+const shortDescription = (place: any) => {
+  const personal = cleanText(place.story?.firstPerson || "");
+  if (personal && !/here i place that journey|part of my travel story/i.test(personal)) return personal;
+  const narrative = cleanText(place.story?.narrative || "");
+  return narrative.split(/(?<=[.!?])\s+/).slice(0, 2).join(" ") || `A city chapter from ${place.year}.`;
+};
+---
+
+<div class="journey-documentary" data-journey-documentary>
+  <header class="journey-intro">
+    <div class="intro-inner">
+      <div>
+        <p class="eyebrow">Visio Nova Mundi presents · Beyond Borders</p>
+        <h1>The World <em>Through My Eyes</em></h1>
+      </div>
+      <p class="intro-thought">Travel opened my eyes.<br />Education expanded my horizons.<br />Compassion gave my dreams a purpose.</p>
+    </div>
+  </header>
+
+  <div class="journey-documentary__content">
+    <section class="journey-explorer" aria-labelledby="journey-range-title">
+      <div class="range-heading">
+        <div><p class="eyebrow">Explore the journey</p><h2 id="journey-range-title">2006 <span>—</span> 2026</h2></div>
+        <p>One year at a time. Countries first, then the cities and places within.</p>
+      </div>
+
+      <nav class="year-navigation year-navigation--desktop" aria-label="Choose a year">
+        {years.map((year) => <button type="button" data-year-choice={year} aria-pressed={year === currentYear ? "true" : "false"}>{year}</button>)}
+      </nav>
+      <div class="year-navigation year-navigation--mobile" aria-label="Choose a year">
+        <button type="button" data-year-step="previous" aria-label="Previous year">‹</button>
+        <output data-current-year>{currentYear}</output>
+        <button type="button" data-year-step="next" aria-label="Next year">›</button>
+        <details class="all-years"><summary>All years</summary><div class="year-grid">
+          {years.map((year) => <button type="button" data-year-choice={year} aria-pressed={year === currentYear ? "true" : "false"}>{year}</button>)}
+        </div></details>
+      </div>
+
+      <div class="year-panels" aria-live="polite">
+        {yearViews.map(({ year, places, groups, countries }) => (
+          <section class="year-panel" data-year-panel={year} aria-labelledby={`year-title-${year}`} hidden={year !== currentYear}>
+            <div class="year-summary">
+              <div><p class="eyebrow">A year in the journey</p><h2 id={`year-title-${year}`} tabindex="-1">{year}</h2></div>
+              {places.length
+                ? <p>{countries.length} {countries.length === 1 ? "country" : "countries"} <span aria-hidden="true">·</span> {places.length} {places.length === 1 ? "place" : "places"}</p>
+                : <p class="open-year">An open chapter, ready for more memories.</p>}
+            </div>
+            {places.length ? <>
+              <nav class="country-tabs" role="tablist" aria-label={`${year} countries`}>
+                {groups.map((group, index) => <button type="button" role="tab" data-country-tab={fold(group.country)} aria-selected={index === 0 ? "true" : "false"} aria-controls={`country-${year}-${fold(group.country)}`}>{group.country}<span>{group.places.length}</span></button>)}
+              </nav>
+              <div class="country-panels">
+                {groups.map((group, groupIndex) => (
+                  <section class="country-panel" id={`country-${year}-${fold(group.country)}`} data-country-panel={fold(group.country)} role="tabpanel" aria-label={`${group.country} · ${year}`} hidden={groupIndex !== 0}>
+                    <header class="country-heading"><div><p class="eyebrow">{year} · destination chapters</p><h3>{group.country}</h3></div><p>{group.places.length} {group.places.length === 1 ? "place" : "places"}</p></header>
+                    <div class="destination-grid">
+                      {group.places.map((place) => {
+                        const story = place.story;
+                        const sections = safeSections(story);
+                        const personal = cleanText(story?.firstPerson || "");
+                        const photo = place.photo;
+                        const licensed = place.illustrations;
+                        const displayPhoto = photo ? { ...photo, attribution: "Florin’s selected personal media" }
+                          : licensed[0] ? { src: licensed[0].src, alt: cleanText(licensed[0].description || licensed[0].title) || `${place.name} landscape`, caption: `${place.name} · illustrative image`, attribution: `${licensed[0].author} · ${licensed[0].license}`, fileUrl: licensed[0].fileUrl, licenseUrl: licensed[0].licenseUrl, license: licensed[0].license, imageDate: licensed[0].imageDate, kind: "illustrative" }
+                          : null;
+                        const gallery = licensed.length ? licensed.map((item: any) => ({ src: item.src, alt: cleanText(item.description || item.title) || `${place.name} view`, caption: `${place.name} · illustrative image`, attribution: `${item.author} · ${item.license}`, fileUrl: item.fileUrl, licenseUrl: item.licenseUrl, license: item.license, imageDate: item.imageDate, kind: "illustrative" })) : displayPhoto ? [displayPhoto, ...(approvedGalleryExtras[place.id] || []).map((item) => ({ ...item, attribution: "Florin’s selected personal media" }))] : [];
+                        const selectedImage = displayPhoto && displayPhoto.kind !== "illustrative" ? image(displayPhoto.src) : null;
+                        const displaySrc = selectedImage?.src || displayPhoto?.src;
+                        const srcset = selectedImage?.variants?.map((variant: any) => `${variant.src} ${variant.width}w`).join(", ") || undefined;
+                        return (
+                          <article class="destination-card" id={place.anchor} data-destination-card>
+                            {displayPhoto ? <figure class:list={["destination-photo", displayPhoto.kind === "illustrative" && "is-illustrative"]}>
+                              <button type="button" class="photo-open" data-lightbox-src={displaySrc} data-lightbox-alt={displayPhoto.alt} data-lightbox-caption={displayPhoto.caption} data-lightbox-credit={displayPhoto.attribution} aria-label={`View photograph: ${displayPhoto.alt}`}>
+                                <img src={displaySrc} srcset={srcset} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 32vw" alt={displayPhoto.alt} loading="lazy" decoding="async" />
+                              </button>
+                              <figcaption><span>{displayPhoto.kind === "illustrative" ? "Illustrative · not personal photography" : displayPhoto.kind === "founder" ? "Florin · personal photograph" : "Selected travel scenery"}</span><small>{displayPhoto.caption}</small>
+                                {displayPhoto.kind === "illustrative" && <small class="photo-credit">{displayPhoto.attribution}{displayPhoto.licenseUrl && <> · <a href={displayPhoto.licenseUrl} target="_blank" rel="noreferrer">licence</a></>}{displayPhoto.fileUrl && <> · <a href={displayPhoto.fileUrl} target="_blank" rel="noreferrer">source</a></>}</small>}
+                              </figcaption>
+                            </figure> : <div class="destination-photo destination-photo--quiet" aria-hidden="true"><span> {place.country} · {year}</span><b>{place.name}</b></div>}
+                            <div class="destination-copy">
+                              <div class="card-meta"><time datetime={year}>{year}</time><span>{place.kind === "city" ? "City" : "Place"}</span></div>
+                              <h4>{place.name}</h4>
+                              <p class="destination-description">{shortDescription(place)}</p>
+                              {personal && !/^(this chapter|the archive|the available evidence|specific personal experiences)/i.test(personal) && <p class="personal-line">{personal}</p>}
+                              <details class="story-details">
+                                <summary>Explore the story <span aria-hidden="true">＋</span></summary>
+                                <div class="story-content">
+                                  {sections.map((section) => <section><h5>{section.heading}</h5><p>{section.text}</p></section>)}
+                                  {(story?.sources || []).map((source: any) => <a class="source-link" href={source.url} target="_blank" rel="noreferrer">{source.title}<span aria-hidden="true"> ↗</span></a>)}
+                                  {gallery.length > 1 && <div class="photo-gallery" aria-label={`${place.name} photographic gallery`}>
+                                    <h5>{licensed.length ? "Illustrative photo selection · private preview" : "Photographic gallery"}</h5>
+                                    {gallery.slice(1).map((item: any) => { const itemImage = item.kind !== "illustrative" ? image(item.src) : null; const itemSrc = itemImage?.src || item.src; const otherSrcset = itemImage?.variants?.map((variant: any) => `${variant.src} ${variant.width}w`).join(", ") || undefined; return <figure><button type="button" class="photo-open" data-lightbox-src={itemSrc} data-lightbox-alt={item.alt} data-lightbox-caption={item.caption} data-lightbox-credit={item.attribution} aria-label={`View ${item.kind === "illustrative" ? "illustrative " : ""}photograph: ${item.alt}`}><img src={itemSrc} srcset={otherSrcset} sizes="(max-width: 680px) 50vw, 24vw" alt={item.alt} loading="lazy" decoding="async" /></button><figcaption><span>{item.caption}</span><small>{item.kind === "illustrative" ? item.attribution : "Florin’s selected personal media"}{item.licenseUrl && <> · <a href={item.licenseUrl} target="_blank" rel="noreferrer">licence</a></>}{item.fileUrl && <> · <a href={item.fileUrl} target="_blank" rel="noreferrer">source</a></>}</small></figcaption></figure>; })}
+                                  </div>}
+                                </div>
+                              </details>
+                            </div>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  </section>
+                ))}
+              </div>
+            </> : <p class="year-open-note">The story keeps its place in the timeline. Its next destination can be added when it is ready.</p>}
+          </section>
+        ))}
+      </div>
+
+      <details class="atlas-disclosure" id="journey-atlas-disclosure">
+        <summary><span><small>Explore the geography</small><strong>Open the interactive atlas</strong></span><span class="atlas-chevron" aria-hidden="true">＋</span></summary>
+        <JourneyAtlas />
+      </details>
+    </section>
+
+    <section class="motion-section" aria-labelledby="motion-title">
+      <div class="motion-heading"><p class="eyebrow">Moving landscapes</p><h2 id="motion-title">A journey in motion</h2><p>Quiet water, gardens, architecture and city reflections.</p></div>
+      <div class="motion-grid">
+        {clips.map((clip) => <figure class="motion-card" data-clip-frame><video data-clip muted loop playsinline controls preload="none" poster={`/images/journey/cinematic/${clip.name}-poster.webp`} aria-label={`${clip.title}: ${clip.cap}. Silent clip.`}><source src={`/media/journey/cinematic/${clip.name}.webm`} data-src={`/media/journey/cinematic/${clip.name}.webm`} type="video/webm" /><source src={`/media/journey/cinematic/${clip.name}.mp4`} data-src={`/media/journey/cinematic/${clip.name}.mp4`} type="video/mp4" /></video><p class="clip-status" data-clip-status role="status" aria-live="polite" hidden>This clip could not be played. Its still image remains available.</p><button class="clip-retry" data-clip-retry type="button" hidden>Retry this clip</button><figcaption><strong>{clip.title}</strong><span>{clip.cap}</span></figcaption></figure>)}
+      </div>
+    </section>
+
+    <section class="journey-close" aria-labelledby="journey-close-title">
+      <p class="eyebrow">Visio Nova Mundi · Beyond Borders</p>
+      <h2 id="journey-close-title">The journey continues.</h2>
+      <p>Travel opened my eyes. Education expanded my horizons. Compassion gave my dreams a purpose.</p>
+      <a href="/about/">Meet the founder <span aria-hidden="true">↗</span></a>
+    </section>
+    <p class="image-note">{import.meta.env.DEV ? "Personal photographs are Florin’s selected images. Early Romanian galleries show credited illustrative photographs for private review; they are not personal images." : "Personal photographs are Florin’s selected images. Illustrative photographs, where used, are credited and identified."}</p>
+  </div>
+
+  <dialog class="photo-dialog" data-photo-dialog aria-label="Photograph viewer"><form method="dialog"><button class="dialog-close" aria-label="Close photograph">Close</button></form><figure><img data-dialog-image alt="" /><figcaption><span data-dialog-caption></span><small data-dialog-credit></small></figcaption></figure></dialog>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-journey-documentary]");
+  if (root) {
+    const years = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-year-choice]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-year-panel]"));
+    const mobileYear = root.querySelector<HTMLOutputElement>("[data-current-year]");
+    const setCountry = (panel: HTMLElement, countryId?: string) => {
+      const tabs = Array.from(panel.querySelectorAll<HTMLButtonElement>("[data-country-tab]"));
+      const selected = tabs.find((tab) => tab.dataset.countryTab === countryId) || tabs[0];
+      for (const tab of tabs) {
+        const active = tab === selected;
+        tab.setAttribute("aria-selected", String(active));
+        const group = panel.querySelector<HTMLElement>(`[data-country-panel="${tab.dataset.countryTab}"]`);
+        if (group) group.hidden = !active;
+      }
+    };
+    const setYear = (year: string, countryId?: string, updateUrl = true) => {
+      const panel = panels.find((item) => item.dataset.yearPanel === year) || panels[0];
+      if (!panel) return;
+      for (const button of years) button.setAttribute("aria-pressed", String(button.dataset.yearChoice === panel.dataset.yearPanel));
+      for (const item of panels) item.hidden = item !== panel;
+      if (mobileYear) mobileYear.value = panel.dataset.yearPanel || "";
+      setCountry(panel, countryId);
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("year", panel.dataset.yearPanel || "2023");
+        const selectedCountry = panel.querySelector<HTMLButtonElement>('[data-country-tab][aria-selected="true"]')?.dataset.countryTab;
+        if (selectedCountry) url.searchParams.set("country", selectedCountry); else url.searchParams.delete("country");
+        url.searchParams.delete("city");
+        history.replaceState({}, "", url);
+      }
+      document.dispatchEvent(new CustomEvent("vnm:year-selected", { detail: { year: panel.dataset.yearPanel || "2023" } }));
+    };
+    years.forEach((button) => button.addEventListener("click", () => {
+      setYear(button.dataset.yearChoice || "2023");
+      root.querySelector<HTMLElement>(".year-summary h2")?.focus({ preventScroll: true });
+    }));
+    root.querySelectorAll<HTMLButtonElement>("[data-country-tab]").forEach((tab) => tab.addEventListener("click", () => {
+      const panel = tab.closest<HTMLElement>("[data-year-panel]");
+      if (!panel) return;
+      setCountry(panel, tab.dataset.countryTab);
+      const year = panel.dataset.yearPanel || "2023";
+      const url = new URL(window.location.href); url.searchParams.set("year", year); url.searchParams.set("country", tab.dataset.countryTab || ""); url.searchParams.delete("city"); history.replaceState({}, "", url);
+      tab.focus();
+    }));
+    root.querySelectorAll<HTMLElement>("[role='tablist']").forEach((tablist) => tablist.addEventListener("keydown", (event) => {
+      if (!(event instanceof KeyboardEvent) || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>("[role='tab']"));
+      if (!tabs.length) return;
+      const current = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      const index = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (current + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+      event.preventDefault();
+      tabs[index].click();
+      tabs[index].focus();
+    }));
+    root.querySelectorAll<HTMLButtonElement>("[data-year-step]").forEach((step) => step.addEventListener("click", () => {
+      const current = Number(mobileYear?.value || "2023");
+      const next = Math.max(2006, Math.min(2026, current + (step.dataset.yearStep === "next" ? 1 : -1)));
+      setYear(String(next));
+    }));
+    const params = new URLSearchParams(window.location.search);
+    setYear(params.get("year") || "2023", params.get("country") || undefined, false);
+    const openDestination = (destinationId: string, year: string, scroll = false) => {
+      const card = root.querySelector<HTMLElement>(`#atlas-story-${CSS.escape(destinationId)}-${year}`);
+      if (!card) return;
+      const country = card.closest<HTMLElement>("[data-country-panel]")?.dataset.countryPanel;
+      setYear(year, country);
+      const story = card.querySelector<HTMLDetailsElement>(".story-details");
+      if (story) story.open = true;
+      if (scroll) requestAnimationFrame(() => card.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "center" }));
+    };
+    const requestedCity = params.get("city");
+    const requestedYear = params.get("year") || "2023";
+    if (requestedCity) openDestination(requestedCity, requestedYear);
+    root.querySelectorAll<HTMLAnchorElement>("a[href^='#atlas-story-']").forEach((link) => link.addEventListener("click", (event) => {
+      const match = link.getAttribute("href")?.match(/^#atlas-story-(.+)-(20\d{2})$/);
+      if (!match) return;
+      const [, destinationId, year] = match;
+      if (!root.querySelector(`#atlas-story-${CSS.escape(destinationId)}-${year}`)) return;
+      event.preventDefault();
+      openDestination(destinationId, year, true);
+      history.replaceState({}, "", `?year=${year}&city=${encodeURIComponent(destinationId)}`);
+    }));
+    const atlasDetails = root.querySelector<HTMLDetailsElement>("#journey-atlas-disclosure");
+    atlasDetails?.addEventListener("toggle", () => {
+      if (atlasDetails.open) document.dispatchEvent(new CustomEvent("vnm:year-selected", { detail: { year: mobileYear?.value || "2023" } }));
+    });
+    document.addEventListener("vnm:atlas-year-selected", ((event: CustomEvent<{ year: string }>) => setYear(event.detail.year)) as EventListener);
+    const dialog = root.querySelector<HTMLDialogElement>("[data-photo-dialog]");
+    const dialogImage = dialog?.querySelector<HTMLImageElement>("[data-dialog-image]");
+    const dialogCaption = dialog?.querySelector<HTMLElement>("[data-dialog-caption]");
+    const dialogCredit = dialog?.querySelector<HTMLElement>("[data-dialog-credit]");
+    root.querySelectorAll<HTMLButtonElement>("[data-lightbox-src]").forEach((button) => button.addEventListener("click", () => {
+      if (!dialog || !dialogImage) return;
+      dialogImage.src = button.dataset.lightboxSrc || "";
+      dialogImage.alt = button.dataset.lightboxAlt || "";
+      if (dialogCaption) dialogCaption.textContent = button.dataset.lightboxCaption || "";
+      if (dialogCredit) dialogCredit.textContent = button.dataset.lightboxCredit || "";
+      dialog.showModal();
+    }));
+    dialog?.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+    root.querySelectorAll<HTMLVideoElement>("video[data-clip]").forEach((video) => {
+      const frame = video.closest<HTMLElement>("[data-clip-frame]");
+      const status = frame?.querySelector<HTMLElement>("[data-clip-status]");
+      const retry = frame?.querySelector<HTMLButtonElement>("[data-clip-retry]");
+      video.addEventListener("loadeddata", () => {
+        video.dataset.loaded = "true";
+        if (status) status.hidden = true;
+        if (retry) retry.hidden = true;
+      });
+      video.addEventListener("error", () => {
+        video.dataset.loaded = "false";
+        if (status) { status.textContent = "This clip did not load. You can retry it."; status.hidden = false; }
+        if (retry) retry.hidden = false;
+      });
+      retry?.addEventListener("click", async () => {
+        const timestamp = Date.now();
+        for (const source of Array.from(video.querySelectorAll<HTMLSourceElement>("source[data-src]"))) {
+          const base = source.dataset.src || "";
+          source.src = `${base}${base.includes("?") ? "&" : "?"}retry=${timestamp}`;
+        }
+        if (status) { status.textContent = "Retrying this clip…"; status.hidden = false; }
+        retry.hidden = true;
+        video.dataset.loaded = "false";
+        video.load();
+        try { await video.play(); } catch { /* Native controls remain available after a successful reload. */ }
+      });
+    });
+  }
+</script>
+
+<style>
+  .journey-documentary{--j-ink:#112b38;--j-muted:#3e5563;--j-blue:#1d4ed8;--j-primary:#2563eb;--j-mist:#e3eef0;--j-line:#c9d8dd;--j-bg:#f8fafc;--j-serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--j-sans:"Atkinson Hyperlegible Next",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--j-ink);background:var(--j-bg);font-family:var(--j-sans);overflow-wrap:anywhere}
+  .journey-documentary *{box-sizing:border-box}
+  .journey-documentary button,.journey-documentary summary,.journey-documentary a{font:inherit}
+  .journey-intro{background:#112b38;color:#fff;padding:2rem clamp(1.25rem,5vw,5rem)}
+  .intro-inner{max-width:1320px;min-height:170px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:2rem}
+  .eyebrow{margin:0 0 .75rem;color:#1d4ed8;font-size:.74rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+  .journey-intro .eyebrow{color:#a9cbe6}
+  .journey-intro h1{margin:0;color:#fff;font:400 clamp(2.5rem,5vw,4rem)/1 var(--j-serif);letter-spacing:-.035em}
+  .journey-intro h1 em{color:#c8e2ff;font-weight:400}
+  .intro-thought{margin:0;color:#eff6ff;font-size:1rem;line-height:1.7}
+  .journey-explorer{max-width:1320px;margin:auto;padding:2.4rem clamp(1rem,4vw,3.25rem) 3.8rem}
+  .range-heading{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:1rem}
+  .range-heading h2{margin:0;font:400 clamp(1.6rem,3.2vw,2.25rem)/1.1 var(--j-serif)}
+  .range-heading h2 span{color:var(--j-blue)}
+  .range-heading>p{max-width:410px;margin:0;color:var(--j-muted);line-height:1.55}
+  .year-navigation--desktop{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:.4rem;margin:0 0 1.45rem}
+  .year-navigation button{min-height:46px;border:1px solid var(--j-line);border-radius:10px;background:#fff;color:var(--j-ink);font-size:.9rem;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+  .year-navigation button:hover{border-color:var(--j-primary);transform:translateY(-1px)}
+  .year-navigation button:focus-visible,.country-tabs button:focus-visible,.story-details summary:focus-visible,.photo-open:focus-visible,.atlas-disclosure summary:focus-visible,.journey-close a:focus-visible{outline:3px solid var(--j-primary);outline-offset:3px}
+  .year-navigation button[aria-pressed="true"]{background:#1d4ed8;border-color:#1d4ed8;color:white;font-weight:700}
+  .year-navigation--mobile{display:none}
+  .year-panel[hidden],.country-panel[hidden]{display:none!important}
+  .year-summary{display:flex;align-items:end;justify-content:space-between;gap:1rem;padding:1.25rem 0 1rem;border-top:1px solid var(--j-line)}
+  .year-summary .eyebrow{margin-bottom:.3rem}
+  .year-summary h2{margin:0;font:400 clamp(2rem,4vw,3rem)/1 var(--j-serif)}
+  .year-summary>p{margin:0;color:var(--j-muted);font-size:.95rem}
+  .open-year{font-family:var(--j-serif);font-size:1.18rem!important}
+  .country-tabs{display:flex;gap:.55rem;overflow-x:auto;padding:.4rem .2rem .65rem;margin:0 0 1rem;border-bottom:1px solid var(--j-line);scrollbar-width:thin}
+  .country-tabs button{flex:none;min-height:46px;padding:.6rem .85rem;border:1px solid var(--j-line);border-radius:999px;background:#fff;color:var(--j-ink);cursor:pointer;white-space:nowrap}
+  .country-tabs button[aria-selected="true"]{background:#112b38;border-color:#112b38;color:#fff}
+  .country-tabs span{display:inline-grid;place-items:center;min-width:1.45rem;height:1.45rem;margin-left:.5rem;padding:0 .25rem;border-radius:50%;background:#e3eef0;color:#112b38;font-size:.75rem;font-weight:700}
+  .country-heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin:1.2rem 0 .9rem}
+  .country-heading .eyebrow{margin-bottom:.25rem}
+  .country-heading h3{margin:0;font:400 clamp(1.8rem,3.5vw,2.5rem)/1.1 var(--j-serif)}
+  .country-heading>p{margin:0;color:var(--j-muted)}
+  .destination-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}
+  .destination-card{min-width:0;overflow:clip;border:1px solid var(--j-line);border-radius:18px;background:#fff;box-shadow:0 10px 30px #112b3809;transition:box-shadow .25s,transform .25s}
+  .destination-card:target,.destination-card:focus-within{scroll-margin-top:1rem}
+  .destination-card:has(.story-details[open]){grid-column:1/-1;box-shadow:0 18px 48px #112b3818}
+  .destination-photo{position:relative;height:clamp(155px,17vw,245px);margin:0;background:#e3eef0}
+  .destination-photo .photo-open{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+  .destination-photo img{display:block;width:100%;height:100%;object-fit:cover}
+  .destination-photo figcaption{position:absolute;inset:auto 0 0;display:grid;gap:.12rem;padding:.55rem .75rem;background:#112b38;color:#fff;font-size:.76rem;line-height:1.35}
+  .destination-photo figcaption small{color:#e3eef0;font-size:.7rem}
+  .destination-photo figcaption a{color:#d7e9ff;text-decoration:underline}
+  .destination-photo--quiet{display:flex;flex-direction:column;justify-content:end;gap:.35rem;padding:1rem;background:#112b38;color:white}
+  .destination-photo--quiet span{color:#c8e2ff;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .destination-photo--quiet b{max-width:20ch;font:400 1.6rem/1.12 var(--j-serif)}
+  .destination-copy{padding:1rem 1rem .9rem}
+  .card-meta{display:flex;gap:.5rem;align-items:center;margin-bottom:.5rem;color:var(--j-muted);font-size:.74rem}
+  .card-meta time{padding:.27rem .55rem;border-radius:999px;background:#e3eef0;color:#112b38;font-weight:750}
+  .card-meta span{letter-spacing:.06em;text-transform:uppercase}
+  .destination-copy h4{margin:0 0 .45rem;font:500 1.45rem/1.15 var(--j-serif);overflow-wrap:anywhere}
+  .destination-description{margin:0;color:#243f4c;font-size:.93rem;line-height:1.55}
+  .personal-line{margin:.65rem 0 0;padding-left:.75rem;border-left:2px solid #1d4ed8;color:#3e5563;font-size:.88rem;line-height:1.5}
+  .story-details{margin-top:.8rem;border-top:1px solid var(--j-line)}
+  .story-details>summary{display:flex;min-height:46px;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem 0;color:#1d4ed8;font-size:.9rem;font-weight:700;cursor:pointer;list-style:none}
+  .story-details>summary::-webkit-details-marker{display:none}
+  .story-details[open]>summary span{transform:rotate(45deg)}
+  .story-details>summary span{font-size:1.25rem;transition:transform .2s}
+  .story-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:.4rem 0 .5rem;animation:story-in .28s ease-out both}
+  .story-content section{min-width:0}
+  .story-content h5,.photo-gallery h5{margin:0 0 .4rem;color:#112b38;font:600 1rem/1.2 var(--j-serif)}
+  .story-content p{margin:0;color:#243f4c;font-size:.9rem;line-height:1.62}
+  .source-link{align-self:end;color:#1d4ed8;font-size:.85rem;line-height:1.4}
+  .photo-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-top:.4rem}
+  .photo-gallery h5{grid-column:1/-1}
+  .photo-gallery figure{min-width:0;margin:0;border:1px solid var(--j-line);border-radius:12px;overflow:clip;background:#fff}
+  .photo-gallery .photo-open{display:block;width:100%;height:140px;padding:0;border:0;background:#e3eef0;cursor:zoom-in}
+  .photo-gallery img{width:100%;height:100%;object-fit:cover}
+  .photo-gallery figcaption{display:grid;gap:.18rem;padding:.55rem;color:#112b38;font-size:.74rem;line-height:1.35}
+  .photo-gallery figcaption small{color:#3e5563}
+  .photo-gallery figcaption a{color:#1d4ed8}
+  .year-open-note{max-width:48rem;padding:1.2rem;border-left:3px solid #1d4ed8;background:#fff;color:#3e5563;line-height:1.65}
+  .atlas-disclosure{margin-top:1.7rem;border:1px solid var(--j-line);border-radius:16px;background:#fff;overflow:clip}
+  .atlas-disclosure>summary{display:flex;min-height:72px;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.1rem;cursor:pointer;list-style:none}
+  .atlas-disclosure>summary::-webkit-details-marker{display:none}
+  .atlas-disclosure>summary span:first-child{display:grid;gap:.2rem}
+  .atlas-disclosure>summary small{color:#3e5563;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .atlas-disclosure>summary strong{color:#112b38;font:500 1.2rem/1.2 var(--j-serif)}
+  .atlas-chevron{display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:50%;background:#e3eef0;color:#1d4ed8;font-size:1.25rem;transition:transform .2s}
+  .atlas-disclosure[open] .atlas-chevron{transform:rotate(45deg)}
+  .atlas-disclosure :global(.journey-atlas){padding:1.5rem clamp(1rem,3vw,2.5rem);background:#112b38;overflow:clip}
+  .atlas-disclosure :global(.atlas-heading){margin-bottom:1.2rem}
+  .atlas-disclosure :global(.atlas-heading h2){font-size:clamp(2rem,4vw,3.5rem)}
+  .motion-section{padding:3.2rem clamp(1rem,4vw,3.25rem);background:#e3eef0}
+  .motion-heading{max-width:1320px;margin:0 auto 1.1rem}
+  .motion-heading h2{margin:0;font:400 clamp(2rem,4vw,3rem)/1.08 var(--j-serif)}
+  .motion-heading>p:last-child{margin:.5rem 0 0;color:#3e5563}
+  .motion-grid{max-width:1320px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+  .motion-card{min-width:0;margin:0;overflow:clip;border:1px solid #c9d8dd;border-radius:14px;background:#fff}
+  .motion-card video{display:block;width:100%;aspect-ratio:16/10;background:#112b38;object-fit:cover}
+  .clip-status{margin:0;padding:.5rem .7rem;color:#112b38;font-size:.82rem;line-height:1.45}
+  .clip-retry{min-height:44px;margin:.2rem .65rem;padding:.45rem .7rem;border:1px solid #1d4ed8;border-radius:8px;background:#fff;color:#1d4ed8;font-weight:700;cursor:pointer}
+  .clip-retry[hidden],.clip-status[hidden]{display:none}
+  .motion-card figcaption{display:grid;gap:.2rem;padding:.65rem .75rem;color:#112b38;font-size:.82rem}
+  .motion-card figcaption span{color:#3e5563;line-height:1.4}
+  .journey-close{padding:4rem 1.2rem;text-align:center;background:#112b38;color:#fff}
+  .journey-close .eyebrow{color:#a9cbe6}
+  .journey-close h2{margin:.2rem auto .7rem;font:400 clamp(2.4rem,5vw,4rem)/1.05 var(--j-serif)}
+  .journey-close>p:not(.eyebrow){max-width:48rem;margin:0 auto 1.25rem;color:#eaf3fb;line-height:1.65}
+  .journey-close a{display:inline-flex;min-height:46px;align-items:center;gap:.5rem;padding:.65rem 1rem;border:1px solid #a9cbe6;border-radius:999px;color:#fff;text-decoration:none}
+  .image-note{max-width:1320px;margin:0 auto;padding:1rem clamp(1rem,4vw,3.25rem) 1.5rem;color:#3e5563;font-size:.78rem;line-height:1.5}
+  .photo-dialog{width:min(94vw,1100px);max-height:92vh;padding:0;border:0;border-radius:16px;background:#112b38;color:white;box-shadow:0 20px 100px #0008}
+  .photo-dialog::backdrop{background:#07141bd9}
+  .photo-dialog form{position:absolute;z-index:1;top:.75rem;right:.75rem}
+  .dialog-close{min-height:44px;padding:.5rem .8rem;border:1px solid #fff8;border-radius:999px;background:#112b38;color:#fff;cursor:pointer}
+  .photo-dialog figure{margin:0}
+  .photo-dialog img{display:block;max-width:100%;max-height:calc(92vh - 5rem);margin:auto;object-fit:contain}
+  .photo-dialog figcaption{display:grid;gap:.25rem;padding:.75rem 1rem;color:#fff}
+  .photo-dialog figcaption small{color:#c9d8dd}
+  @keyframes story-in{from{transform:translateY(8px)}to{transform:translateY(0)}}
+  @media(max-width:1100px){.year-navigation--desktop{grid-template-columns:repeat(11,minmax(0,1fr))}.destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.motion-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:680px){
+    .journey-intro{padding-block:1.5rem}.intro-inner{min-height:0;display:grid;gap:1rem}.journey-intro h1{font-size:2.5rem;line-height:1.02}.intro-thought{font-size:.93rem;line-height:1.55}
+    .journey-explorer{padding:1.5rem 1rem 2.5rem}.range-heading{display:grid;gap:.55rem}.range-heading>p{font-size:.9rem}.year-navigation--desktop{display:none}.year-navigation--mobile{display:grid;grid-template-columns:46px 1fr 46px;gap:.5rem;align-items:center;margin:0 0 1rem}.year-navigation--mobile>output{display:grid;place-items:center;min-height:46px;border-radius:10px;background:#112b38;color:#fff;font:500 1.25rem var(--j-serif)}.all-years{grid-column:1/-1;position:relative}.all-years>summary{display:grid;place-items:center;min-height:44px;border:1px solid var(--j-line);border-radius:10px;background:#fff;color:#112b38;font-weight:650;cursor:pointer;list-style:none}.all-years>summary::-webkit-details-marker{display:none}.year-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;padding:.55rem;margin-top:.4rem;border:1px solid var(--j-line);border-radius:12px;background:white}.year-grid button{min-height:44px}
+    .year-summary{align-items:center}.year-summary>p{font-size:.82rem;text-align:right}.country-tabs{margin-inline:-.2rem}.country-tabs button{min-height:44px;padding-inline:.7rem;font-size:.85rem}.country-heading{margin-top:.9rem}.country-heading h3{font-size:2rem}.country-heading>p{font-size:.82rem}.destination-grid{grid-template-columns:1fr;gap:.75rem}.destination-card:has(.story-details[open]){grid-column:auto}.destination-photo{height:auto;aspect-ratio:16/10;max-height:240px}.destination-photo--quiet{aspect-ratio:16/7;min-height:120px}.destination-copy{padding:.85rem}.destination-copy h4{font-size:1.35rem}.destination-description{font-size:.9rem}.story-content{grid-template-columns:1fr;gap:.8rem}.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-gallery figure:last-child:nth-child(odd){grid-column:1/-1}.photo-gallery .photo-open{height:120px}
+    .atlas-disclosure{margin-top:1.2rem}.atlas-disclosure :global(.journey-atlas){padding:1.2rem .8rem}.atlas-disclosure :global(.atlas-toolbar){grid-template-columns:1fr!important}.atlas-disclosure :global(.atlas-main){grid-template-columns:1fr!important}.atlas-disclosure :global(.atlas-heading h2){font-size:2rem}.motion-section{padding:2rem 1rem}.motion-grid{grid-template-columns:1fr}.motion-heading h2{font-size:2.25rem}.journey-close{padding:3rem 1.1rem}.image-note{padding:1rem;font-size:.75rem}
+  }
+  @media(prefers-reduced-motion:reduce){.journey-documentary *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>

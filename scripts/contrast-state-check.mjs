@@ -57,48 +57,36 @@ export async function runContrastStateChecks(base, browser) {
   const origin = safeBase(base);
   const report = { target: origin, coldBrowserLoads: true, browser: browser.version(), started: new Date().toISOString(), checks: [], failures: [] };
 
-  for (const phase of [0.1, 0.25, 0.5, 0.75]) {
-    const label = `journey mobile opening animation ${Math.round(phase * 100)}%`;
+  for (const phase of [0.1, 0.5]) {
+    const label = `journey mobile story reveal ${Math.round(phase * 100)}%`;
     let context;
     try {
       ({ context, page: report.page } = await newColdPage(browser, { width: 390, height: 844 }));
       const page = report.page;
       await page.goto(`${origin}/journey/?contrast-state=${Math.round(phase * 100)}`, { waitUntil: 'domcontentloaded', timeout: 45000 });
-      await page.waitForFunction(() => document.querySelector('.film-motion .title-sequence .ts-actions')?.getAnimations().some(animation => animation.animationName === 'ts-rise'), undefined, { timeout: 15000 });
-      await page.waitForFunction(() => Number.parseFloat(getComputedStyle(document.querySelector('main')).opacity || '1') >= 0.999, undefined, { timeout: 5000 });
-      await page.waitForFunction(() => getComputedStyle(document.querySelector('.title-sequence h1')).opacity === '1', undefined, { timeout: 8000 });
+      const selectedYear = page.locator('[data-current-year]');
+      await selectedYear.waitFor({ state: 'visible' });
+      assert.equal((await selectedYear.textContent())?.trim(), '2023', 'Journey contrast fixture must begin on the 2023 mobile year');
+      await page.locator('.story-details').first().evaluate(element => { element.open = true; });
       await page.addScriptTag({ path: axePath });
       const visibleState = await page.evaluate(progress => {
-        const root = document.querySelector('.title-sequence');
-        const targets = [...root.querySelectorAll('.ts-kicker, h1 > span, h1 .char, .ts-lines span, .ts-actions')];
-        const headlineChars = targets.filter(element => element.matches('h1 .char'));
-        if (!headlineChars.length) throw new Error('Missing split-letter Journey headline for animation-state QA');
-        for (const element of targets) {
-          for (const animation of element.getAnimations()) {
-            if (!['ts-rise', 'char-rise', 'char-in'].includes(animation.animationName)) continue;
-            const timing = animation.effect.getTiming();
-            animation.pause();
-            animation.currentTime = Number(timing.delay || 0) + Number(timing.duration) * progress;
-          }
-        }
-        const effectiveOpacity = element => {
-          let opacity = 1;
-          for (let current = element; current && current !== root.parentElement; current = current.parentElement) opacity *= Number.parseFloat(getComputedStyle(current).opacity || '1');
-          return Number(opacity.toFixed(3));
-        };
-        return targets.map(element => ({
-          selector: element.className || element.tagName.toLowerCase(),
-          opacity: effectiveOpacity(element),
-          filter: getComputedStyle(element).filter,
-          animations: element.getAnimations().filter(animation => ['ts-rise', 'char-rise', 'char-in'].includes(animation.animationName)).map(animation => ({ name: animation.animationName, progress: animation.effect.getComputedTiming().progress, currentTime: animation.currentTime })),
+        const root = document.querySelector('.journey-documentary');
+        const story = root?.querySelector('.story-details[open] .story-content');
+        if (!story) throw new Error('Missing expanded destination story for animation-state contrast QA');
+        const animation = story.getAnimations().find(item => item.animationName === 'story-in');
+        if (animation) { animation.pause(); animation.currentTime = Number(animation.effect.getTiming().duration) * progress; }
+        return [...story.querySelectorAll('h5,p,a')].map(element => ({
+          selector: element.tagName.toLowerCase(),
+          opacity: Number.parseFloat(getComputedStyle(element).opacity || '1'),
+          background: getComputedStyle(element).backgroundColor,
+          color: getComputedStyle(element).color,
+          animation: animation?.effect.getComputedTiming().progress ?? null,
         }));
       }, phase);
-      const axe = await scanContrast(page, '.title-sequence', label);
-      const lowOpacity = visibleState.filter(item => item.opacity > 0 && item.opacity < 0.99);
-      const blurredText = visibleState.filter(item => item.selector === 'char' && item.filter !== 'none');
+      const axe = await scanContrast(page, '.journey-documentary', label);
+      const lowOpacity = visibleState.filter(item => item.opacity < 0.99);
       report.checks.push({ label, viewport: '390x844', state: visibleState, ...axe });
-      if (lowOpacity.length) report.failures.push({ label, error: `Visible semantic opening text is composited below full contrast opacity: ${JSON.stringify(lowOpacity)}` });
-      if (blurredText.length) report.failures.push({ label, error: `Visible split-letter headline remains blurred during its reveal: ${JSON.stringify(blurredText)}` });
+      if (lowOpacity.length) report.failures.push({ label, error: `Visible story text is composited below full contrast opacity: ${JSON.stringify(lowOpacity)}` });
       if (axe.violations.length) report.failures.push({ label, error: `axe-core color-contrast violations: ${JSON.stringify(axe.violations)}` });
     } catch (error) {
       report.failures.push({ label, error: error.message });

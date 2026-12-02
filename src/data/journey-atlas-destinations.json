@@ -1,7 +1,135 @@
 {
   "dataset": "Natural Earth populated places",
-  "citation": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/ ; https://github.com/nvkelso/natural-earth-vector/tree/master/geojson",
+  "citation": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/ ; https://github.com/nvkelso/natural-earth-vector/tree/master/geojson ; Added 2006–2009 marker coordinates cross-checked with OpenStreetMap Nominatim on 2026-12-01.",
   "destinations": [
+    {
+      "id": "bargau-region",
+      "name": "Bârgău · mountains, pass and river",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "region",
+      "coordinates": [
+        25.02016,
+        47.26655
+      ],
+      "years": [
+        "2006"
+      ],
+      "coordinateNote": "Approximate regional marker; not an exact river or photo location.",
+      "evidenceNote": "Founder-confirmed Bârgău landscape memory · 2006; exact day and river name not recorded."
+    },
+    {
+      "id": "bistrita",
+      "name": "Bistrița",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        24.49639,
+        47.1327
+      ],
+      "years": [
+        "2006"
+      ],
+      "coordinateNote": "City-centre marker.",
+      "evidenceNote": "Founder-confirmed destination memory · 2006; exact day not recorded."
+    },
+    {
+      "id": "cluj-napoca",
+      "name": "Cluj-Napoca",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        23.58995,
+        46.76938
+      ],
+      "years": [
+        "2006"
+      ],
+      "coordinateNote": "City-centre marker.",
+      "evidenceNote": "Founder-confirmed destination memory · 2006; exact day not recorded."
+    },
+    {
+      "id": "otelu-rosu",
+      "name": "Oțelu Roșu",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        22.35774,
+        45.51983
+      ],
+      "years": [
+        "2007"
+      ],
+      "coordinateNote": "City-centre marker.",
+      "evidenceNote": "Founder-confirmed destination memory · 2007; exact day not recorded."
+    },
+    {
+      "id": "caransebes",
+      "name": "Caransebeș",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        22.21822,
+        45.41061
+      ],
+      "years": [
+        "2007"
+      ],
+      "coordinateNote": "City-centre marker.",
+      "evidenceNote": "Founder-confirmed destination memory · 2007; exact day not recorded."
+    },
+    {
+      "id": "lugoj",
+      "name": "Lugoj",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        21.90632,
+        45.68625
+      ],
+      "years": [
+        "2008"
+      ],
+      "coordinateNote": "City-centre marker.",
+      "evidenceNote": "Founder-confirmed destination memory · 2008; exact day not recorded."
+    },
+    {
+      "id": "motru",
+      "name": "Motru",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        22.96788,
+        44.8011
+      ],
+      "years": [
+        "2008"
+      ],
+      "coordinateNote": "City-centre marker.",
+      "evidenceNote": "Founder-confirmed destination memory · 2008; exact day not recorded."
+    },
+    {
+      "id": "poiana-marului-caras",
+      "name": "Poiana Mărului · Caraș-Severin",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "village",
+      "coordinates": [
+        22.54071,
+        45.40328
+      ],
+      "years": [
+        "2009"
+      ],
+      "coordinateNote": "Village centroid; county specified by founder.",
+      "evidenceNote": "Founder-confirmed village memory · 2009; exact day not recorded."
+    },
     {
       "id": "timisoara",
       "name": "Timișoara",
@@ -13,7 +141,8 @@
         45.758821
       ],
       "years": [
-        "2012"
+        "2012",
+        "2013"
       ]
     },
     {
@@ -43,6 +172,7 @@
       "years": [
         "2014",
         "2015",
+        "2016",
         "2018",
         "2019",
         "2020",
@@ -65,8 +195,7 @@
       ],
       "years": [
         "2016",
-        "2017",
-        "2018"
+        "2017"
       ]
     },
     {
@@ -178,7 +307,6 @@
         51.770418
       ],
       "years": [
-        "2019",
         "2021"
       ]
     },
@@ -957,6 +1085,76 @@
       ]
     },
     {
+      "id": "garana",
+      "name": "Gărâna",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "village",
+      "coordinates": [
+        22.0973564,
+        45.2277578
+      ],
+      "years": [
+        "2012"
+      ]
+    },
+    {
+      "id": "valiug",
+      "name": "Văliug",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "village",
+      "coordinates": [
+        22.03333,
+        45.23333
+      ],
+      "years": [
+        "2012"
+      ]
+    },
+    {
+      "id": "dognecea",
+      "name": "Dognecea",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "village",
+      "coordinates": [
+        21.75,
+        45.266667
+      ],
+      "years": [
+        "2013"
+      ]
+    },
+    {
+      "id": "soceni",
+      "name": "Soceni",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "village",
+      "coordinates": [
+        21.94758,
+        45.37276
+      ],
+      "years": [
+        "2013"
+      ]
+    },
+    {
+      "id": "trei-ape",
+      "name": "La Trei Ape",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "lake",
+      "coordinates": [
+        22.1352,
+        45.2163
+      ],
+      "years": [
+        "2013"
+      ]
+    },
+    {
       "id": "edgware",
       "name": "Edgware",
       "countryCode": "GBR",
@@ -1171,6 +1369,119 @@
         "2025"
       ],
       "evidenceSummary": "Facebook place-index record in September 2025; the record date is not treated as an exact travel date."
+    },
+    {
+      "id": "prague",
+      "name": "Prague",
+      "countryCode": "CZE",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        14.42076,
+        50.08804
+      ],
+      "years": [
+        "2022",
+        "2023"
+      ]
+    },
+    {
+      "id": "athens",
+      "name": "Athens",
+      "countryCode": "GRC",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        23.72754,
+        37.98381
+      ],
+      "years": [
+        "2023"
+      ]
+    },
+    {
+      "id": "basel",
+      "name": "Basel",
+      "countryCode": "CHE",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        7.58858,
+        47.5596
+      ],
+      "years": [
+        "2021"
+      ]
+    },
+    {
+      "id": "vatican-city",
+      "name": "Vatican City",
+      "countryCode": "VAT",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        12.45339,
+        41.90292
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "hamburg",
+      "name": "Hamburg",
+      "countryCode": "DEU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        9.9937,
+        53.5511
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "nice",
+      "name": "Nice",
+      "countryCode": "FRA",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        7.262,
+        43.7102
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "ile-saint-honorat",
+      "name": "Île Saint-Honorat",
+      "countryCode": "FRA",
+      "continent": "Europe",
+      "kind": "island",
+      "coordinates": [
+        7.064,
+        43.506
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "durdle-door",
+      "name": "Durdle Door",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "natural landmark",
+      "coordinates": [
+        -2.276,
+        50.621
+      ],
+      "years": [
+        "2019"
+      ]
     }
   ],
   "countryLabels": [

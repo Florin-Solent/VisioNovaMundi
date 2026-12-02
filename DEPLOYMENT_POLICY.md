@@ -20,7 +20,7 @@
 ## Release procedure
 
 1. Read this policy and [PRODUCTION.md](PRODUCTION.md); inspect the working tree and preserve unrelated work.
-2. Use Node >=22.19 and <23, as declared by the project. GitHub Actions pins the verified Node 22.23.1 patch. Run `npm run check:target`, `npm run release:classify:test`, and `npm run release:check` for site-code changes.
+2. Use the exact Node.js version declared in the repository root `.node-version` file (currently 22.23.5); `package.json`, GitHub Actions and Cloudflare Pages must read or match that same declaration. Run `npm run check:target`, `npm run release:classify:test`, and `npm run release:check` for site-code changes.
 3. GitHub Actions selects one lane while retaining the required `release:check` status:
    - **DOCS** for allowlisted documentation-only files that cannot affect site output.
    - **FAST** for up to three isolated static Astro page edits. It builds and checks generated routes, metadata, internal destinations, assets and staging/local URLs, then runs desktop/mobile browser smoke checks on critical routes and changed pages.
