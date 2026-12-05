@@ -1,10 +1,7 @@
 ---
 import countryData from "../data/world-countries-50m.json";
 import atlasData from "../data/journey-atlas-destinations.json";
-import authoredCityStories from "../data/journey-cultural-stories.json";
-import storyBank from "../data/journey-v3-story-bank.json";
-import placeContexts from "../data/journey-place-context.json";
-import { createPublicJourneyStories } from "../lib/journey-story-data";
+import { journeyEditorialRecords } from "../lib/journey-editorial-content";
 
 const width = 1200;
 const height = 620;
@@ -33,7 +30,7 @@ const geometryPath = (geometry: any) => {
   return polygons.flatMap((polygon: number[][][]) => polygon.map(ringPath)).join(" ");
 };
 
-const allCityStories = createPublicJourneyStories(authoredCityStories, storyBank, placeContexts);
+const allCityStories = journeyEditorialRecords;
 const canonicalCountry: Record<string, string> = {
   TUR: "Türkiye", CZE: "Czechia", USA: "United States", GBR: "United Kingdom",
   BIH: "Bosnia and Herzegovina", VAT: "Vatican City",
@@ -100,7 +97,7 @@ const graticules = [
           <summary><span>{country.name}</span><small>{country.places.length} {country.places.length === 1 ? "place" : "places"}</small></summary>
           <ul>
             {country.places.map((place: any) => (
-              <li><a href={`#atlas-story-${place.storyTarget}`}><span>{place.name}</span><small>{place.years.length ? place.years.join(" · ") : "Explore place"}</small></a></li>
+              <li><a href={`#atlas-content-${place.storyTarget}`}><span>{place.name}</span><small>{place.years.length ? place.years.join(" · ") : "Explore place"}</small></a></li>
             ))}
           </ul>
         </details>
@@ -162,7 +159,7 @@ const graticules = [
           </g>
           <g class="atlas-marker-layer" aria-label="Journey place markers">
             {destinations.map((destination: any) => (
-            <a class="atlas-marker" href={`#atlas-story-${destination.storyTarget}`} aria-label={`Select ${destination.name}${destination.years.length ? `, journey years ${destination.years.join(", ")}` : ""}`} data-atlas-marker={destination.id} data-story-target={destination.storyTarget} data-name={destination.name} data-search={destination.searchable} data-country-code={destination.countryCode} data-continent={destination.continent} data-years={destination.years.join(" ")} data-x={destination.xy[0].toFixed(1)} data-y={destination.xy[1].toFixed(1)}>
+            <a class="atlas-marker" href={`#atlas-content-${destination.storyTarget}`} aria-label={`Select ${destination.name}${destination.years.length ? `, journey years ${destination.years.join(", ")}` : ""}`} data-atlas-marker={destination.id} data-story-target={destination.storyTarget} data-name={destination.name} data-search={destination.searchable} data-country-code={destination.countryCode} data-continent={destination.continent} data-years={destination.years.join(" ")} data-x={destination.xy[0].toFixed(1)} data-y={destination.xy[1].toFixed(1)}>
                 <circle class="atlas-marker-hit" cx={destination.xy[0]} cy={destination.xy[1]} r="14" />
                 <circle class="atlas-marker-glow" cx={destination.xy[0]} cy={destination.xy[1]} r="7" />
                 <circle class="atlas-marker-dot" cx={destination.xy[0]} cy={destination.xy[1]} r="3.2" />
@@ -215,17 +212,13 @@ const graticules = [
       <p>Explore the histories, architecture, traditions and landscapes that give each destination its character, alongside the journeys that brought me there.</p>
     </div>
     {allCityStories.map((story: any, index: number) => (
-      <article class="atlas-story" id={`atlas-story-${story.id}`}>
+      <article class="atlas-story" id={`atlas-content-${story.id}`}>
         <span class="atlas-story-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
         <details class="atlas-story-detail">
           <summary><span class="atlas-story-name">{story.name}</span><span class="atlas-story-year">{story.yearLabel}</span></summary>
           <div class="atlas-story-body">
-            {(story.firstPerson || story.archiveSummary) && <p class="atlas-story-archive">{story.firstPerson || story.archiveSummary}</p>}
+            {story.intro && <p class="atlas-story-archive">{story.intro}</p>}{story.note && <p>{story.note}</p>}{story.link && <p><a href={story.link}>Read the principal London story</a></p>}
             {story.sections?.map((section: any) => <section class="atlas-story-section"><h5>{section.heading}</h5><p>{section.text}</p></section>)}
-            {!story.sections?.length && story.narrative && <section class="atlas-story-section"><h5>Place context</h5><p>{story.narrative}</p></section>}
-            {story.sources?.length > 0 && <div class="atlas-sources" aria-label={`Cultural sources for ${story.name}`}>
-              {story.sources.map((source: any) => <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}<span aria-hidden="true">↗</span></a>)}
-            </div>}
             <button class="atlas-story-map-link" type="button" data-atlas-select={story.mapId || story.id}>
               Locate on the world map <span aria-hidden="true">↗</span>
             </button>
@@ -321,8 +314,8 @@ const graticules = [
       if (activeYear && year) { year.value = activeYear; applyFilters(); document.dispatchEvent(new CustomEvent("vnm:atlas-year-selected", { detail: { year: activeYear } })); }
       if (selectedLink) {
         const storyTarget = `${id}-${activeYear || years[0] || ""}`;
-        selectedLink.href = `#atlas-story-${storyTarget}`;
-        selectedLink.hidden = !root.querySelector(`#atlas-story-${storyTarget}`);
+        selectedLink.href = `#atlas-content-${storyTarget}`;
+        selectedLink.hidden = !root.querySelector(`#atlas-content-${storyTarget}`);
       }
       if (zoom && marker.dataset.x && marker.dataset.y) zoomAround(Number(marker.dataset.x), Number(marker.dataset.y), 3.2);
     };

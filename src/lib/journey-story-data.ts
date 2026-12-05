@@ -5,9 +5,15 @@ const publicSections = (sections: any[] = []) => sections.filter((section) =>
 
 const yearTokens = (label = "") => label.split(/[·,–-]/).map((year) => year.trim()).filter(Boolean);
 const privateEditorialText = /\b(?:archive|album|evidence|place reference|location label|photo entry|post date|post dated|record period|candidate|source date|date not established|unverified|documented|supported moments|surviving post)\b|(?:does not|not) (?:establish|identify|prove|claim)|place label|location tag|records? my visit|no additional .* attached/i;
+const reviewDisclaimer = /\b(?:you|your|yours|yourself)\b|without claiming|not a claimed itinerary|not presented as|not a claim that I visited|not a claim about|not evidence that I|venue labels do not confirm|not attached to my entry|no meal is attached|without a personal recollection|not attributed to my visit|rather than attaching my visit/i;
 const cleanParagraph = (value = "") => value
   .split(/(?<=[.!?])\s+/)
   .filter((sentence) => !privateEditorialText.test(sentence))
+  .filter((sentence) => !reviewDisclaimer.test(sentence))
+  .filter((sentence, index, all) => {
+    const key = sentence.normalize("NFC").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim().toLocaleLowerCase();
+    return all.findIndex((candidate) => candidate.normalize("NFC").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim().toLocaleLowerCase() === key) === index;
+  })
   .join(" ")
   .trim();
 const cleanSections = (sections: any[] = []) => publicSections(sections)

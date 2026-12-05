@@ -25,3 +25,9 @@ pnpm-debug.log*
 
 .vercel
 output/release-qa/
+
+# Private Journey review server output
+output/private-preview-runtime/
+
+# Migrated private review assets and notes
+work/

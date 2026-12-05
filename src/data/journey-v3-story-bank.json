@@ -478,7 +478,7 @@
     "yearLabel": "2023",
     "country": "Portugal",
     "mapId": "porto",
-    "narrative": "The Ribeira riverfront and the historic centre are UNESCO-listed. The double-deck Luiz I Bridge (1886), the azulejo-tiled São Bento station and the port-wine cellars of Vila Nova de Gaia tell the city's story, and a francesinha is the local heavyweight sandwich.",
+    "narrative": "The Ribeira riverfront and historic centre are UNESCO-listed. Porto's Luiz I Bridge, azulejo-tiled São Bento station and the port-wine cellars of Vila Nova de Gaia tell the city's story. The francesinha is a local heavyweight sandwich.",
     "firstPerson": "I remember visiting Porto around 2023.",
     "sections": [],
     "sources": []
@@ -678,8 +678,26 @@
     "mapId": "ile-saint-honorat",
     "narrative": "Île Saint-Honorat is home to Lérins Abbey, where the island’s monastic community maintains a wine-making tradition.",
     "firstPerson": "I remember visiting Île Saint-Honorat around 2025.",
-    "sections": [],
-    "sources": []
+    "sections": [
+      {
+        "heading": "History & architecture",
+        "text": "At the beginning of the fifth century, Honorat and his companions settled on the island and founded a monastic community. By 427, the community was already described as a large monastery. The fortified Lérins monastery, built in 1073, later grew into a complex of cloisters and chapels; its layered buildings make the island’s long monastic history visible in the landscape."
+      },
+      {
+        "heading": "Food & local life",
+        "text": "The resident community continues a tradition of cultivating the island, including the production of wine, liqueurs and olive oil."
+      }
+    ],
+    "sources": [
+      {
+        "title": "La fondation de Lérins · Abbaye de Lérins",
+        "url": "https://www.abbayedelerins.com/ile-saint-honorat/la-fondation-de-lerins/"
+      },
+      {
+        "title": "Saint-Honorat Island · Cannes Tourism",
+        "url": "https://en.cannes-france.com/discover-visit/lerins-islands/saint-honorat-island/"
+      }
+    ]
   },
   {
     "id": "saint-tropez-2025",
