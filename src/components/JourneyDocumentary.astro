@@ -60,7 +60,7 @@ const privatePhotoReview: Record<string, any[]> = import.meta.env.DEV && process
   ]))
   : {};
 const storyFor = (destination: any, year: string) => journeyEditorialByKey.get(`${destination.id}-${year}`);
-const photoAltByFile: Record<string, string> = {
+const legacyPhotoAltByFile: Record<string, string> = {
   "371d900197422429c758.jpg": "Tihuța Pass crossing the Bârgău Mountains",
   "cc140791abf978f33b39.jpg": "Historic monument in Caraș-Severin County",
   "921107e74fcb8cbc24b2.jpg": "The Flint Tower within the Tower of London",
@@ -80,6 +80,93 @@ const photoAltByFile: Record<string, string> = {
   "79145d638f44e6ef199f.jpg": "Train beside the Douro riverfront in Porto",
   "d14169c7d33f62ecb0d2.jpg": "Cristo Rei overlooking Almada and the Tagus estuary",
   "212fca572c38b45a2d48.jpg": "Budva’s old town beside the Adriatic coast",
+};
+
+const photoAltByFile: Record<string, string> = {
+  ...legacyPhotoAltByFile,
+  "371d900197422429c758.jpg": "Tihuta Pass winding through forested mountains",
+  "cc140791abf978f33b39.jpg": "Stone memorial standing in a grassy park",
+  "921107e74fcb8cbc24b2.jpg": "The Flint Tower within the Tower of London",
+  "ce329a7f737a1f7d300b.jpg": "View of Faro, Portugal",
+  "446c0001fec2905f7c26.jpg": "Stonehenge stones across an open landscape",
+  "38a546002b3928634217.jpg": "Union Square in Timisoara, framed by historic facades",
+  "80b33bc98beab1c7f1f6.jpg": "Pastel Baroque facades around Union Square in Timisoara",
+  "766447d1defdda7b6443.jpg": "Street scene in Santa Cruz de Tenerife",
+  "377156a3940df9d326b5.jpg": "Village of Asni beneath the Atlas Mountains",
+  "fe0bce1bc6ecad4f6ca2.jpg": "Sculpted stonework on the Palace of Versailles",
+  "7f5f41543f9d2f743142.jpg": "Tower Bridge spanning the River Thames",
+  "e400dd7daa5e776fe2b4.jpg": "City of London skyline above the River Thames",
+  "01c4facaf3ac88f5693b.jpg": "Southwark Bridge crossing the River Thames",
+  "346e3922013f06073d90.jpg": "London skyline and Tower Bridge viewed across the Thames",
+  "69ca1304ced4086a03fb.jpg": "Piazza Unita d'Italia and the waterfront in Trieste",
+  "0121b7fda98075e10582.jpg": "Beach and turquoise water at Ksamil",
+  "79145d638f44e6ef199f.jpg": "Porto's Dom Luis I Bridge and Ribeira waterfront",
+  "d14169c7d33f62ecb0d2.jpg": "Cristo Rei statue and tower in Almada",
+  "212fca572c38b45a2d48.jpg": "Budva's old town beside the Adriatic coast",
+  "2130d92693efe191c6b7.jpg": "A fallen tree arches over a path in an Amsterdam park",
+  "76f62dea3d521d36fe66.jpg": "Statue on a plinth in an Amsterdam park",
+  "c6d2bcfd2fea9ec10746.jpg": "Historic Amsterdam station beside a canal",
+  "95ec1bb8ae3d479cf8e8.jpg": "Hillside view across Baile Herculane and the valley",
+  "3c1d3e7df40393065f83.jpg": "Colourful mural along a Belfast street",
+  "571fe48763d622d6dd07.jpg": "Illuminated artwork in a Belfast street display",
+  "696f314ecd2a6130da0f.jpg": "Belfast waterfront at night",
+  "e21e2ae61500048a112f.jpg": "Church facade and bell towers in Bologna",
+  "b35b46333b26ab9bd507.jpg": "Modern building and planted walls in Cannes",
+  "fd16281b5a377a7615b2.jpg": "View across Cannes rooftops toward the coast",
+  "4c43891eec54ff32800b.jpg": "Open meadow and wooded hills in southwest Romania",
+  "813fe8ec5205c9aba66b.jpg": "Rolling wooded hills beneath a cloudy sky",
+  "84b641bd4242f02c9e8b.jpg": "Forest-covered hills under a bright sky",
+  "f10c2bc14ecb5bd02ca1.jpg": "Wide view over the wooded hills of Caras-Severin",
+  "7328ea52e22df60c75d3.jpg": "Ornamental fountain in a walled garden in Casablanca",
+  "6cecdced9de4154dfb95.jpg": "Water rushing through a forested gorge at Bigar",
+  "9044a79c48cea324ea6b.jpg": "Wooden pavilion beside a path in a forest park",
+  "9debe0ccf465ad2558b5.jpg": "Shallow stream running beneath a forest canopy",
+  "dc34f50e9a66fc7125c5.jpg": "Waterfall cascading over mossy rocks in a forest",
+  "742432f57dfa1fc5cace.jpg": "Still lake bordered by wooded hills near Dognecea",
+  "84698eef16af8544f0a3.jpg": "Lake and green shoreline near Dognecea",
+  "d20b6180417bd0fdf63c.jpg": "Sculpture outside a modern building in Dublin",
+  "4ca39342d00e462a7f4d.jpg": "Roast meal with potatoes on a serving tray",
+  "72269f8dc95560097913.jpg": "Gothic bell tower rising above Flensburg",
+  "a972d31fee899a01bd99.jpg": "Flensburg harbour lights reflected on dark water",
+  "a9870520decf8f4e7354.jpg": "Boats moored in Flensburg harbour at night",
+  "e5dd2bcd8d7414ddb2d8.jpg": "Harbour and historic waterfront buildings in Flensburg",
+  "3e9720a255faca53dd63.jpg": "White water flowing through a rocky river gorge",
+  "23aa07cc2b0ede218d08.jpg": "Stone memorial in a Glasgow park",
+  "8117e84f84a0b6e383eb.jpg": "Glasgow City Chambers illuminated at night",
+  "a42111e59ce186086603.jpg": "Colourful mural on a Glasgow building wall",
+  "474d2ba38aeccf94bd0c.jpg": "Ornate historic building in Hamburg",
+  "157a1841100bbd4cd708.jpg": "Arched entrance opening onto a courtyard on Ile Saint-Honorat",
+  "76f2aa55a57bdd835f88.jpg": "Flowering garden path on Ile Saint-Honorat",
+  "a9cb3b45a7d058b627d2.jpg": "Bell tower and palms in La Laguna",
+  "b950ec2566dcf8bf4a9e.jpg": "Stone bell tower beside a church in La Laguna",
+  "c124bbc88ac48962e0cc.jpg": "Church facade and bell tower in La Laguna",
+  "60ea0c336e5ff21a8c29.jpg": "Breakfast plate and orange juice at a Larnaca cafe",
+  "8411954916d0ddc074ca.jpg": "Tea and dessert on a Marrakech terrace",
+  "41fde63231d2a335c9df.jpg": "Plate of food served at an Oxford restaurant",
+  "e890538d72e225034d0d.jpg": "Stone facade and lawn at an Oxford college",
+  "32a4f95d5b286e10f2d8.jpg": "Park path and bare trees in Timisoara",
+  "9f5aa19561d76dfe1c9b.jpg": "Lampposts and winter trees beside a Timisoara park path",
+  "bd8f8501c403226d8931.jpg": "Open paved path through a Timisoara park",
+  "c4d84ee4aa5deafbe709.jpg": "Grilled meal with fries on a restaurant plate",
+  "e7589403cc4df8d778bb.jpg": "Historic Paris building beside the river",
+  "2917332985d4fd9cac36.jpg": "Open meadow bordered by trees in Soceni",
+  "8337b8550e1ead652225.jpg": "Grassy path crossing a broad meadow in Soceni",
+  "8b8c295cea3ed755d734.jpg": "Large trees across a quiet meadow in Soceni",
+  "b7b742708370aa59e40b.jpg": "Tree canopy rising above a grassy clearing in Soceni",
+  "40b80736baaf15b01c4c.jpg": "Bell tower and stone buildings in Split",
+  "e716d64c7fd57f827de6.jpg": "Statue of a robed figure beside a Split bell tower",
+  "bdc2d510dbba2503138a.jpg": "Stone church facade and bell tower in Supetar",
+  "0b9634bc167c8be61385.jpg": "Fountain in a paved square in Szeged",
+  "1193d645c88ecb4b465e.jpg": "Green park with benches and flowering trees in Szeged",
+  "acda1bd9819b69bb516a.jpg": "Paved square and historic civic buildings in Szeged",
+  "42a5432b72be365aa2ad.jpg": "Church bell tower beside a village square in Tenerife",
+  "41981a323b3723a0cb01.jpg": "Lake edged by forest at Trei Ape",
+  "a1ab30845cffd98c2199.jpg": "Shoreline and wooded hills around Trei Ape lake",
+  "ba3c648b3257e8bfdd48.jpg": "Forest reflected in the water at Trei Ape",
+  "be648f0d58c4b2b0e3c1.jpg": "Wide view across Trei Ape lake to wooded hills",
+  "ee27f5b1da9606802e9a.jpg": "Decorative stone entrance in Tunis",
+  "c626ddeca475773d8941.jpg": "Lake and wooded shoreline near Valiug",
+  "8692cf58cbd6fb99cebc.jpg": "Classical garden pavilion among palm trees in Valletta",
 };
 
 const approvedPhotos: Record<string, { src: string; alt: string; caption: string; kind: "founder" | "approved" }> = {
@@ -218,6 +305,17 @@ const clips = [
                           attribution: item.sourceType === "personal" ? "Selected personal photograph" : item.attribution,
                           alt: photoAltByFile[String(item.src).split("/").pop() || ""] || item.alt || `${place.name} view`,
                         }));
+                        const londonPhotoByYear: Record<string, string> = {
+                          "2014": "7f5f41543f9d2f743142.jpg", "2015": "e400dd7daa5e776fe2b4.jpg",
+                          "2018": "01c4facaf3ac88f5693b.jpg", "2019": "346e3922013f06073d90.jpg",
+                          "2021": "7f5f41543f9d2f743142.jpg", "2022": "e400dd7daa5e776fe2b4.jpg",
+                          "2023": "01c4facaf3ac88f5693b.jpg", "2024": "346e3922013f06073d90.jpg",
+                          "2025": "7f5f41543f9d2f743142.jpg",
+                        };
+                        if (place.id === "london" && londonPhotoByYear[year]) {
+                          const selectedIndex = privateGallery.findIndex((item: any) => String(item.src).endsWith(londonPhotoByYear[year]));
+                          if (selectedIndex > 0) privateGallery.unshift(privateGallery.splice(selectedIndex, 1)[0]);
+                        }
                         // The Bistrița aerial is the clearest city-identifying image in its
                         // already-approved set. Keep the former lead view as a gallery option.
                         if (place.id === "bistrita") {
@@ -242,7 +340,8 @@ const clips = [
                               </button>
                               <figcaption><span>{displayPhoto.kind === "private-personal" ? "Personal photograph" : displayPhoto.kind === "illustrative" || displayPhoto.kind === "private-illustrative" ? "Illustrative photograph" : displayPhoto.kind === "founder" ? "Florin · personal photograph" : "Selected travel scenery"}</span><small>{displayPhoto.caption}{displayPhoto.attribution ? ` · ${displayPhoto.attribution}` : ""}</small>
                               </figcaption>
-                            </figure> : <div class="destination-photo destination-photo--quiet" aria-hidden="true"><span> {place.country} · {year}</span><b>{place.name}</b></div>}
+                            </figure> : place.id === "london" ? <div class="destination-photo destination-photo--editorial"><span>London chapter · {year}</span></div>
+                              : <div class="destination-photo destination-photo--quiet" aria-hidden="true"><span> {place.country} · {year}</span><b>{place.name}</b></div>}
                             <div class="destination-copy">
                               <div class="card-meta"><time datetime={year}>{year}</time><span>{place.kind === "city" ? "City" : "Place"}</span></div>
                               <h4>{place.name}</h4>
@@ -482,6 +581,8 @@ const clips = [
   .destination-photo--quiet{display:flex;flex-direction:column;justify-content:end;gap:.35rem;padding:1rem;background:#112b38;color:white}
   .destination-photo--quiet span{color:#c8e2ff;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
   .destination-photo--quiet b{max-width:20ch;font:400 1.6rem/1.12 var(--j-serif)}
+  .destination-photo--editorial{padding:.52rem .78rem;border-bottom:1px solid var(--j-line);background:#f3f7f9;color:#405866}
+  .destination-photo--editorial span{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
   .destination-copy{padding:1rem 1rem .9rem}
   .card-meta{display:flex;gap:.5rem;align-items:center;margin-bottom:.5rem;color:var(--j-muted);font-size:.74rem}
   .card-meta time{padding:.27rem .55rem;border-radius:999px;background:#e3eef0;color:#112b38;font-weight:750}
