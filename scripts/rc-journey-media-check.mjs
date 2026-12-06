@@ -102,7 +102,7 @@ for (const [label, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fal
       document.querySelector(`[data-year-panel="${yp.dataset.yearPanel}"] [data-country-tab="${cp.dataset.countryPanel}"]`)?.click();
       el.open = true;
     });
-    if (await d.locator('.photo-gallery').first().isHidden().catch(() => false)) fail(`[${label}] expanded gallery ${idx}: panel still hidden after selecting its year and country`);
+    if ((await d.locator('.photo-gallery').count()) && await d.locator('.photo-gallery').first().isHidden().catch(() => false)) fail(`[${label}] expanded gallery ${idx}: panel still hidden after selecting its year and country`);
     await d.scrollIntoViewIfNeeded().catch(() => {});
     const imgs = d.locator('.photo-gallery img:not(.backdrop)');
     const n = await imgs.count();
@@ -161,7 +161,7 @@ for (const [label, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fal
       await new Promise((ok, no) => { if (v.readyState >= 1) return ok(); v.onloadedmetadata = ok; v.onerror = () => no(new Error('media error ' + v.error?.code)); setTimeout(() => no(new Error('metadata timeout')), 15000); });
       const duration = v.duration; v.muted = true;
       v.currentTime = duration / 2;
-      await new Promise((ok, no) => { v.onseeked = ok; setTimeout(() => no(new Error('seek timeout')), 15000); });
+      await new Promise((ok, no) => { v.onseeked = ok; setTimeout(() => no(new Error(`seek timeout (readyState ${v.readyState}, network ${v.networkState}, buffered ${v.buffered.length ? v.buffered.end(0).toFixed(1) : 0}s, duration ${duration})`)), 15000); });
       const seeked = v.currentTime; const before = v.currentTime;
       await v.play(); await new Promise((o) => setTimeout(o, 1200));
       const advanced = v.currentTime > before; v.pause();
