@@ -1,0 +1,156 @@
+// RC media acceptance for /journey/: playback + seeking, galleries, credits, privacy, integrity, performance, axe.
+// Serves dist with HTTP Range support. Uses the pinned external Playwright, like release-check.mjs.
+import { createServer } from 'node:http';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
+import { readdir, readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
+import { join, resolve, extname, sep } from 'node:path';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+const require = createRequire(import.meta.url);
+const PW = '1.64.0-alpha-1790635538000';
+const manifest = JSON.parse(readFileSync('src/data/journey-media-manifest.json', 'utf8'));
+const expected = new Set(Object.keys(manifest.files));
+const failures = [], notes = [];
+const fail = (m) => { failures.push(m); console.error('FAIL', m); };
+const note = (m) => { notes.push(m); console.log(m); };
+
+async function pw() {
+  const c = [];
+  if (process.env.VNM_PLAYWRIGHT_MODULE) c.push(resolve(process.env.VNM_PLAYWRIGHT_MODULE));
+  try { c.push(require.resolve('playwright')); } catch {}
+  const cache = join(execFileSync(process.platform === 'win32' ? 'cmd.exe' : 'npm', process.platform === 'win32' ? ['/d', '/s', '/c', 'npm config get cache'] : ['config', 'get', 'cache'], { encoding: 'utf8' }).trim(), '_npx');
+  if (existsSync(cache)) for (const f of await readdir(cache)) c.push(join(cache, f, 'node_modules', 'playwright', 'index.js'));
+  for (const p of c) { try { if (JSON.parse(await readFile(join(p, '..', 'package.json'), 'utf8')).version === PW) return require(p); } catch {} }
+  throw new Error('Pinned Playwright ' + PW + ' not found');
+}
+const root = resolve('dist');
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.json': 'application/json', '.woff2': 'font/woff2', '.webm': 'video/webm' };
+const served = [];
+const server = createServer((req, res) => {
+  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  let f = resolve(root, '.' + p + (p.endsWith('/') ? 'index.html' : extname(p) ? '' : '/index.html'));
+  if (!f.startsWith(root + sep) || !existsSync(f) || !statSync(f).isFile()) { res.writeHead(404); return res.end('nf'); }
+  const size = statSync(f).size, h = { 'Content-Type': types[extname(f)] || 'application/octet-stream', 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store' };
+  served.push(p);
+  const m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+  if (m) { const s = m[1] === '' ? size - +m[2] : +m[1], e = m[1] !== '' && m[2] !== '' ? Math.min(+m[2], size - 1) : size - 1; res.writeHead(206, { ...h, 'Content-Range': `bytes ${s}-${e}/${size}`, 'Content-Length': e - s + 1 }); return createReadStream(f, { start: s, end: e }).pipe(res); }
+  res.writeHead(200, { ...h, 'Content-Length': size }); if (req.method === 'HEAD') return res.end(); createReadStream(f).pipe(res);
+});
+await new Promise((d) => server.listen(0, '127.0.0.1', d));
+const base = `http://127.0.0.1:${server.address().port}`;
+
+// 1. Integrity of the built output against the manifest (no extras, nothing missing, checksums).
+const outDir = join(root, 'journey-media');
+if (!existsSync(outDir)) fail('dist/journey-media missing (run with JOURNEY_MEDIA_BASE=/journey-media)');
+else {
+  const present = new Set(await readdir(outDir));
+  for (const n of present) if (!expected.has(n)) fail('unlisted file in build: ' + n);
+  for (const n of expected) {
+    if (!present.has(n)) { fail('missing ' + n); continue; }
+    if (createHash('sha256').update(readFileSync(join(outDir, n))).digest('hex') !== manifest.files[n].sha256) fail('checksum ' + n);
+  }
+  note(`Integrity: ${present.size} built files vs ${expected.size} manifest entries`);
+}
+const html = readFileSync(join(root, 'journey', 'index.html'), 'utf8');
+if (/review-media|:4331|127\.0\.0\.1|private_register|year to verify/.test(html)) fail('private/preview marker in journey HTML');
+const refs = new Set([...html.matchAll(/\/journey-media\/([^"'\s)&;<]+)/g)].map((m) => decodeURIComponent(m[1])));
+for (const r of refs) if (!expected.has(r)) fail('HTML references unlisted media ' + r);
+if (refs.size !== expected.size) fail(`HTML references ${refs.size} files, manifest has ${expected.size}`);
+
+const { chromium } = await pw();
+let browser = await chromium.launch({ headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+let probe = await browser.newPage();
+const canMp4 = await probe.evaluate(() => document.createElement('video').canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"'));
+await probe.close();
+let engine = 'bundled Chromium ' + browser.version();
+if (!canMp4) { await browser.close(); browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--autoplay-policy=no-user-gesture-required'] }); engine = 'Microsoft Edge ' + browser.version(); }
+note('Playback engine: ' + engine + ' (H.264 ' + (canMp4 ? 'native' : 'via Edge') + ')');
+const axeSrc = existsSync('output/release-qa/axe-core/package/axe.min.js') ? readFileSync('output/release-qa/axe-core/package/axe.min.js', 'utf8') : null;
+
+for (const [label, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
+  const ctx = await browser.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile });
+  const page = await ctx.newPage();
+  const reqs = [], errs = [];
+  page.on('request', (r) => reqs.push(r.url()));
+  page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+  page.on('pageerror', (e) => errs.push(String(e)));
+  await page.addInitScript(() => { window.__lcp = 0; window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+  await page.goto(base + '/journey/', { waitUntil: 'load', timeout: 60000 });
+  await page.waitForTimeout(1500);
+  const perf = await page.evaluate(() => ({ lcp: Math.round(window.__lcp), cls: +window.__cls.toFixed(3), dcl: Math.round(performance.timing.domContentLoadedEventEnd - performance.timing.navigationStart) }));
+  const initialMedia = reqs.filter((u) => u.includes('/journey-media/'));
+  const initialMp4 = initialMedia.filter((u) => u.endsWith('.mp4'));
+  note(`[${label}] initial load: LCP ${perf.lcp} ms, CLS ${perf.cls}, DCL ${perf.dcl} ms, ${initialMedia.length} media requests, ${initialMp4.length} film downloads`);
+  if (initialMp4.length > 0) fail(`[${label}] ${initialMp4.length} films downloaded before play`);
+  if (perf.cls > 0.25) fail(`[${label}] CLS ${perf.cls}`);
+  if (perf.lcp > 6000) fail(`[${label}] LCP ${perf.lcp} ms`);
+  const bytes = initialMedia.reduce((a, u) => a + (manifest.files[decodeURIComponent(u.split('/').pop())]?.bytes || 0), 0);
+  if (bytes > 20e6) fail(`[${label}] initial media ${(bytes / 1e6).toFixed(1)} MB`);
+
+  // Galleries: force-load every image and check it decodes; all must be from the manifest.
+  const gal = await page.evaluate(async () => {
+    const imgs = [...document.querySelectorAll('img')].filter((i) => i.src.includes('/journey-media/'));
+    imgs.forEach((i) => { i.loading = 'eager'; });
+    await Promise.all(imgs.map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; })));
+    return { total: imgs.length, broken: imgs.filter((i) => !i.naturalWidth).map((i) => i.src) };
+  });
+  note(`[${label}] gallery images decoded: ${gal.total - gal.broken.length}/${gal.total}`);
+  if (gal.broken.length) fail(`[${label}] broken images: ${gal.broken.slice(0, 3)}`);
+  const unknown = reqs.filter((u) => u.includes('/journey-media/') && !expected.has(decodeURIComponent(u.split('/').pop())));
+  if (unknown.length) fail(`[${label}] request for unlisted media ${unknown[0]}`);
+  const external = reqs.filter((u) => !u.startsWith(base) && !u.startsWith('data:') && !u.startsWith('blob:'));
+  if (external.length) fail(`[${label}] external requests: ${external.slice(0, 3)}`);
+
+  // Lightbox + credits
+  const credit = await page.evaluate(() => { const b = [...document.querySelectorAll('[data-lightbox-license]')].filter((x) => x.dataset.lightboxSource); return { supportPhotos: b.length, credited: b.filter((x) => /Photo: .+ · .+/.test(x.dataset.lightboxCredit || '')).length }; });
+  note(`[${label}] licensed photographs with credit + source: ${credit.credited}/${credit.supportPhotos}`);
+  if (credit.supportPhotos < 19 || credit.credited !== credit.supportPhotos) fail(`[${label}] supporting photo attribution ${credit.credited}/${credit.supportPhotos}`);
+  const lb = await page.evaluate(async () => { const b = document.querySelector('button.photo-open[data-lightbox-src]'); b.click(); await new Promise((r) => setTimeout(r, 600)); const d = document.querySelector('[data-photo-dialog]'); const ok = d.open && !!d.querySelector('[data-dialog-image]').getAttribute('src'); d.close(); return ok; });
+  if (!lb) fail(`[${label}] lightbox did not open`);
+
+  // Film playback + seeking: every film is range-checked over HTTP; a spread is played in the browser.
+  const films = await page.evaluate(() => [...document.querySelectorAll('button.film-play[data-film-src]')].map((b) => b.dataset.filmSrc));
+  const featured = await page.evaluate(() => [...document.querySelectorAll('.motion-card video source')].map((s) => s.getAttribute('src')));
+  note(`[${label}] films in page: ${films.length} playable buttons, ${featured.length} featured clips`);
+  const allFilms = new Set([...films, ...featured].filter(Boolean).map((u) => new URL(u, base).pathname));
+  let seekOk = 0;
+  for (const p of allFilms) {
+    const name = decodeURIComponent(p.split('/').pop());
+    const r = await fetch(base + p, { headers: { Range: 'bytes=100-299' } });
+    const len = (await r.arrayBuffer()).byteLength;
+    if (r.status !== 206 || len !== 200 || r.headers.get('content-type') !== 'video/mp4') fail(`[${label}] range/MIME ${name}: ${r.status} ${r.headers.get('content-type')}`); else seekOk++;
+  }
+  note(`[${label}] Range/MIME OK for ${seekOk}/${allFilms.size} films`);
+  const sample = [...films].filter((_, i, a) => i % Math.max(1, Math.floor(a.length / 10)) === 0).slice(0, 10);
+  let played = 0;
+  for (const src of sample) {
+    const r = await page.evaluate(async (s) => {
+      const btn = [...document.querySelectorAll('button.film-play')].find((b) => b.dataset.filmSrc === s);
+      btn.scrollIntoView({ block: 'center' }); btn.click();
+      const v = await new Promise((ok, no) => { const t = setTimeout(() => no(new Error('no video element')), 8000); const i = setInterval(() => { const x = btn.parentElement.querySelector('video.film-playing') || document.querySelector('video.film-playing'); if (x) { clearInterval(i); clearTimeout(t); ok(x); } }, 50); });
+      await new Promise((ok, no) => { if (v.readyState >= 1) return ok(); v.onloadedmetadata = ok; v.onerror = () => no(new Error('media error ' + v.error?.code)); setTimeout(() => no(new Error('metadata timeout')), 15000); });
+      const duration = v.duration; v.muted = true;
+      v.currentTime = duration / 2;
+      await new Promise((ok, no) => { v.onseeked = ok; setTimeout(() => no(new Error('seek timeout')), 15000); });
+      const seeked = v.currentTime; const before = v.currentTime;
+      await v.play(); await new Promise((o) => setTimeout(o, 1200));
+      const advanced = v.currentTime > before; v.pause();
+      return { duration, seeked, advanced };
+    }, src).catch((e) => ({ error: String(e) }));
+    if (r.error || !(r.duration > 0) || Math.abs(r.seeked - r.duration / 2) > 1 || !r.advanced) fail(`[${label}] playback ${src}: ${JSON.stringify(r)}`); else played++;
+  }
+  note(`[${label}] browser playback + seek OK for ${played}/${sample.length} sampled films`);
+  if (axeSrc) {
+    await page.addScriptTag({ content: axeSrc });
+    const ax = await page.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] })).violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}(${v.nodes.length})`));
+    note(`[${label}] axe serious/critical: ${ax.length ? ax.join(', ') : 'none'}`);
+    if (ax.length) fail(`[${label}] axe ${ax.join(', ')}`);
+  } else fail('axe-core missing');
+  if (errs.length) fail(`[${label}] console errors: ${errs.slice(0, 3).join(' | ')}`);
+  await ctx.close();
+}
+await browser.close(); server.close();
+console.log(failures.length ? `\nRC MEDIA CHECK FAILED (${failures.length})` : '\nRC MEDIA CHECK PASSED');
+process.exit(failures.length ? 1 : 0);
