@@ -4,8 +4,6 @@ import JourneyAtlas from "./JourneyAtlas.astro";
 import atlasData from "../data/journey-atlas-destinations.json";
 import countryData from "../data/world-countries-50m.json";
 import imageVariants from "../data/journey-image-variants.json";
-import illustrationRegister from "../data/journey-v3-illustrations.json";
-import commonsPreviewRegister from "../data/journey-v3-commons-preview.json";
 import { journeyEditorialByKey } from "../lib/journey-editorial-content";
 
 const canonicalCountry: Record<string, string> = {
@@ -17,48 +15,13 @@ const countryName = (code: string) => canonicalCountry[code] || countryByCode.ge
 const fold = (value = "") => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const blockedPublicText = /\b(?:archive|album|evidence|place reference|location label|photo entry|post date|post dated|record period|candidate|source date|date not established|unverified|private review|illustrative reference|original photographs?|not recorded|not recalled|documented|supported moments|surviving post|surviving photograph)\b|not a claim|does not imply|does not establish|without claiming|without assigning|no specific|specific attraction recalled|specific industrial.site visit|keeps the memory at city level|atlas uses an approximate|regional marker|the memory includes|precise .{1,60} not|records? my visit|\b(?:you|your|yours|yourself)\b|not presented as|not a claimed itinerary|not evidence that I|venue labels do not confirm|no meal is attached|without a personal recollection|not attributed to my visit|rather than attaching my visit/i;
 const cleanText = (value = "") => value.split(/(?<=[.!?])\s+/).filter((sentence) => !blockedPublicText.test(sentence)).join(" ").trim();
-const attributionIssue = (item: any) => {
-  const creator = String(item.author || item.creator || "").trim();
-  const license = String(item.license || "").trim();
-  const source = String(item.sourceUrl || item.fileUrl || "").trim();
-  const licenseUrl = String(item.licenseUrl || "").trim();
-  const publicDomain = /^(?:public domain|cc0|pd(?:-|\b))/i.test(license);
-  if (!creator || !license || !/^https:\/\//i.test(source) || (!publicDomain && !/^https:\/\//i.test(licenseUrl))) {
-    return `${item.id || item.title || "unknown illustration"}: creator, licence, source page, or licence URL is missing`;
-  }
-  return "";
-};
-const incompleteIllustrations = [
-  ...(illustrationRegister as any[]),
-  ...(commonsPreviewRegister as any[]),
-].map(attributionIssue).filter(Boolean);
-if (incompleteIllustrations.length) {
-  throw new Error(`Journey illustrative media cannot enter a build with incomplete attribution: ${incompleteIllustrations.join("; ")}`);
-}
-const previewIllustrations = import.meta.env.DEV ? [
-  ...(illustrationRegister as any[]).map((item) => ({
-    ...item,
-    src: `/review-media/${encodeURIComponent(item.filename)}`,
-  })),
-  ...(commonsPreviewRegister as any[]).map((item) => ({
-    ...item,
-    src: `/review-media/${encodeURIComponent(item.filename)}`,
-    destination: item.destination,
-    note: item.status,
-  })),
-] : [];
-// The approved private photo assembly is supplied only by the local review
-// launcher. Rewrite its legacy media origin in memory so every browser request
-// uses the same-origin proxy; the original manifest remains untouched.
-const privatePhotoReview: Record<string, any[]> = import.meta.env.DEV && process.env.VNM_PRIVATE_JOURNEY_PHOTO_MANIFEST
-  ? Object.fromEntries(Object.entries(JSON.parse(readFileSync(process.env.VNM_PRIVATE_JOURNEY_PHOTO_MANIFEST, "utf8"))).map(([key, entries]) => [
-    key,
-    (entries as any[]).map((entry) => {
-      const match = String(entry.src || "").match(/^http:\/\/127\.0\.0\.1:4331\/images\/([a-f0-9]{20}\.(?:jpe?g|png|webp))$/i);
-      return { ...entry, src: match ? `/review-media/images/${match[1]}` : entry.src };
-    }),
-  ]))
-  : {};
+// Florin's own photographs, video stills and films. The private register is
+// built from his Facebook archive and supplied only by the local preview launcher;
+// it never enters a production build until he clears each item for publication.
+const registerPath = import.meta.env.DEV ? process.env.VNM_PRIVATE_MEDIA_REGISTER : undefined;
+const privateMedia: Record<string, { photos: { file: string; alt: string }[]; videos: { file: string; poster: string; alt: string }[]; support?: { file: string; alt: string; creator: string; license: string; licenseUrl: string; sourceUrl: string }[] }> =
+  registerPath ? JSON.parse(readFileSync(registerPath, "utf8")) : {};
+const mediaUrl = (file: string) => `/review-media/${encodeURIComponent(file)}`;
 const storyFor = (destination: any, year: string) => journeyEditorialByKey.get(`${destination.id}-${year}`);
 const legacyPhotoAltByFile: Record<string, string> = {
   "371d900197422429c758.jpg": "Tihuța Pass crossing the Bârgău Mountains",
@@ -186,20 +149,6 @@ const approvedGalleryExtras: Record<string, { src: string; alt: string; caption:
   flensburg: [{ src: "/images/journey/flensburg-night-2025.webp", alt: "Night view of Flensburg with the waterfront and city lights", caption: "Flensburg · 2025", kind: "approved" }],
 };
 
-const illustrationDestination: Record<string, string> = {
-  "2006 · Bârgău region": "bargau-region", "2006 · Bistrița": "bistrita", "2006 · Cluj-Napoca": "cluj-napoca",
-  "2007 · Oțelu Roșu": "otelu-rosu", "2007 · Caransebeș": "caransebes", "2008 · Lugoj": "lugoj",
-  "2008 · Motru": "motru", "2009 · Poiana Mărului, Caraș-Severin": "poiana-marului-caras",
-};
-const illustrationGallery: Record<string, any[]> = {};
-for (const [label, placeId] of Object.entries(illustrationDestination)) {
-  illustrationGallery[placeId] = previewIllustrations.filter((item: any) => item.destination === label);
-}
-for (const item of previewIllustrations.filter((entry: any) => entry.destinationId)) {
-  illustrationGallery[item.destinationId] ||= [];
-  illustrationGallery[item.destinationId].push(item);
-}
-
 const image = (src: string) => (imageVariants as any)[src] || { src };
 const years = Array.from({ length: 21 }, (_, index) => String(2006 + index));
 const mappedPlaces = (atlasData.destinations as any[]).flatMap((destination) =>
@@ -209,11 +158,10 @@ const mappedPlaces = (atlasData.destinations as any[]).flatMap((destination) =>
     country: countryName(destination.countryCode),
     story: storyFor(destination, year),
     anchor: `atlas-story-${destination.id}-${year}`,
-    privatePhotos: privatePhotoReview[`${destination.id}|${year}`] || [],
+    media: privateMedia[`${destination.id}|${year}`] || { photos: [], videos: [] },
     photo: destination.id === "london" && year === "2016" ? approvedPhotos["london-walk"]
       : destination.id === "london" && year === "2020" ? approvedPhotos["london-earth"]
       : approvedPhotos[destination.id] || null,
-    illustrations: (illustrationGallery[destination.id] || []).filter((item: any) => !item.years?.length || item.years.includes(year)),
   })),
 );
 const yearViews = years.map((year) => {
@@ -221,7 +169,7 @@ const yearViews = years.map((year) => {
   const countries = [...new Set(places.map((place) => place.country))].sort((a, b) => a.localeCompare(b));
   const groups = countries.map((country) => ({ country, places: places.filter((place) => place.country === country).sort((a, b) => a.name.localeCompare(b.name)) }));
   const score = (group: any) => group.places.reduce((total: number, place: any) => total
-    + (place.photo ? 4 : 0)
+    + (place.photo || place.media.photos.length || place.media.videos.length ? 4 : 0)
     + (place.story?.firstPerson || place.story?.narrative ? 2 : 0)
     + Math.min(3, place.story?.sections?.length || 0), 0);
   const defaultCountry = year === "2023" && groups.some((group) => group.country === "Portugal")
@@ -242,6 +190,15 @@ const clips = [
   { name: "dubai-23", title: "Dubai", cap: "Burj Khalifa above reflecting water" },
 ];
 
+// With Florin's private media present, "A journey in motion" shows his own films.
+const featuredFilms = [
+  ["porto|2023", "v-913.mp4", "Porto"], ["almada|2023", "v-915.mp4", "Almada"], ["giza|2024", "v-838.mp4", "Giza"],
+  ["kravice|2025", "v-1116.mp4", "Kravice Waterfalls"], ["edinburgh|2019", "v-1404.mp4", "Edinburgh"], ["bled|2022", "v-962.mp4", "Bled"],
+  ["mostar|2025", "v-1126.mp4", "Mostar"], ["venice|2025", "v-1169.mp4", "Venice"],
+].flatMap(([key, file, title]) => {
+  const film = privateMedia[key]?.videos.find((item) => item.file === file);
+  return film ? [{ title, cap: `${film.alt} · ${key.split("|")[1]}`, src: mediaUrl(film.file), poster: mediaUrl(film.poster) }] : [];
+});
 ---
 
 <div class="journey-documentary" data-journey-documentary>
@@ -296,65 +253,60 @@ const clips = [
                         const story = place.story;
                         const sections = story?.sections || [];
                         const description = story?.intro || "";
-                        const photo = place.photo;
-                        const licensed = place.illustrations;
-                        const privateGallery = place.privatePhotos.map((item: any) => ({
-                          ...item,
-                          kind: item.sourceType === "personal" ? "private-personal" : item.sourceType === "approved" ? "approved" : "private-illustrative",
-                          caption: item.sourceType === "personal" ? `Personal photograph · ${place.name}` : item.caption,
-                          attribution: item.sourceType === "personal" ? "Selected personal photograph" : item.attribution,
-                          alt: photoAltByFile[String(item.src).split("/").pop() || ""] || item.alt || `${place.name} view`,
+                        const own = place.media;
+                        const label = `${place.name} · ${year}`;
+                        const photos = own.photos.map((item: any) => ({
+                          src: mediaUrl(item.file),
+                          alt: photoAltByFile[item.file.replace(/^a-/, "")] || item.alt || place.name,
                         }));
-                        const londonPhotoByYear: Record<string, string> = {
-                          "2014": "7f5f41543f9d2f743142.jpg", "2015": "e400dd7daa5e776fe2b4.jpg",
-                          "2018": "01c4facaf3ac88f5693b.jpg", "2019": "346e3922013f06073d90.jpg",
-                          "2021": "7f5f41543f9d2f743142.jpg", "2022": "e400dd7daa5e776fe2b4.jpg",
-                          "2023": "01c4facaf3ac88f5693b.jpg", "2024": "346e3922013f06073d90.jpg",
-                          "2025": "7f5f41543f9d2f743142.jpg",
-                        };
-                        if (place.id === "london" && londonPhotoByYear[year]) {
-                          const selectedIndex = privateGallery.findIndex((item: any) => String(item.src).endsWith(londonPhotoByYear[year]));
-                          if (selectedIndex > 0) privateGallery.unshift(privateGallery.splice(selectedIndex, 1)[0]);
-                        }
-                        // The Bistrița aerial is the clearest city-identifying image in its
-                        // already-approved set. Keep the former lead view as a gallery option.
-                        if (place.id === "bistrita") {
-                          const aerialIndex = privateGallery.findIndex((item: any) => item.id === "ro-06");
-                          if (aerialIndex > 0) privateGallery.unshift(privateGallery.splice(aerialIndex, 1)[0]);
-                        }
-                        const omitLondonIllustration = place.id === "london" && (story?.status === "year-entry" || year === "2015") && photo?.kind !== "founder";
-                        const displayPhoto = photo?.kind === "founder" ? { ...photo, attribution: "Florin's selected personal media" }
-                          : omitLondonIllustration ? null
-                          : privateGallery[0] || (photo ? { ...photo, attribution: "Florin's selected personal media" }
-                          : licensed[0] ? { src: licensed[0].src, alt: cleanText(licensed[0].description || licensed[0].title) || `${place.name} landscape`, caption: `${place.name} · illustrative image`, attribution: `${licensed[0].author || licensed[0].creator} · ${licensed[0].license}`, fileUrl: licensed[0].fileUrl || licensed[0].sourceUrl, licenseUrl: licensed[0].licenseUrl, license: licensed[0].license, imageDate: licensed[0].imageDate, kind: "illustrative" }
-                          : null);
-                        const gallery = privateGallery.length ? privateGallery : licensed.length ? licensed.map((item: any) => ({ src: item.src, alt: cleanText(item.description || item.title) || `${place.name} view`, caption: `${place.name} · illustrative image`, attribution: `${item.author || item.creator} · ${item.license}`, fileUrl: item.fileUrl || item.sourceUrl, licenseUrl: item.licenseUrl, license: item.license, imageDate: item.imageDate, kind: "illustrative" })) : displayPhoto ? [displayPhoto, ...(approvedGalleryExtras[place.id] || []).map((item) => ({ ...item, attribution: "Florin's selected personal media" }))] : [];
-                        const selectedImage = displayPhoto && displayPhoto.kind !== "illustrative" ? image(displayPhoto.src) : null;
-                        const displaySrc = selectedImage?.src || displayPhoto?.src;
-                        const srcset = selectedImage?.variants?.map((variant: any) => `${variant.src} ${variant.width}w`).join(", ") || undefined;
+                        const films = own.videos.map((item: any) => ({ src: mediaUrl(item.file), poster: mediaUrl(item.poster), alt: item.alt || place.name }));
+                        const committed = place.photo ? { ...place.photo, ...(() => { const variant = image(place.photo.src); return { src: variant.src || place.photo.src, srcset: variant.variants?.map((v: any) => `${v.src} ${v.width}w`).join(", ") }; })() } : null;
+                        // Lost 2006–2009 albums: credited supporting photographs stand in until Florin's own are recovered.
+                        const support = photos.length || films.length ? [] : (own.support || []).map((item: any) => ({ src: mediaUrl(item.file), alt: item.alt, credit: `Photo: ${item.creator} · ${item.license}`, sourceUrl: item.sourceUrl, licenseUrl: item.licenseUrl, license: item.license }));
+                        const hero = photos[0] ? { type: "photo", ...photos[0] } : films[0] ? { type: "film", ...films[0] } : committed ? { type: "photo", ...committed } : support[0] ? { type: "support", ...support[0] } : null;
+                        const morePhotos = hero?.type === "photo" && photos[0] ? photos.slice(1) : photos;
+                        const moreSupport = hero?.type === "support" ? support.slice(1) : [];
+                        const moreFilms = hero?.type === "film" ? films.slice(1) : films;
+                        const counts = [photos.length && `${photos.length} ${photos.length === 1 ? "photograph" : "photographs"}`, films.length && `${films.length} ${films.length === 1 ? "film" : "films"}`].filter(Boolean).join(" · ");
                         return (
-                          <article class="destination-card" id={place.anchor} data-destination-card>
-                            {displayPhoto ? <figure class:list={["destination-photo", (displayPhoto.kind === "illustrative" || displayPhoto.kind === "private-illustrative") && "is-illustrative"]}>
-                              <button type="button" class="photo-open" data-lightbox-src={displaySrc} data-lightbox-alt={displayPhoto.alt} data-lightbox-caption={displayPhoto.caption} data-lightbox-credit={displayPhoto.attribution} data-lightbox-source={displayPhoto.fileUrl || ""} data-lightbox-license={displayPhoto.license || displayPhoto.attribution?.match(/\b(?:CC BY(?:-SA)?\s?\d(?:\.\d)?|CC0|Public Domain)\b/i)?.[0] || ""} data-lightbox-license-url={displayPhoto.licenseUrl || ""} aria-label={`View photograph: ${displayPhoto.alt}`}>
-                                <img src={displaySrc} srcset={srcset} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 32vw" alt={displayPhoto.alt} loading="lazy" decoding="async" />
+                          <article class:list={["destination-card", !hero && "destination-card--written"]} id={place.anchor} data-destination-card>
+                            {hero?.type === "photo" ? <figure class="destination-photo">
+                              <button type="button" class="photo-open" data-lightbox-src={hero.src} data-lightbox-alt={hero.alt} data-lightbox-caption={hero.alt} data-lightbox-credit={`Florin · ${label}`} aria-label={`View photograph: ${hero.alt}`}>
+                                <img src={hero.src} srcset={hero.srcset} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 32vw" alt={hero.alt} loading="lazy" decoding="async" />
                               </button>
-                              <figcaption><span>{displayPhoto.kind === "private-personal" ? "Personal photograph" : displayPhoto.kind === "illustrative" || displayPhoto.kind === "private-illustrative" ? "Illustrative photograph" : displayPhoto.kind === "founder" ? "Florin · personal photograph" : "Selected travel scenery"}</span><small>{displayPhoto.caption}{displayPhoto.attribution ? ` · ${displayPhoto.attribution}` : ""}</small>
-                              </figcaption>
-                            </figure> : place.id === "london" ? <div class="destination-photo destination-photo--editorial"><span>London chapter · {year}</span></div>
-                              : <div class="destination-photo destination-photo--quiet" aria-hidden="true"><span> {place.country} · {year}</span><b>{place.name}</b></div>}
+                              {counts && <span class="media-count">{counts}</span>}
+                              <figcaption><span>Florin · own photograph</span><small>{hero.alt}</small></figcaption>
+                            </figure>
+                            : hero?.type === "film" ? <figure class="destination-photo destination-photo--film">
+                              <video controls playsinline preload="none" poster={hero.poster} aria-label={`Film: ${hero.alt}`}><source src={hero.src} type="video/mp4" /></video>
+                              {counts && <span class="media-count">{counts}</span>}
+                              <figcaption><span>Florin · own film</span><small>{hero.alt}</small></figcaption>
+                            </figure>
+                            : hero?.type === "support" ? <figure class="destination-photo">
+                              <button type="button" class="photo-open" data-lightbox-src={hero.src} data-lightbox-alt={hero.alt} data-lightbox-caption={hero.alt} data-lightbox-credit={hero.credit} data-lightbox-source={hero.sourceUrl} data-lightbox-license={hero.license} data-lightbox-license-url={hero.licenseUrl} aria-label={`View photograph: ${hero.alt}`}>
+                                <img src={hero.src} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 32vw" alt={hero.alt} loading="lazy" decoding="async" />
+                              </button>
+                              <figcaption><span>{hero.alt}</span><small class="photo-credit">{hero.credit}</small></figcaption>
+                            </figure>
+                            : <div class="destination-photo destination-photo--quiet" aria-hidden="true"><span>{place.country} · {year}</span><b>{place.name}</b></div>}
                             <div class="destination-copy">
-                              <div class="card-meta"><time datetime={year}>{year}</time><span>{place.kind === "city" ? "City" : "Place"}</span></div>
+                              <div class="card-meta"><time datetime={year}>{year}</time><span>{place.country}</span></div>
                               <h4>{place.name}</h4>
                               {description && <p class="destination-description">{description}</p>}
                               <details class="story-details">
                                 <summary>Explore the story <span aria-hidden="true">＋</span></summary>
                                 <div class="story-content">
                                   {story?.note && <p>{story.note}</p>}
-                                  {story?.link && <p><a class="source-link" href={story.link}>Read the principal London story</a></p>}
+                                  {story?.link && <p><a class="source-link" href={story.link}>Read the main {place.name} story</a></p>}
                                   {sections.map((section) => <section><h5>{section.heading}</h5><p>{section.text}</p></section>)}
-                                  {gallery.length > 1 && <div class="photo-gallery" aria-label={`${place.name} photographic gallery`}>
-                                    <h5>{privateGallery.length ? "Photographic gallery" : licensed.length ? "Illustrative photo selection" : "Photographic gallery"}</h5>
-                                    {gallery.slice(displayPhoto && privateGallery.length ? 1 : 0).map((item: any) => { const itemImage = item.kind !== "illustrative" && item.kind !== "private-illustrative" ? image(item.src) : null; const itemSrc = itemImage?.src || item.src; const otherSrcset = itemImage?.variants?.map((variant: any) => `${variant.src} ${variant.width}w`).join(", ") || undefined; return <figure><button type="button" class="photo-open" data-lightbox-src={itemSrc} data-lightbox-alt={item.alt} data-lightbox-caption={item.caption} data-lightbox-credit={item.attribution} data-lightbox-source={item.fileUrl || ""} data-lightbox-license={item.license || item.attribution?.match(/\b(?:CC BY(?:-SA)?\s?\d(?:\.\d)?|CC0|Public Domain)\b/i)?.[0] || ""} data-lightbox-license-url={item.licenseUrl || ""} aria-label={`View ${item.kind === "illustrative" || item.kind === "private-illustrative" ? "illustrative " : ""}photograph: ${item.alt}`}><img src={itemSrc} srcset={otherSrcset} sizes="(max-width: 680px) 50vw, 24vw" alt={item.alt} loading="lazy" decoding="async" /></button><figcaption><span>{item.caption}</span><small>{item.attribution || "Florin's selected personal media"}</small></figcaption></figure>; })}
+                                  {moreSupport.length > 0 && <div class="photo-gallery" aria-label={`${place.name} photographs`}>
+                                    <h5>{place.name}</h5>
+                                    {moreSupport.map((item: any) => <figure><button type="button" class="photo-open" data-lightbox-src={item.src} data-lightbox-alt={item.alt} data-lightbox-caption={item.alt} data-lightbox-credit={item.credit} data-lightbox-source={item.sourceUrl} data-lightbox-license={item.license} data-lightbox-license-url={item.licenseUrl} aria-label={`View photograph: ${item.alt}`}><img src={item.src} sizes="(max-width: 680px) 50vw, 24vw" alt={item.alt} loading="lazy" decoding="async" /></button><figcaption><span>{item.alt}</span><small class="photo-credit">{item.credit}</small></figcaption></figure>)}
+                                  </div>}
+                                  {(morePhotos.length > 0 || moreFilms.length > 0) && <div class="photo-gallery" aria-label={`${place.name} photographs and films`}>
+                                    <h5>Through my lens</h5>
+                                    {moreFilms.map((film: any) => <figure class="gallery-film"><video controls playsinline preload="none" poster={film.poster} aria-label={`Film: ${film.alt}`}><source src={film.src} type="video/mp4" /></video><figcaption><span>{film.alt}</span><small>Film</small></figcaption></figure>)}
+                                    {morePhotos.map((item: any) => <figure><button type="button" class="photo-open" data-lightbox-src={item.src} data-lightbox-alt={item.alt} data-lightbox-caption={item.alt} data-lightbox-credit={`Florin · ${label}`} aria-label={`View photograph: ${item.alt}`}><img src={item.src} sizes="(max-width: 680px) 50vw, 24vw" alt={item.alt} loading="lazy" decoding="async" /></button><figcaption><span>{item.alt}</span></figcaption></figure>)}
                                   </div>}
                                 </div>
                               </details>
@@ -378,9 +330,9 @@ const clips = [
     </section>
 
     <section class="motion-section" aria-labelledby="motion-title">
-      <div class="motion-heading"><p class="eyebrow">Moving landscapes</p><h2 id="motion-title">A journey in motion</h2><p>Quiet water, gardens, architecture and city reflections.</p></div>
+      <div class="motion-heading"><p class="eyebrow">Moving landscapes</p><h2 id="motion-title">A journey in motion</h2><p>{featuredFilms.length ? "Moments I filmed along the way." : "Quiet water, gardens, architecture and city reflections."}</p></div>
       <div class="motion-grid">
-        {clips.map((clip) => <figure class="motion-card" data-clip-frame><video data-clip muted loop playsinline controls preload="none" poster={`/images/journey/cinematic/${clip.name}-poster.webp`} aria-label={`${clip.title}: ${clip.cap}. Silent clip.`}><source src={`/media/journey/cinematic/${clip.name}.webm`} data-src={`/media/journey/cinematic/${clip.name}.webm`} type="video/webm" /><source src={`/media/journey/cinematic/${clip.name}.mp4`} data-src={`/media/journey/cinematic/${clip.name}.mp4`} type="video/mp4" /></video><p class="clip-status" data-clip-status role="status" aria-live="polite" hidden>This clip could not be played. Its still image remains available.</p><button class="clip-retry" data-clip-retry type="button" hidden>Retry this clip</button><figcaption><strong>{clip.title}</strong><span>{clip.cap}</span></figcaption></figure>)}
+        {featuredFilms.length ? featuredFilms.map((film) => <figure class="motion-card"><video muted loop playsinline controls preload="none" poster={film.poster} aria-label={`${film.title}: ${film.cap}`}><source src={film.src} type="video/mp4" /></video><figcaption><strong>{film.title}</strong><span>{film.cap}</span></figcaption></figure>) : clips.map((clip) => <figure class="motion-card" data-clip-frame><video data-clip muted loop playsinline controls preload="none" poster={`/images/journey/cinematic/${clip.name}-poster.webp`} aria-label={`${clip.title}: ${clip.cap}. Silent clip.`}><source src={`/media/journey/cinematic/${clip.name}.webm`} data-src={`/media/journey/cinematic/${clip.name}.webm`} type="video/webm" /><source src={`/media/journey/cinematic/${clip.name}.mp4`} data-src={`/media/journey/cinematic/${clip.name}.mp4`} type="video/mp4" /></video><p class="clip-status" data-clip-status role="status" aria-live="polite" hidden>This clip could not be played. Its still image remains available.</p><button class="clip-retry" data-clip-retry type="button" hidden>Retry this clip</button><figcaption><strong>{clip.title}</strong><span>{clip.cap}</span></figcaption></figure>)}
       </div>
     </section>
 
@@ -390,7 +342,7 @@ const clips = [
       <p>Travel opened my eyes. Education expanded my horizons. Compassion gave my dreams a purpose.</p>
       <a href="/about/">Meet the founder <span aria-hidden="true">↗</span></a>
     </section>
-    <p class="image-note">Photo captions identify personal and illustrative images. Full creator, source and licence details are available with each photograph.</p>
+    <p class="image-note">{featuredFilms.length ? "The photographs and films in these chapters are my own. A few early chapters, whose albums were lost, use credited photographs by other photographers until mine are recovered." : "The photographs in these chapters come from my own travels."}</p>
   </div>
 
   <dialog class="photo-dialog" data-photo-dialog aria-label="Photograph viewer"><form method="dialog"><button class="dialog-close" aria-label="Close photograph">Close</button></form><figure><img data-dialog-image alt="" /><figcaption><span data-dialog-caption></span><small data-dialog-credit></small><nav class="dialog-photo-links" aria-label="Photograph attribution"><a data-dialog-source target="_blank" rel="noreferrer" hidden>Source page</a><a data-dialog-license target="_blank" rel="noreferrer" hidden>Licence</a></nav></figcaption></figure></dialog>
@@ -590,6 +542,13 @@ const clips = [
   .destination-copy h4{margin:0 0 .45rem;font:500 1.45rem/1.15 var(--j-serif);overflow-wrap:anywhere}
   .destination-description{margin:0;color:#243f4c;font-size:.93rem;line-height:1.55}
   .personal-line{margin:.65rem 0 0;padding-left:.75rem;border-left:2px solid #1d4ed8;color:#3e5563;font-size:.88rem;line-height:1.5}
+  .destination-photo{position:relative}
+  .photo-credit{color:#6a7f8b!important;font-size:.62rem!important;letter-spacing:.01em}
+  .media-count{position:absolute;top:.6rem;right:.6rem;padding:.25rem .55rem;border-radius:999px;background:#0b1f2bcc;color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.02em;backdrop-filter:blur(4px);pointer-events:none}
+  .destination-photo--film video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b1f2b}
+  .destination-photo--quiet{min-height:clamp(150px,18vw,210px);background:radial-gradient(120% 140% at 100% 0%,#1d4ed8 0%,#123a63 45%,#0b1f2b 100%)}
+  .destination-photo--quiet b{font-size:clamp(1.5rem,2.2vw,2rem)}
+  .photo-gallery .gallery-film video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b1f2b}
   .story-details{margin-top:.8rem;border-top:1px solid var(--j-line)}
   .story-details>summary{display:flex;min-height:46px;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem 0;color:#1d4ed8;font-size:.9rem;font-weight:700;cursor:pointer;list-style:none}
   .story-details>summary::-webkit-details-marker{display:none}

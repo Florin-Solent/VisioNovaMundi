@@ -19,7 +19,7 @@ const missing = expected.filter((key) => !source[key]);
 const extra = keys.filter((key) => !expected.includes(key));
 const expectedHeadings = ["History & architecture", "Museums & landmarks", "Food & local life"];
 
-if (missing.length || extra.length || keys.length !== 117) {
+if (missing.length || extra.length || keys.length !== expected.length) {
   throw new Error(`Journey editorial coverage mismatch; missing=${missing.join(",")}; extra=${extra.join(",")}`);
 }
 

@@ -125,7 +125,8 @@
         45.40328
       ],
       "years": [
-        "2009"
+        "2009",
+        "2019"
       ],
       "coordinateNote": "Village centroid; county specified by founder.",
       "evidenceNote": "Founder-confirmed village memory · 2009; exact day not recorded."
@@ -180,7 +181,8 @@
         "2022",
         "2023",
         "2024",
-        "2025"
+        "2025",
+        "2026"
       ]
     },
     {
@@ -195,7 +197,8 @@
       ],
       "years": [
         "2016",
-        "2017"
+        "2017",
+        "2018"
       ]
     },
     {
@@ -237,7 +240,8 @@
         52.351915
       ],
       "years": [
-        "2018"
+        "2018",
+        "2024"
       ]
     },
     {
@@ -251,7 +255,8 @@
         55.948328
       ],
       "years": [
-        "2019"
+        "2019",
+        "2022"
       ]
     },
     {
@@ -349,6 +354,7 @@
         50.099977
       ],
       "years": [
+        "2020",
         "2022"
       ]
     },
@@ -1109,7 +1115,8 @@
         45.23333
       ],
       "years": [
-        "2012"
+        "2012",
+        "2013"
       ]
     },
     {
@@ -1123,7 +1130,8 @@
         45.266667
       ],
       "years": [
-        "2013"
+        "2013",
+        "2014"
       ]
     },
     {
@@ -1179,7 +1187,8 @@
         45.00348
       ],
       "years": [
-        "2014"
+        "2014",
+        "2019"
       ]
     },
     {
@@ -1480,8 +1489,328 @@
         50.621
       ],
       "years": [
-        "2019"
+        "2019",
+        "2020"
       ]
+    },
+    {
+      "id": "cheile-carasului",
+      "name": "Cheile Carașului",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "natural landmark",
+      "coordinates": [
+        21.86,
+        45.09
+      ],
+      "years": [
+        "2012"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "hateg",
+      "name": "Hațeg Country",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "region",
+      "coordinates": [
+        22.95,
+        45.61
+      ],
+      "years": [
+        "2019"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "muntele-mic",
+      "name": "Muntele Mic",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "mountain",
+      "coordinates": [
+        22.48,
+        45.42
+      ],
+      "years": [
+        "2019"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "laghi-di-fusine",
+      "name": "Laghi di Fusine",
+      "countryCode": "ITA",
+      "continent": "Europe",
+      "kind": "lake",
+      "coordinates": [
+        13.67,
+        46.47
+      ],
+      "years": [
+        "2022"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "florence",
+      "name": "Florence",
+      "countryCode": "ITA",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        11.2558,
+        43.7696
+      ],
+      "years": [
+        "2025"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "rome",
+      "name": "Rome",
+      "countryCode": "ITA",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        12.4964,
+        41.9028
+      ],
+      "years": [
+        "2025"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "venice",
+      "name": "Venice",
+      "countryCode": "ITA",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        12.3155,
+        45.4408
+      ],
+      "years": [
+        "2024",
+        "2025"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "tangier",
+      "name": "Tangier",
+      "countryCode": "MAR",
+      "continent": "Africa",
+      "kind": "city",
+      "coordinates": [
+        -5.834,
+        35.7595
+      ],
+      "years": [
+        "2024"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "birmingham",
+      "name": "Birmingham",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -1.8904,
+        52.4862
+      ],
+      "years": [
+        "2023"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "bournemouth",
+      "name": "Bournemouth",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -1.8795,
+        50.7192
+      ],
+      "years": [
+        "2022"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "seven-sisters",
+      "name": "Brighton · Seven Sisters",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "coast",
+      "coordinates": [
+        0.16,
+        50.76
+      ],
+      "years": [
+        "2022"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "bristol",
+      "name": "Bristol",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -2.5879,
+        51.4545
+      ],
+      "years": [
+        "2022"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "clacton-on-sea",
+      "name": "Clacton-on-Sea",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "seaside town",
+      "coordinates": [
+        1.1555,
+        51.7898
+      ],
+      "years": [
+        "2021",
+        "2022"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "goring-on-thames",
+      "name": "Goring-on-Thames",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "village",
+      "coordinates": [
+        -1.137,
+        51.522
+      ],
+      "years": [
+        "2024"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "isle-of-wight",
+      "name": "Isle of Wight",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "island",
+      "coordinates": [
+        -1.3,
+        50.69
+      ],
+      "years": [
+        "2021"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "liverpool",
+      "name": "Liverpool",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -2.9916,
+        53.4084
+      ],
+      "years": [
+        "2023"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "margate",
+      "name": "Margate",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "seaside town",
+      "coordinates": [
+        1.3862,
+        51.3813
+      ],
+      "years": [
+        "2021",
+        "2022"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "portsmouth",
+      "name": "Portsmouth",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -1.088,
+        50.8198
+      ],
+      "years": [
+        "2021"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "southend-on-sea",
+      "name": "Southend-on-Sea",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "seaside town",
+      "coordinates": [
+        0.711,
+        51.5459
+      ],
+      "years": [
+        "2021"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "stoke-on-trent",
+      "name": "Stoke-on-Trent",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -2.1794,
+        53.0027
+      ],
+      "years": [
+        "2017",
+        "2023"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "thorpe-park",
+      "name": "Thorpe Park",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "theme park",
+      "coordinates": [
+        -0.5135,
+        51.404
+      ],
+      "years": [
+        "2022"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
     }
   ],
   "countryLabels": [
