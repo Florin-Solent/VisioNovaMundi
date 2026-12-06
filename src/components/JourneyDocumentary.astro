@@ -272,19 +272,19 @@ const featuredFilms = [
                           <article class:list={["destination-card", !hero && "destination-card--written"]} id={place.anchor} data-destination-card>
                             {hero?.type === "photo" ? <figure class="destination-photo">
                               <button type="button" class="photo-open" data-lightbox-src={hero.src} data-lightbox-alt={hero.alt} data-lightbox-caption={hero.alt} data-lightbox-credit={`Florin · ${label}`} aria-label={`View photograph: ${hero.alt}`}>
-                                <img src={hero.src} srcset={hero.srcset} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 32vw" alt={hero.alt} loading="lazy" decoding="async" />
+                                <img class="backdrop" src={hero.src} alt="" aria-hidden="true" loading="lazy" decoding="async" /><img src={hero.src} srcset={hero.srcset} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 32vw" alt={hero.alt} loading="lazy" decoding="async" />
                               </button>
                               {counts && <span class="media-count">{counts}</span>}
-                              <figcaption><span>Florin · own photograph</span><small>{hero.alt}</small></figcaption>
+                              <figcaption><span>From my travels</span><small>{hero.alt}</small></figcaption>
                             </figure>
                             : hero?.type === "film" ? <figure class="destination-photo destination-photo--film">
-                              <video controls playsinline preload="none" poster={hero.poster} aria-label={`Film: ${hero.alt}`}><source src={hero.src} type="video/mp4" /></video>
+                              <button type="button" class="film-play" data-film-src={hero.src} data-film-alt={hero.alt} aria-label={`Play film: ${hero.alt}`}><img class="backdrop" src={hero.poster} alt="" aria-hidden="true" loading="lazy" decoding="async" /><img src={hero.poster} alt={hero.alt} loading="lazy" decoding="async" /><span class="play-icon" aria-hidden="true"></span></button>
                               {counts && <span class="media-count">{counts}</span>}
-                              <figcaption><span>Florin · own film</span><small>{hero.alt}</small></figcaption>
+                              <figcaption><span>Filmed on my travels</span><small>{hero.alt}</small></figcaption>
                             </figure>
                             : hero?.type === "support" ? <figure class="destination-photo">
                               <button type="button" class="photo-open" data-lightbox-src={hero.src} data-lightbox-alt={hero.alt} data-lightbox-caption={hero.alt} data-lightbox-credit={hero.credit} data-lightbox-source={hero.sourceUrl} data-lightbox-license={hero.license} data-lightbox-license-url={hero.licenseUrl} aria-label={`View photograph: ${hero.alt}`}>
-                                <img src={hero.src} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 32vw" alt={hero.alt} loading="lazy" decoding="async" />
+                                <img class="backdrop" src={hero.src} alt="" aria-hidden="true" loading="lazy" decoding="async" /><img src={hero.src} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 32vw" alt={hero.alt} loading="lazy" decoding="async" />
                               </button>
                               <figcaption><span>{hero.alt}</span><small class="photo-credit">{hero.credit}</small></figcaption>
                             </figure>
@@ -305,7 +305,7 @@ const featuredFilms = [
                                   </div>}
                                   {(morePhotos.length > 0 || moreFilms.length > 0) && <div class="photo-gallery" aria-label={`${place.name} photographs and films`}>
                                     <h5>Through my lens</h5>
-                                    {moreFilms.map((film: any) => <figure class="gallery-film"><video controls playsinline preload="none" poster={film.poster} aria-label={`Film: ${film.alt}`}><source src={film.src} type="video/mp4" /></video><figcaption><span>{film.alt}</span><small>Film</small></figcaption></figure>)}
+                                    {moreFilms.map((film: any) => <figure class="gallery-film"><button type="button" class="film-play" data-film-src={film.src} data-film-alt={film.alt} aria-label={`Play film: ${film.alt}`}><img src={film.poster} alt={film.alt} loading="lazy" decoding="async" /><span class="play-icon" aria-hidden="true"></span></button><figcaption><span>{film.alt}</span><small>Film</small></figcaption></figure>)}
                                     {morePhotos.map((item: any) => <figure><button type="button" class="photo-open" data-lightbox-src={item.src} data-lightbox-alt={item.alt} data-lightbox-caption={item.alt} data-lightbox-credit={`Florin · ${label}`} aria-label={`View photograph: ${item.alt}`}><img src={item.src} sizes="(max-width: 680px) 50vw, 24vw" alt={item.alt} loading="lazy" decoding="async" /></button><figcaption><span>{item.alt}</span></figcaption></figure>)}
                                   </div>}
                                 </div>
@@ -347,6 +347,21 @@ const featuredFilms = [
 
   <dialog class="photo-dialog" data-photo-dialog aria-label="Photograph viewer"><form method="dialog"><button class="dialog-close" aria-label="Close photograph">Close</button></form><figure><img data-dialog-image alt="" /><figcaption><span data-dialog-caption></span><small data-dialog-credit></small><nav class="dialog-photo-links" aria-label="Photograph attribution"><a data-dialog-source target="_blank" rel="noreferrer" hidden>Source page</a><a data-dialog-license target="_blank" rel="noreferrer" hidden>Licence</a></nav></figcaption></figure></dialog>
 </div>
+
+<script>
+  document.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-film-src]");
+    if (!button) return;
+    const video = document.createElement("video");
+    video.className = "film-playing";
+    video.controls = true; video.autoplay = true; video.playsInline = true;
+    video.src = button.dataset.filmSrc || "";
+    video.setAttribute("aria-label", `Film: ${button.dataset.filmAlt || ""}`);
+    document.querySelectorAll<HTMLVideoElement>("video.film-playing").forEach((other) => other.pause());
+    button.replaceWith(video);
+    video.focus();
+  });
+</script>
 
 <script>
   const root = document.querySelector<HTMLElement>("[data-journey-documentary]");
@@ -549,6 +564,16 @@ const featuredFilms = [
   .destination-photo--quiet{min-height:clamp(150px,18vw,210px);background:radial-gradient(120% 140% at 100% 0%,#1d4ed8 0%,#123a63 45%,#0b1f2b 100%)}
   .destination-photo--quiet b{font-size:clamp(1.5rem,2.2vw,2rem)}
   .photo-gallery .gallery-film video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b1f2b}
+  .film-play{position:relative;display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;background:#0b1f2b;cursor:pointer;overflow:hidden}
+  .film-play img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .film-play:hover img,.film-play:focus-visible img{transform:scale(1.03)}
+  .play-icon{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#ffffffe6;box-shadow:0 6px 24px #0b1f2b55}
+  .play-icon::after{content:"";position:absolute;left:23px;top:18px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #1d4ed8}
+  .photo-gallery .play-icon{width:42px;height:42px;margin:-21px 0 0 -21px}.photo-gallery .play-icon::after{left:16px;top:12px;border-width:9px 0 9px 14px}
+  .film-playing{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#0b1f2b}
+  .destination-photo .photo-open,.destination-photo .film-play{position:relative;overflow:hidden;background:#0b1f2b}
+  .destination-photo .photo-open img:not(.backdrop),.destination-photo .film-play img:not(.backdrop){position:relative;object-fit:contain}
+  .destination-photo img.backdrop{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(22px) brightness(.72) saturate(1.1)}
   .story-details{margin-top:.8rem;border-top:1px solid var(--j-line)}
   .story-details>summary{display:flex;min-height:46px;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem 0;color:#1d4ed8;font-size:.9rem;font-weight:700;cursor:pointer;list-style:none}
   .story-details>summary::-webkit-details-marker{display:none}
