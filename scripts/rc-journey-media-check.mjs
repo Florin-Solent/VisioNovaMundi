@@ -95,7 +95,14 @@ for (const [label, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fal
   let expandedOk = 0, expandedImgs = 0;
   for (const idx of picks) {
     const d = page.locator('details.story-details').nth(idx);
-    await d.evaluate((el) => { el.closest('[hidden]')?.removeAttribute('hidden'); el.open = true; });
+    await d.evaluate((el) => {
+      // Drive the real UI: choose the chapter's year, then its country tab, then open the story.
+      const yp = el.closest('[data-year-panel]'), cp = el.closest('[data-country-panel]');
+      document.querySelector(`[data-year-choice="${yp.dataset.yearPanel}"]`)?.click();
+      document.querySelector(`[data-year-panel="${yp.dataset.yearPanel}"] [data-country-tab="${cp.dataset.countryPanel}"]`)?.click();
+      el.open = true;
+    });
+    if (await d.locator('.photo-gallery').first().isHidden().catch(() => false)) fail(`[${label}] expanded gallery ${idx}: panel still hidden after selecting its year and country`);
     await d.scrollIntoViewIfNeeded().catch(() => {});
     const imgs = d.locator('.photo-gallery img:not(.backdrop)');
     const n = await imgs.count();
@@ -165,7 +172,7 @@ for (const [label, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fal
   note(`[${label}] browser playback + seek OK for ${played}/${sample.length} sampled films`);
   if (axeSrc) {
     await page.addScriptTag({ content: axeSrc });
-    const ax = await page.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] })).violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}(${v.nodes.length})`));
+    const ax = await page.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] })).violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}(${v.nodes.length}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ') + ' :: ' + (n.any[0]?.message || n.failureSummary || '').slice(0, 160)).join(' | ')}`));
     note(`[${label}] axe serious/critical: ${ax.length ? ax.join(', ') : 'none'}`);
     if (ax.length) fail(`[${label}] axe ${ax.join(', ')}`);
   } else fail('axe-core missing');

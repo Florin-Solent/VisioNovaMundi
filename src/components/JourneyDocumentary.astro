@@ -250,11 +250,11 @@ const featuredFilms = [
             </div>
             {places.length ? <>
               <nav class="country-tabs" role="tablist" aria-label={`${year} countries`}>
-                {groups.map((group) => <button type="button" role="tab" data-country-tab={fold(group.country)} data-default={group.country === defaultCountry ? "true" : "false"} aria-selected={group.country === defaultCountry ? "true" : "false"} aria-controls={`country-${year}-${fold(group.country)}`}>{group.country}<span>{group.places.length}</span></button>)}
+                {groups.map((group) => <button type="button" role="tab" data-country-tab={fold(group.country)} data-default={group.country === defaultCountry ? "true" : "false"} aria-selected={group.country === defaultCountry ? "true" : "false"} aria-controls={`country-${year}-${fold(group.country).replace(/ /g, "-")}`}>{group.country}<span>{group.places.length}</span></button>)}
               </nav>
               <div class="country-panels">
                 {groups.map((group) => (
-                  <section class="country-panel" id={`country-${year}-${fold(group.country)}`} data-country-panel={fold(group.country)} role="tabpanel" aria-label={`${group.country} · ${year}`} hidden={group.country !== defaultCountry}>
+                  <section class="country-panel" id={`country-${year}-${fold(group.country).replace(/ /g, "-")}`} data-country-panel={fold(group.country)} role="tabpanel" aria-label={`${group.country} · ${year}`} hidden={group.country !== defaultCountry}>
                     <header class="country-heading"><div><p class="eyebrow">{year} · destination chapters</p><h3>{group.country}</h3></div><p>{group.places.length} {group.places.length === 1 ? "place" : "places"}</p></header>
                     <div class="destination-grid">
                       {group.places.map((place) => {
