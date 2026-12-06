@@ -31,7 +31,7 @@ function Run($name, $exe, $argList, $minutes) {
 try {
   Log "Runner start in $repo"
   if (-not (Test-Path $node)) { throw "Node runtime not found: $node" }
-  $runtime = (& $node -p 'process.version+" "+process.arch').Trim()
+  $runtime = ((& $node --version) + ' ' + (& $node -p process.arch)).Trim()
   Record 'runtime' ($runtime -eq 'v22.23.5 arm64') $runtime
 
   # 1. Identity: the intended branch and commit, no large media in the commit range.
@@ -42,7 +42,7 @@ try {
   $tracked = GitOut ls-files public/journey-media
   Record 'no-tracked-media-dir' (-not $tracked) 'public/journey-media is not tracked'
   $big = @(); $media = @()
-  foreach ($f in (GitOut diff --name-only --diff-filter=AM $BaseCommit HEAD) -split "`n") { if (-not $f) { continue }; $s = [int64](GitOut cat-file -s "HEAD:$f"); if ($s -gt 2000000) { $big += "$f ($s)" }; if ($f -match '\.(mp4|webm|mov|jpe?g|png|webp)$' -and $f -match 'journey-media') { $media += $f } }
+  foreach ($f in (GitOut diff --name-only --diff-filter=AM $BaseCommit HEAD) -split "\r?\n") { $f = $f.Trim(); if (-not $f) { continue }; $s = [int64](GitOut cat-file -s "HEAD:$f"); if ($s -gt 2000000) { $big += "$f ($s)" }; if ($f -match '\.(mp4|webm|mov|jpe?g|png|webp)$' -and $f -match 'journey-media') { $media += $f } }
   Record 'no-large-binaries-in-range' ($big.Count -eq 0 -and $media.Count -eq 0) "added/changed blobs over 2 MB: $($big.Count); media files: $($media.Count)"
   $dirty = GitOut status --porcelain
   Record 'working-tree-clean' (-not $dirty) $dirty
