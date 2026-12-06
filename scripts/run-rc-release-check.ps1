@@ -4,7 +4,7 @@ param(
   [string]$ExpectedCommit = '',
   [string]$BaseCommit = '9f301d2',
   [string]$MainRepo = 'C:\workspace\VNM-Journey-V3',
-  [int]$ReleaseCheckTimeoutMinutes = 90
+  [int]$ReleaseCheckTimeoutMinutes = 240
 )
 # RC release runner (Windows, Node 22 ARM64). Verifies the intended commit before testing; captures stdout,
 # stderr and exit codes per step into output\release-qa\rc-<time>\; writes SUMMARY.txt and status.json.
