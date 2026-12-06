@@ -23,6 +23,7 @@ function GitOut { (& git @args 2>&1 | Out-String).Trim() }
 function Run($name, $exe, $argList, $minutes) {
   Log "START $name"
   $p = Start-Process -FilePath $exe -ArgumentList $argList -WorkingDirectory $repo -NoNewWindow -PassThru -RedirectStandardOutput (Join-Path $out "$name.out.log") -RedirectStandardError (Join-Path $out "$name.err.log")
+  $null = $p.Handle  # keep the handle so ExitCode is available
   if (-not $p.WaitForExit($minutes * 60000)) { & taskkill /PID $p.Id /T /F | Out-Null; Record $name $false "timed out after $minutes min (no output after: $((Get-Content (Join-Path $out "$name.out.log") -Tail 1 -ErrorAction SilentlyContinue)))"; return $false }
   $p.WaitForExit(); $code = $p.ExitCode
   Record $name ($code -eq 0) "exit code $code"

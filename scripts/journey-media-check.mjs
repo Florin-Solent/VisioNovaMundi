@@ -128,6 +128,30 @@ function digest(buffer) {
   return createHash('sha256').update(buffer).digest('hex');
 }
 
+
+async function inspectPersonalFilms(rootPath, sources) {
+  const manifest = JSON.parse(await readFile(resolve('src/data/journey-media-manifest.json'), 'utf8'));
+  assert.equal(sources.length, 8, 'Expected eight featured Journey films');
+  assert.equal(new Set(sources).size, 8, 'Featured Journey films must be distinct');
+  const assets = new Map();
+  for (const source of sources) {
+    const name = decodeURIComponent(source.split('/').pop());
+    const entry = manifest.files[name];
+    assert(entry && entry.type === 'video/mp4', `Featured film is not an approved manifest entry: ${source}`);
+    if (source.startsWith('https://')) assert(source.startsWith(`https://media.visionovamundi.com/journey/${manifest.version}/`), `Featured film is outside the versioned media path: ${source}`);
+    const filePath = resolve(rootPath, 'journey-media', name);
+    if (!existsSync(filePath)) { assert(source.startsWith('https://'), `Missing local featured film ${source}`); assets.set(source, { size: entry.bytes, sha256: entry.sha256, extension: 'mp4' }); continue; }
+    const bytes = await readFile(filePath);
+    assert.equal(digest(bytes), entry.sha256, `Featured film checksum differs from the manifest: ${name}`);
+    assert.equal(bytes.toString('ascii', 4, 8), 'ftyp', `Invalid MP4 file signature: ${name}`);
+    assert(mp4HandlerTypes(bytes).includes('vide'), `MP4 has no video track: ${name}`);
+    const moov = bytes.indexOf('moov'), mdat = bytes.indexOf('mdat');
+    assert(moov > 0 && (mdat < 0 || moov < mdat), `MP4 index is not at the start (seeking/streaming): ${name}`);
+    assets.set(source, { size: bytes.length, sha256: entry.sha256, extension: 'mp4' });
+  }
+  return { htmlPath: join(rootPath, 'journey', 'index.html'), sourceCount: sources.length, clipCount: sources.length, assets };
+}
+
 export async function inspectJourneyAssets(root = resolve('dist')) {
   const rootPath = resolve(root);
   const htmlPath = join(rootPath, 'journey', 'index.html');
@@ -136,6 +160,11 @@ export async function inspectJourneyAssets(root = resolve('dist')) {
   for (const pattern of blockedPublicWording) assert(!pattern.test(html), `Internal approval wording reached the public Journey page: ${pattern}`);
 
   const videos = [...html.matchAll(/<video\b[^>]*\bdata-clip(?:\s|=|>)[^>]*>/gi)];
+  if (videos.length === 0) {
+    // Founder-cleared personal films ("A journey in motion"), delivered from versioned media storage.
+    const featured = [...html.matchAll(/<video\b[^>]*>\s*<source\b[^>]*\bsrc="([^"]+)"[^>]*>/gi)].map(match => match[1]);
+    if (featured.length) return inspectPersonalFilms(rootPath, featured);
+  }
   assert.equal(videos.length, journeyClipNames.length, `Expected ${journeyClipNames.length} Journey video elements`);
   const sourceTags = [...html.matchAll(/<source\b[^>]*>/gi)].map(match => match[0]);
   const sources = sourceTags.map(tag => ({

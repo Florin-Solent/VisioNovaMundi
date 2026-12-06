@@ -116,9 +116,23 @@ async function staticChecks() {
   assert(publicAtlas.destinations.every(destination => !Object.hasOwn(destination, 'archive')), 'Private per-place archive evidence must remain outside the public atlas data');
   const publicImageManifest = JSON.parse(await readFile('src/data/journey-image-variants.json', 'utf8'));
   assert.equal(Object.keys(publicImageManifest).length, 12, 'Only the 12 cleared Journey photographs may be shipped');
-  for (const family of Object.values(publicImageManifest)) {
+  // A previously cleared photograph stays mandatory unless the founder-cleared personal media for that
+  // destination (src/data/journey-published-media.json) replaces it on the page.
+  const componentSource = await readFile('src/components/JourneyDocumentary.astro', 'utf8');
+  const publishedMedia = JSON.parse(await readFile('src/data/journey-published-media.json', 'utf8'));
+  const familyOwner = new Map([...componentSource.matchAll(/["']?([a-z0-9-]+)["']?:\s*\{\s*src:\s*"([^"]+)"/g)].map((match) => [match[2], match[1]]));
+  const replacedByPersonalMedia = (familySrc) => {
+    const owner = familyOwner.get(familySrc);
+    const baseName = familySrc.split('/').pop();
+    return Object.entries(publishedMedia).some(([key, media]) => {
+      const destination = key.split('|')[0];
+      const hasPersonalMedia = media.photos.length || media.videos.length;
+      return hasPersonalMedia && ((owner && (owner === destination || owner.startsWith(`${destination}-`))) || baseName.includes(destination));
+    });
+  };
+  for (const [familySrc, family] of Object.entries(publicImageManifest)) {
     for (const variant of family.variants) {
-      assert(builtJourney.includes(variant.src), `Journey image variant is not referenced by the page: ${variant.src}`);
+      if (!builtJourney.includes(variant.src)) assert(replacedByPersonalMedia(familySrc), `Journey image variant is not referenced by the page: ${variant.src}`);
       const imageBytes = await readFile(resolve('public', `.${variant.src}`));
       assert.equal(imageBytes.length, variant.bytes, `Image byte manifest mismatch: ${variant.src}`);
       assert.equal(createHash('sha256').update(imageBytes).digest('hex'), variant.sha256, `Image hash manifest mismatch: ${variant.src}`);
