@@ -11,6 +11,8 @@ const port = Number(process.env.VNM_PRIVATE_MEDIA_PORT || 4331);
 const registerPath = process.env.VNM_PRIVATE_MEDIA_REGISTER;
 if (!registerPath) throw new Error('VNM_PRIVATE_MEDIA_REGISTER must point to the private media register.');
 const mediaRoot = resolve(dirname(registerPath), 'media');
+// Films are served straight from the original Facebook archive instead of duplicated copies.
+const originalsRoot = resolve(process.env.VNM_PRIVATE_MEDIA_ORIGINALS || 'work/personal-restoration/originals');
 const register = JSON.parse(await readFile(registerPath, 'utf8'));
 const allowed = new Set();
 for (const card of Object.values(register)) {
@@ -36,8 +38,10 @@ const server = createServer(async (request, response) => {
   let name;
   try { name = decodeURIComponent(url.pathname.slice('/images/'.length)); } catch { return text(response, 400, 'Bad request'); }
   if (!allowed.has(name) || basename(name) !== name) return text(response, 404, 'Not found');
-  const file = resolve(mediaRoot, name);
-  if (!file.startsWith(`${mediaRoot}${sep}`)) return text(response, 404, 'Not found');
+  const film = /^v-(\d+)\.mp4$/.exec(name);
+  const root = film ? originalsRoot : mediaRoot;
+  const file = resolve(root, film ? `${film[1]}.mp4` : name);
+  if (!file.startsWith(`${root}${sep}`)) return text(response, 404, 'Not found');
   let info;
   try { info = await stat(file); if (!info.isFile()) throw new Error(); } catch { return text(response, 404, 'Not found'); }
   const headers = { 'content-type': mime[extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'private, max-age=3600', 'accept-ranges': 'bytes', 'x-content-type-options': 'nosniff' };

@@ -12,6 +12,7 @@ $mediaScript = Join-Path $repo 'scripts\private-journey-media-server.mjs'
 $astroCli = Join-Path $repo 'node_modules\astro\bin\astro.mjs'
 $register = Join-Path $repo 'output\private-preview-runtime\claude-v4\register.json'
 $mediaRoot = Join-Path (Split-Path -Parent $register) 'media'
+$originalsRoot = Join-Path $repo 'work\personal-restoration\originals'
 $logRoot = Join-Path $env:TEMP 'VNM-Journey-V3-private-preview'
 $mediaLog = Join-Path $logRoot 'media-server.out.log'
 $mediaErrorLog = Join-Path $logRoot 'media-server.err.log'
@@ -21,7 +22,7 @@ $siteUrl = 'http://127.0.0.1:4323/journey/'
 $siteOrigin = 'http://127.0.0.1:4323'
 $mediaHealthUrl = 'http://127.0.0.1:4331/healthz'
 
-foreach ($required in @($node, $mediaScript, $astroCli, $register, $mediaRoot)) {
+foreach ($required in @($node, $mediaScript, $astroCli, $register, $mediaRoot, $originalsRoot)) {
   if (!(Test-Path -LiteralPath $required)) { throw "Required preview file not found: $required" }
 }
 $runtime = (& $node -p 'JSON.stringify({version:process.version,arch:process.arch})' | ConvertFrom-Json)
@@ -36,7 +37,8 @@ foreach ($card in @($registerData.PSObject.Properties)) {
   foreach ($photo in @($card.Value.photos) + @($card.Value.support)) { if ($photo) { [void]$files.Add([string]$photo.file) } }
   foreach ($video in @($card.Value.videos)) { if ($video) { [void]$files.Add([string]$video.file); [void]$files.Add([string]$video.poster) } }
 }
-$missing = @($files | Where-Object { !(Test-Path -LiteralPath (Join-Path $mediaRoot $_) -PathType Leaf) })
+function Get-MediaPath($name) { if ($name -match '^v-(\d+)\.mp4$') { return Join-Path $originalsRoot "$($Matches[1]).mp4" } return Join-Path $mediaRoot $name }
+$missing = @($files | Where-Object { !(Test-Path -LiteralPath (Get-MediaPath $_) -PathType Leaf) })
 if ($missing.Count) { throw "Private media folder is missing $($missing.Count) registered files; first missing: $($missing[0])." }
 
 New-Item -ItemType Directory -Path $logRoot -Force | Out-Null
@@ -53,12 +55,13 @@ function Wait-For($condition, $timeoutSeconds, $description) {
 }
 
 $startedMedia = $false; $startedSite = $false; $mediaProcessId = $null; $siteProcessId = $null
-$environmentNames = @('VNM_PRIVATE_MEDIA_REGISTER','VNM_PRIVATE_JOURNEY_PREVIEW','VNM_PRIVATE_MEDIA_PORT')
+$environmentNames = @('VNM_PRIVATE_MEDIA_REGISTER','VNM_PRIVATE_MEDIA_ORIGINALS','VNM_PRIVATE_JOURNEY_PREVIEW','VNM_PRIVATE_MEDIA_PORT')
 $oldEnvironment = @{}
 foreach ($name in $environmentNames) { $oldEnvironment[$name] = [Environment]::GetEnvironmentVariable($name, 'Process') }
 try {
   $env:VNM_PRIVATE_MEDIA_PORT = '4331'
   $env:VNM_PRIVATE_MEDIA_REGISTER = (Resolve-Path -LiteralPath $register).Path
+  $env:VNM_PRIVATE_MEDIA_ORIGINALS = (Resolve-Path -LiteralPath $originalsRoot).Path
   $mediaHealth = Get-Health $mediaHealthUrl
   if ($mediaHealth -and $mediaHealth.files -ne $files.Count) {
     throw "A different media server is running on 4331 ($($mediaHealth.files) files, expected $($files.Count)). Stop it and run this launcher again."
