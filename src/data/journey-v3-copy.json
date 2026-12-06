@@ -2125,9 +2125,9 @@
       }
     ]
   },
-  "venice-2024": {
+  "venice-2025": {
     "status": "rewrite",
-    "intro": "In 2024 I first saw Venice and filmed its canals.",
+    "intro": "In 2025 I came to Venice and filmed the Grand Canal and the white steps of Santa Maria della Salute.",
     "sections": [
       {
         "heading": "History & architecture",
@@ -2142,12 +2142,6 @@
         "text": "Venetians gather in bacari for cicchetti, small snacks with a glass of wine, and sarde in saor is a local classic."
       }
     ]
-  },
-  "venice-2025": {
-    "status": "year-entry",
-    "intro": "In 2025 I returned to Venice and filmed the Grand Canal.",
-    "note": "The Grand Canal winds for nearly four kilometres through the city and is crossed by only four bridges.",
-    "link": "#atlas-story-venice-2024"
   },
   "tangier-2024": {
     "status": "rewrite",
