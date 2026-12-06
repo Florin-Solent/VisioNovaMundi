@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import JourneyAtlas from "./JourneyAtlas.astro";
 import atlasData from "../data/journey-atlas-destinations.json";
 import countryData from "../data/world-countries-50m.json";
+import publishedMedia from "../data/journey-published-media.json";
+import mediaManifest from "../data/journey-media-manifest.json";
 import imageVariants from "../data/journey-image-variants.json";
 import { journeyEditorialByKey } from "../lib/journey-editorial-content";
 
@@ -19,9 +21,15 @@ const cleanText = (value = "") => value.split(/(?<=[.!?])\s+/).filter((sentence)
 // built from his Facebook archive and supplied only by the local preview launcher;
 // it never enters a production build until he clears each item for publication.
 const registerPath = import.meta.env.DEV ? process.env.VNM_PRIVATE_MEDIA_REGISTER : undefined;
+// Production builds read only the founder-cleared register (journey-v3-publication-clearance.json).
 const privateMedia: Record<string, { photos: { file: string; alt: string }[]; videos: { file: string; poster: string; alt: string }[]; support?: { file: string; alt: string; creator: string; license: string; licenseUrl: string; sourceUrl: string }[] }> =
-  registerPath ? JSON.parse(readFileSync(registerPath, "utf8")) : {};
-const mediaUrl = (file: string) => `/review-media/${encodeURIComponent(file)}`;
+  registerPath ? JSON.parse(readFileSync(registerPath, "utf8")) : (publishedMedia as any);
+// Production media lives in versioned Cloudflare R2 storage (see docs/journey-media-r2.md).
+// JOURNEY_MEDIA_BASE overrides it for local or preview verification (for example /journey-media).
+const mediaBase = (process.env.JOURNEY_MEDIA_BASE || `https://media.visionovamundi.com/journey/${mediaManifest.version}`).replace(/\/$/, "");
+const mediaUrl = (file: string) => registerPath
+  ? `/review-media/${encodeURIComponent(file)}`
+  : (mediaManifest.files as Record<string, unknown>)[file] ? `${mediaBase}/${encodeURIComponent(file)}` : "";
 const storyFor = (destination: any, year: string) => journeyEditorialByKey.get(`${destination.id}-${year}`);
 const legacyPhotoAltByFile: Record<string, string> = {
   "371d900197422429c758.jpg": "Tihuța Pass crossing the Bârgău Mountains",

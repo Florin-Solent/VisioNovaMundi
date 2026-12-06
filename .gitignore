@@ -31,3 +31,6 @@ output/private-preview-runtime/
 
 # Migrated private review assets and notes
 work/
+
+# Approved production media is served from Cloudflare R2, never from Git
+public/journey-media/
