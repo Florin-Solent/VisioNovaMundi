@@ -4,7 +4,8 @@ param(
   [string]$ExpectedCommit = '',
   [string]$BaseCommit = '9f301d2',
   [string]$MainRepo = 'C:\workspace\VNM-Journey-V3',
-  [int]$ReleaseCheckTimeoutMinutes = 240
+  [int]$ReleaseCheckTimeoutMinutes = 240,
+  [switch]$SkipReleaseCheck   # re-run only the media/R2 steps; the full suite evidence then belongs to an earlier commit
 )
 # RC release runner (Windows, Node 22 ARM64). Verifies the intended commit before testing; captures stdout,
 # stderr and exit codes per step into output\release-qa\rc-<time>\; writes SUMMARY.txt and status.json.
@@ -68,7 +69,8 @@ try {
   $env:Path = "$nodeHome;$env:Path"
   $env:JOURNEY_MEDIA_BASE = '/journey-media'   # private local equivalent of R2 until activation is approved
   Run 'target-guard' $node @('scripts\check-target.mjs') 5 | Out-Null
-  Run 'release-check-full' $node @($npmCli, 'run', 'release:check') $ReleaseCheckTimeoutMinutes | Out-Null
+  if ($SkipReleaseCheck) { Record 'release-check-full-SKIPPED' $true 'not run in this invocation; full-suite evidence belongs to an earlier commit'; Run 'build-local-media' $node @('node_modules\astro\bin\astro.mjs', 'build') 15 | Out-Null } else {
+  Run 'release-check-full' $node @($npmCli, 'run', 'release:check') $ReleaseCheckTimeoutMinutes | Out-Null }
   Copy-Item "$repo\output\release-qa\local.json" (Join-Path $out 'local.json') -ErrorAction SilentlyContinue
   Run 'journey-media-playback' $node @('scripts\rc-journey-media-check.mjs') 40 | Out-Null
 

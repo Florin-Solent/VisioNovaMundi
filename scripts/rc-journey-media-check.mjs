@@ -89,6 +89,27 @@ for (const [label, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fal
   const bytes = initialMedia.reduce((a, u) => a + (manifest.files[decodeURIComponent(u.split('/').pop())]?.bytes || 0), 0);
   if (bytes > 20e6) fail(`[${label}] initial media ${(bytes / 1e6).toFixed(1)} MB`);
 
+  // Expanded galleries: open a spread of chapters like a visitor and require their lazy images to load without any override.
+  const detailCount = await page.locator('details.story-details').count();
+  const picks = [...new Set([0, 1, 2, 3, 4, 5].map((i) => Math.floor((i * (detailCount - 1)) / 5)))];
+  let expandedOk = 0, expandedImgs = 0;
+  for (const idx of picks) {
+    const d = page.locator('details.story-details').nth(idx);
+    await d.evaluate((el) => { el.closest('[hidden]')?.removeAttribute('hidden'); el.open = true; });
+    await d.scrollIntoViewIfNeeded().catch(() => {});
+    const imgs = d.locator('.photo-gallery img:not(.backdrop)');
+    const n = await imgs.count();
+    let ok = true;
+    for (let i = 0; i < n; i++) {
+      const im = imgs.nth(i);
+      await im.scrollIntoViewIfNeeded().catch(() => {});
+      const loaded = await im.evaluate((el) => new Promise((r) => { const t = setTimeout(() => r(false), 12000); const done = () => { clearTimeout(t); r(el.naturalWidth > 0); }; el.complete ? done() : (el.onload = done, el.onerror = () => { clearTimeout(t); r(false); }); }));
+      expandedImgs++; if (!loaded) ok = false;
+    }
+    if (ok) expandedOk++; else fail(`[${label}] expanded gallery ${idx}: image did not load on expand`);
+  }
+  note(`[${label}] expanded galleries loaded lazily: ${expandedOk}/${picks.length} chapters, ${expandedImgs} images`);
+
   // Galleries: force-load every image and check it decodes; all must be from the manifest.
   const gal = await page.evaluate(async () => {
     const imgs = [...document.querySelectorAll('img')].filter((i) => i.src.includes('/journey-media/'));
