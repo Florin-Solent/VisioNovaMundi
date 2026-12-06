@@ -27,6 +27,15 @@ Rollback
 - Site: re-promote the previous verified Cloudflare Pages deployment. The previous site never references `journey/v1`, so media cannot break it.
 - Media: set the manifest version back and rebuild; or detach the custom domain to take media offline at once.
 
+Account activation and access (verified 2026-12-06 against Cloudflare documentation)
+- Buckets are never public by default; public access needs explicit action. A custom domain makes the bucket public and lets Cloudflare Cache, WAF and access controls apply; the r2.dev address is for non-production use only. The custom domain must be a zone in the same Cloudflare account (visionovamundi.com already is).
+- Cloudflare documentation does not state a payment-method requirement for the free tier. Third-party guides report that the dashboard may ask for a payment method the first time R2 is enabled. Confirm in the dashboard at activation and stop for founder approval if it asks.
+- Until activation is approved there is no bucket, no domain and no upload. Local verification uses JOURNEY_MEDIA_BASE=/journey-media.
+
 Cost (Cloudflare R2 pricing page, checked 2026-12-06)
-- Standard storage: 10 GB-month/month free, then $0.015/GB-month. Class A: 1 million/month free, then $4.50/million. Class B: 10 million/month free, then $0.36/million. Egress free.
-- This release stores 0.37 GB in about 505 objects, and uploads cost about 505 Class A operations: inside the free tier. Cloudflare may still require a payment method on the account to enable R2; confirm at activation. No paid use without founder approval.
+- Standard storage: 10 GB-month/month free, then $0.015/GB-month. Class A (writes/lists): 1 million/month free, then $4.50/million. Class B (reads): 10 million/month free, then $0.36/million. Egress is free.
+- This release stores 0.37 GB in 505 objects; the upload is about 505 Class A operations. Inside the free tier. No paid use without founder approval.
+
+Verification before and after activation
+- Before: `node scripts/journey-media-r2.mjs local public/journey-media` (manifest, SHA-256), `scripts/rc-journey-media-check.mjs` (playback, seeking, galleries, credits, privacy) and `scripts/rc-r2-config-check.mjs` (production build references only the versioned domain), all run by `scripts/run-rc-release-check.cmd`.
+- After activation: `node scripts/journey-media-r2.mjs verify https://media.visionovamundi.com/journey/v1`.

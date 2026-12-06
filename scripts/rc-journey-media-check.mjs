@@ -128,8 +128,8 @@ for (const [label, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fal
   for (const src of sample) {
     const r = await page.evaluate(async (s) => {
       const btn = [...document.querySelectorAll('button.film-play')].find((b) => b.dataset.filmSrc === s);
-      btn.scrollIntoView({ block: 'center' }); btn.click();
-      const v = await new Promise((ok, no) => { const t = setTimeout(() => no(new Error('no video element')), 8000); const i = setInterval(() => { const x = btn.parentElement.querySelector('video.film-playing') || document.querySelector('video.film-playing'); if (x) { clearInterval(i); clearTimeout(t); ok(x); } }, 50); });
+      btn.closest('details')?.setAttribute('open', ''); const parent = btn.parentElement; btn.scrollIntoView({ block: 'center' }); btn.click();
+      const v = await new Promise((ok, no) => { const t = setTimeout(() => no(new Error('no video element')), 8000); const i = setInterval(() => { const x = parent.querySelector('video.film-playing'); if (x) { clearInterval(i); clearTimeout(t); ok(x); } }, 50); });
       await new Promise((ok, no) => { if (v.readyState >= 1) return ok(); v.onloadedmetadata = ok; v.onerror = () => no(new Error('media error ' + v.error?.code)); setTimeout(() => no(new Error('metadata timeout')), 15000); });
       const duration = v.duration; v.muted = true;
       v.currentTime = duration / 2;

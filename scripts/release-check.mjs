@@ -450,6 +450,13 @@ async function qa(base, chromium) {
     catch (error) { report.contrastStates = error.report; throw error; }
     const imageManifest = JSON.parse(await readFile('src/data/journey-image-variants.json', 'utf8'));
     const imageBytes = new Map(Object.values(imageManifest).flatMap(image => image.variants.map(variant => [new URL(variant.src, base).href, variant.bytes])));
+    // Founder-cleared personal media is validated by the versioned media manifest (src/data/journey-media-manifest.json):
+    // each file is addressed locally (/journey-media/) or on the versioned media domain, with its recorded byte size.
+    const mediaManifest = JSON.parse(await readFile('src/data/journey-media-manifest.json', 'utf8'));
+    for (const [name, entry] of Object.entries(mediaManifest.files)) {
+      imageBytes.set(new URL(`/journey-media/${encodeURIComponent(name)}`, base).href, entry.bytes);
+      imageBytes.set(`https://media.visionovamundi.com/journey/${mediaManifest.version}/${encodeURIComponent(name)}`, entry.bytes);
+    }
     report.journeyImagePerformance = [];
     for (const dpr of [1, 2]) {
       const imageContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: dpr, reducedMotion: 'reduce', serviceWorkers: 'block' });
@@ -457,12 +464,12 @@ async function qa(base, chromium) {
         const imagePage = await imageContext.newPage();
         await imagePage.goto(base + '/journey/', { waitUntil: 'domcontentloaded', timeout: 45000 });
         await imagePage.locator('.journey-documentary [data-year-panel="2023"] .country-tabs [data-country-tab="morocco"]').click();
-        const images = imagePage.locator('.journey-documentary [data-year-panel]:not([hidden]) .country-panel:not([hidden]) .destination-card img');
+        const images = imagePage.locator('.journey-documentary [data-year-panel]:not([hidden]) .country-panel:not([hidden]) .destination-card img').locator('visible=true');
         assert(await images.count() > 0, 'The 2023 Morocco chapter has no selected destination photography');
         const firstImage = images.first();
         await firstImage.scrollIntoViewIfNeeded();
         await imagePage.waitForFunction(() => {
-          const image = document.querySelector('.journey-documentary [data-year-panel]:not([hidden]) .country-panel:not([hidden]) .destination-card img');
+          const image = [...document.querySelectorAll('.journey-documentary [data-year-panel]:not([hidden]) .country-panel:not([hidden]) .destination-card img')].find(item => item.offsetParent !== null);
           return image?.complete && image.naturalWidth > 0;
         }, undefined, { timeout: 15000 });
         const firstViewUrls = await imagePage.evaluate(() => [...document.querySelectorAll('.journey-documentary [data-year-panel]:not([hidden]) .country-panel:not([hidden]) .destination-card img')].filter(image => image.complete && image.naturalWidth > 0).map(image => image.currentSrc));
@@ -470,10 +477,7 @@ async function qa(base, chromium) {
         for (let index = 0; index < await images.count(); index += 1) {
           const image = images.nth(index);
           await image.scrollIntoViewIfNeeded();
-          await imagePage.waitForFunction(i => {
-            const current = document.querySelectorAll('.journey-documentary [data-year-panel]:not([hidden]) .country-panel:not([hidden]) .destination-card img')[i];
-            return current?.complete && current.naturalWidth > 0;
-          }, index, { timeout: 15000 });
+          await imagePage.waitForFunction(element => element?.complete && element.naturalWidth > 0, await image.elementHandle(), { timeout: 15000 });
         }
         const fullUrls = await images.evaluateAll(items => items.map(image => image.currentSrc).filter(Boolean));
         const uniqueUrls = [...new Set(fullUrls)];
