@@ -149,7 +149,7 @@ async function inspectPersonalFilms(rootPath, sources) {
     assert(moov > 0 && (mdat < 0 || moov < mdat), `MP4 index is not at the start (seeking/streaming): ${name}`);
     assets.set(source, { size: bytes.length, sha256: entry.sha256, extension: 'mp4' });
   }
-  return { htmlPath: join(rootPath, 'journey', 'index.html'), sourceCount: sources.length, clipCount: sources.length, assets };
+  return { htmlPath: join(rootPath, 'journey', 'index.html'), sourceCount: sources.length, clipCount: sources.length, personal: true, assets };
 }
 
 export async function inspectJourneyAssets(root = resolve('dist')) {
@@ -314,6 +314,11 @@ export async function checkJourneyMedia({ base, browser, root = resolve('dist'),
     assert(url.hostname.startsWith(`${deploymentId.slice(0, 8)}.`), 'Preview hostname does not match the supplied Cloudflare deployment ID');
   }
   const local = await inspectJourneyAssets(root);
+  if (local.personal) {
+    // Manifest-driven documentary: the legacy silent-clip tests do not apply. Run the manifest-driven browser acceptance against the host.
+    execFileSync(process.execPath, [resolve('scripts/rc-journey-media-check.mjs')], { stdio: 'inherit', env: { ...process.env, HOSTED_URL: url.origin } });
+    return { outcome: 'passed', delegatedTo: 'scripts/rc-journey-media-check.mjs (HOSTED_URL mode)', testedCommit: commit || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), previewDeploymentId: deploymentId || null, target: url.origin };
+  }
   const report = { outcome: 'passed', testedCommit: commit || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), previewDeploymentId: deploymentId || null, target: url.origin, browser: browser.version(), clipCount: local.clipCount, assetCount: local.sourceCount, assets: [], viewports: [], playback: [], reducedMotion: null, networkRecovery: null, errorFallback: null, hostedAcceptance: null };
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference', serviceWorkers: 'block' });
   const page = await context.newPage();

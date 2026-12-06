@@ -39,3 +39,27 @@ Cost (Cloudflare R2 pricing page, checked 2026-12-06)
 Verification before and after activation
 - Before: `node scripts/journey-media-r2.mjs local public/journey-media` (manifest, SHA-256), `scripts/rc-journey-media-check.mjs` (playback, seeking, galleries, credits, privacy) and `scripts/rc-r2-config-check.mjs` (production build references only the versioned domain), all run by `scripts/run-rc-release-check.cmd`.
 - After activation: `node scripts/journey-media-r2.mjs verify https://media.visionovamundi.com/journey/v1`.
+
+## Private activation (2026-12-07)
+
+`scripts/run-r2-activation.cmd` (run from C:\workspace\VNM-Journey-V3) checks the Wrangler login, creates the **private** bucket
+`vnm-journey-media` (no custom domain, no r2.dev URL), uploads the 505 manifest files under `journey/v1/` with the manifest MIME type and
+`Cache-Control: public, max-age=31536000, immutable`, then downloads every object through the authenticated API and compares SHA-256 and size
+(`node scripts/journey-media-r2.mjs verify-private <tmp-dir>`). Only manifest-listed names are ever uploaded; the local directory is checked first.
+Logs: `output/r2-activation/<timestamp>/`. Content-type and cache headers are set at upload and are re-verified over HTTP by `verify` once the media domain is authorised.
+
+## Hosted verification (manifest-driven)
+
+After the media domain is attached and a Cloudflare Pages preview exists (non-production hostname):
+
+1. `node scripts/journey-media-r2.mjs verify https://media.visionovamundi.com/journey/v1`  (200, SHA-256, MIME, immutable cache, Range 206 for films, unlisted names refused).
+2. `HOSTED_URL=https://<id>.visionovamundi.pages.dev node scripts/rc-journey-media-check.mjs`  (remote integrity of all 505 objects through the media domain, no private/preview markers,
+   only R2 media requests, initial load budget, no film download before play, 483 gallery images decode, 19 licensed photographs with credit and source, lightbox,
+   Range/MIME for all 158 films, browser playback and seeking for a sample, expanded galleries, axe serious/critical).
+3. `checkJourneyMedia` (legacy hosted acceptance) now delegates to step 2 when the page uses the manifest-driven documentary.
+
+## Legacy media retired
+
+The earlier AI-enhanced, "natural", "quality" and cinematic stills and clips (83 files under `public/images/journey/` and `public/media/journey/`) were not referenced by any page
+but would have shipped publicly. They are removed from the release branch (they remain in RC1 history and the `rc1-local-recovery` tag). `release-check` now fails if any
+legacy Journey media directory exists in the source or in the build, or if the build contains Journey media outside the approved manifest.

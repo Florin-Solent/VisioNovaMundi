@@ -1,4 +1,8 @@
 // RC media acceptance for /journey/: playback + seeking, galleries, credits, privacy, integrity, performance, axe.
+// Local mode (default): serves dist with HTTP Range support and checks the built output.
+// Hosted mode: HOSTED_URL=https://<preview>.pages.dev [JOURNEY_MEDIA_HOST=https://media.visionovamundi.com/journey/v1] tests a deployed
+// Cloudflare Pages preview whose media comes from R2 (run only after the media domain is authorised); same browser checks, plus a
+// remote sha256 check of all 505 objects.
 // Serves dist with HTTP Range support. Uses the pinned external Playwright, like release-check.mjs.
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
@@ -12,6 +16,9 @@ const require = createRequire(import.meta.url);
 const PW = '1.64.0-alpha-1790635538000';
 const manifest = JSON.parse(readFileSync('src/data/journey-media-manifest.json', 'utf8'));
 const expected = new Set(Object.keys(manifest.files));
+const HOSTED = (process.env.HOSTED_URL || '').replace(/\/$/, '');
+const MEDIA_ROOT = (process.env.JOURNEY_MEDIA_HOST || `https://media.visionovamundi.com/journey/${manifest.version}`).replace(/\/$/, '');
+const MEDIA_PART = HOSTED ? `/journey/${manifest.version}/` : '/journey-media/';
 const failures = [], notes = [];
 const fail = (m) => { failures.push(m); console.error('FAIL', m); };
 const note = (m) => { notes.push(m); console.log(m); };
@@ -38,12 +45,20 @@ const server = createServer((req, res) => {
   if (m) { const s = m[1] === '' ? size - +m[2] : +m[1], e = m[1] !== '' && m[2] !== '' ? Math.min(+m[2], size - 1) : size - 1; res.writeHead(206, { ...h, 'Content-Range': `bytes ${s}-${e}/${size}`, 'Content-Length': e - s + 1 }); return createReadStream(f, { start: s, end: e }).pipe(res); }
   res.writeHead(200, { ...h, 'Content-Length': size }); if (req.method === 'HEAD') return res.end(); createReadStream(f).pipe(res);
 });
-await new Promise((d) => server.listen(0, '127.0.0.1', d));
-const base = `http://127.0.0.1:${server.address().port}`;
+if (!HOSTED) await new Promise((d) => server.listen(0, '127.0.0.1', d));
+const base = HOSTED || `http://127.0.0.1:${server.address().port}`;
 
 // 1. Integrity of the built output against the manifest (no extras, nothing missing, checksums).
 const outDir = join(root, 'journey-media');
-if (!existsSync(outDir)) fail('dist/journey-media missing (run with JOURNEY_MEDIA_BASE=/journey-media)');
+if (HOSTED) {
+  let ok = 0;
+  for (const n of expected) {
+    const r = await fetch(`${MEDIA_ROOT}/${encodeURIComponent(n)}`);
+    if (r.status !== 200) { fail(`remote ${r.status} ${n}`); continue; }
+    if (createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex') !== manifest.files[n].sha256) fail('remote checksum ' + n); else ok++;
+  }
+  note(`Remote integrity: ${ok}/${expected.size} objects match the manifest through ${MEDIA_ROOT}`);
+} else if (!existsSync(outDir)) fail('dist/journey-media missing (run with JOURNEY_MEDIA_BASE=/journey-media)');
 else {
   const present = new Set(await readdir(outDir));
   for (const n of present) if (!expected.has(n)) fail('unlisted file in build: ' + n);
@@ -53,9 +68,9 @@ else {
   }
   note(`Integrity: ${present.size} built files vs ${expected.size} manifest entries`);
 }
-const html = readFileSync(join(root, 'journey', 'index.html'), 'utf8');
-if (/review-media|:4331|127\.0\.0\.1|private_register|year to verify/.test(html)) fail('private/preview marker in journey HTML');
-const refs = new Set([...html.matchAll(/\/journey-media\/([^"'\s)&;<]+)/g)].map((m) => decodeURIComponent(m[1])));
+const html = HOSTED ? await (await fetch(HOSTED + '/journey/')).text() : readFileSync(join(root, 'journey', 'index.html'), 'utf8');
+if (/review-media|:4331|127\.0\.0\.1|private_register|year to verify/.test(html) && !HOSTED) fail('private/preview marker in journey HTML');
+const refs = new Set([...html.matchAll(HOSTED ? new RegExp(MEDIA_ROOT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/([^"\'\\s)&;<]+)', 'g') : /\/journey-media\/([^"'\s)&;<]+)/g)].map((m) => decodeURIComponent(m[1])));
 for (const r of refs) if (!expected.has(r)) fail('HTML references unlisted media ' + r);
 if (refs.size !== expected.size) fail(`HTML references ${refs.size} files, manifest has ${expected.size}`);
 
@@ -80,7 +95,7 @@ for (const [label, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fal
   await page.goto(base + '/journey/', { waitUntil: 'load', timeout: 60000 });
   await page.waitForTimeout(1500);
   const perf = await page.evaluate(() => ({ lcp: Math.round(window.__lcp), cls: +window.__cls.toFixed(3), dcl: Math.round(performance.timing.domContentLoadedEventEnd - performance.timing.navigationStart) }));
-  const initialMedia = reqs.filter((u) => u.includes('/journey-media/'));
+  const initialMedia = reqs.filter((u) => u.includes(MEDIA_PART));
   const initialMp4 = initialMedia.filter((u) => u.endsWith('.mp4'));
   note(`[${label}] initial load: LCP ${perf.lcp} ms, CLS ${perf.cls}, DCL ${perf.dcl} ms, ${initialMedia.length} media requests, ${initialMp4.length} film downloads`);
   if (initialMp4.length > 0) fail(`[${label}] ${initialMp4.length} films downloaded before play`);
@@ -118,17 +133,17 @@ for (const [label, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fal
   note(`[${label}] expanded galleries loaded lazily: ${expandedOk}/${picks.length} chapters, ${expandedImgs} images`);
 
   // Galleries: force-load every image and check it decodes; all must be from the manifest.
-  const gal = await page.evaluate(async () => {
-    const imgs = [...document.querySelectorAll('img')].filter((i) => i.src.includes('/journey-media/'));
+  const gal = await page.evaluate(async (__PART__) => {
+    const imgs = [...document.querySelectorAll('img')].filter((i) => i.src.includes(__PART__));
     imgs.forEach((i) => { i.loading = 'eager'; });
     await Promise.all(imgs.map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; })));
     return { total: imgs.length, broken: imgs.filter((i) => !i.naturalWidth).map((i) => i.src) };
-  });
+  }, MEDIA_PART);
   note(`[${label}] gallery images decoded: ${gal.total - gal.broken.length}/${gal.total}`);
   if (gal.broken.length) fail(`[${label}] broken images: ${gal.broken.slice(0, 3)}`);
-  const unknown = reqs.filter((u) => u.includes('/journey-media/') && !expected.has(decodeURIComponent(u.split('/').pop())));
+  const unknown = reqs.filter((u) => u.includes(MEDIA_PART) && !expected.has(decodeURIComponent(u.split('/').pop())));
   if (unknown.length) fail(`[${label}] request for unlisted media ${unknown[0]}`);
-  const external = reqs.filter((u) => !u.startsWith(base) && !u.startsWith('data:') && !u.startsWith('blob:'));
+  const external = reqs.filter((u) => !u.startsWith(base) && !(HOSTED && u.startsWith(MEDIA_ROOT)) && !u.startsWith('data:') && !u.startsWith('blob:'));
   if (external.length) fail(`[${label}] external requests: ${external.slice(0, 3)}`);
 
   // Lightbox + credits
@@ -142,11 +157,11 @@ for (const [label, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fal
   const films = await page.evaluate(() => [...document.querySelectorAll('button.film-play[data-film-src]')].map((b) => b.dataset.filmSrc));
   const featured = await page.evaluate(() => [...document.querySelectorAll('.motion-card video source')].map((s) => s.getAttribute('src')));
   note(`[${label}] films in page: ${films.length} playable buttons, ${featured.length} featured clips`);
-  const allFilms = new Set([...films, ...featured].filter(Boolean).map((u) => new URL(u, base).pathname));
+  const allFilms = new Set([...films, ...featured].filter(Boolean).map((u) => new URL(u, base).href));
   let seekOk = 0;
   for (const p of allFilms) {
-    const name = decodeURIComponent(p.split('/').pop());
-    const r = await fetch(base + p, { headers: { Range: 'bytes=100-299' } });
+    const name = decodeURIComponent(new URL(p).pathname.split('/').pop());
+    const r = await fetch(p, { headers: { Range: 'bytes=100-299' } });
     const len = (await r.arrayBuffer()).byteLength;
     if (r.status !== 206 || len !== 200 || r.headers.get('content-type') !== 'video/mp4') fail(`[${label}] range/MIME ${name}: ${r.status} ${r.headers.get('content-type')}`); else seekOk++;
   }
@@ -179,6 +194,6 @@ for (const [label, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fal
   if (errs.length) fail(`[${label}] console errors: ${errs.slice(0, 3).join(' | ')}`);
   await ctx.close();
 }
-await browser.close(); server.close();
+await browser.close(); if (!HOSTED) server.close();
 console.log(failures.length ? `\nRC MEDIA CHECK FAILED (${failures.length})` : '\nRC MEDIA CHECK PASSED');
 process.exit(failures.length ? 1 : 0);

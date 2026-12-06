@@ -115,7 +115,7 @@ async function staticChecks() {
   }
   assert(publicAtlas.destinations.every(destination => !Object.hasOwn(destination, 'archive')), 'Private per-place archive evidence must remain outside the public atlas data');
   const publicImageManifest = JSON.parse(await readFile('src/data/journey-image-variants.json', 'utf8'));
-  assert.equal(Object.keys(publicImageManifest).length, 12, 'Only the 12 cleared Journey photographs may be shipped');
+  assert.equal(Object.keys(publicImageManifest).length, 0, 'Legacy Journey photographs are retired: only founder-cleared media listed in src/data/journey-media-manifest.json may ship');
   // A previously cleared photograph stays mandatory unless the founder-cleared personal media for that
   // destination (src/data/journey-published-media.json) replaces it on the page.
   const componentSource = await readFile('src/components/JourneyDocumentary.astro', 'utf8');
@@ -142,10 +142,12 @@ async function staticChecks() {
   const builtContentFiles = await files('dist');
   const builtReferenceFiles = builtContentFiles.filter(path => /\.(?:html|css|js|xml)$/i.test(path));
   const builtReferenceText = (await Promise.all(builtReferenceFiles.map(path => readFile(path, 'utf8')))).join('\n');
-  for (const asset of (await files('public/images/journey')).map(path => path.replaceAll('\\', '/').split('/public/')[1])) {
-    if (!/\.(?:webp|svg|png)$/i.test(asset)) continue;
-    assert(builtReferenceText.includes('/' + asset), `Unreferenced Journey image asset in the release: /${asset}`);
+  // No legacy Journey media (AI-enhanced, natural, quality, cinematic stills or clips) may exist in the source or in the build.
+  for (const legacyDir of ['public/images/journey', 'public/media/journey', 'dist/images/journey', 'dist/media/journey']) {
+    assert(!existsSync(legacyDir), `Legacy Journey media directory must not ship: ${legacyDir}`);
   }
+  const unlistedJourneyFiles = (await files('dist')).map(path => path.replaceAll('\\', '/')).filter(path => /(^|\/)(journey-media|images\/journey|media\/journey)\//.test(path) && !/^dist\/journey-media\//.test(path));
+  assert.deepEqual(unlistedJourneyFiles, [], 'Journey media outside the approved manifest found in the build');
   for (const route of ['/impact/', '/programmes/', '/work/']) assert(!existsSync(join('dist', route, 'index.html')), 'Retired route ' + route + ' must not be generated as an HTML page');
   for (const route of fullRoutes) assert(existsSync(join('dist', route, 'index.html')), `Missing built route ${route}`);
   for (const route of changedRoutes) assert(existsSync(join('dist', route, 'index.html')), `Missing changed route ${route}`);
