@@ -1,0 +1,861 @@
+---
+import { readFileSync } from "node:fs";
+import JourneyAtlas from "./JourneyAtlas.astro";
+import atlasData from "../data/journey-atlas-destinations.json";
+import countryData from "../data/world-countries-50m.json";
+import publishedMedia from "../data/journey-published-media.json";
+import mediaManifest from "../data/journey-media-manifest.json";
+import imageVariants from "../data/journey-image-variants.json";
+import { journeyEditorialByKey } from "../lib/journey-editorial-content";
+
+const canonicalCountry: Record<string, string> = {
+  TUR: "Türkiye", CZE: "Czechia", USA: "United States", GBR: "United Kingdom",
+  BIH: "Bosnia and Herzegovina", VAT: "Vatican City",
+};
+const countryByCode = new Map(countryData.features.map((feature: any) => [feature.properties.iso3, feature.properties.name]));
+const countryName = (code: string) => canonicalCountry[code] || countryByCode.get(code) || code;
+const fold = (value = "") => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const blockedPublicText = /\b(?:archive|album|evidence|place reference|location label|photo entry|post date|post dated|record period|candidate|source date|date not established|unverified|private review|illustrative reference|original photographs?|not recorded|not recalled|documented|supported moments|surviving post|surviving photograph)\b|not a claim|does not imply|does not establish|without claiming|without assigning|no specific|specific attraction recalled|specific industrial.site visit|keeps the memory at city level|atlas uses an approximate|regional marker|the memory includes|precise .{1,60} not|records? my visit|\b(?:you|your|yours|yourself)\b|not presented as|not a claimed itinerary|not evidence that I|venue labels do not confirm|no meal is attached|without a personal recollection|not attributed to my visit|rather than attaching my visit/i;
+const cleanText = (value = "") => value.split(/(?<=[.!?])\s+/).filter((sentence) => !blockedPublicText.test(sentence)).join(" ").trim();
+// Florin's own photographs, video stills and films. The private register is
+// built from his Facebook archive and supplied only by the local preview launcher;
+// it never enters a production build until he clears each item for publication.
+const registerPath = import.meta.env.DEV ? process.env.VNM_PRIVATE_MEDIA_REGISTER : undefined;
+// Production builds read only the founder-cleared register (journey-v3-publication-clearance.json).
+const privateMedia: Record<string, { photos: { file: string; alt: string }[]; videos: { file: string; poster: string; alt: string }[]; support?: { file: string; alt: string; creator: string; license: string; licenseUrl: string; sourceUrl: string }[] }> =
+  registerPath ? JSON.parse(readFileSync(registerPath, "utf8")) : (publishedMedia as any);
+// Production media is served same-origin from /journey-media/ (Cloudflare Pages static assets, deployed with Wrangler; see docs/journey-pages-deploy.md).
+// JOURNEY_MEDIA_BASE selects another base, for example the optional versioned R2 architecture: https://media.visionovamundi.com/journey/v1 (docs/journey-media-r2.md).
+const mediaBase = (process.env.JOURNEY_MEDIA_BASE || "/journey-media").replace(/\/$/, "");
+const mediaUrl = (file: string) => registerPath
+  ? `/review-media/${encodeURIComponent(file)}`
+  : (mediaManifest.files as Record<string, unknown>)[file] ? `${mediaBase}/${encodeURIComponent(file)}` : "";
+const storyFor = (destination: any, year: string) => journeyEditorialByKey.get(`${destination.id}-${year}`);
+const legacyPhotoAltByFile: Record<string, string> = {
+  "371d900197422429c758.jpg": "Tihuța Pass crossing the Bârgău Mountains",
+  "cc140791abf978f33b39.jpg": "Historic monument in Caraș-Severin County",
+  "921107e74fcb8cbc24b2.jpg": "The Flint Tower within the Tower of London",
+  "ce329a7f737a1f7d300b.jpg": "View of Faro, Portugal",
+  "446c0001fec2905f7c26.jpg": "Stonehenge stones across an open landscape",
+  "38a546002b3928634217.jpg": "Union Square in Timișoara, framed by historic façades",
+  "80b33bc98beab1c7f1f6.jpg": "Pastel Baroque façades around Union Square in Timișoara",
+  "766447d1defdda7b6443.jpg": "Street scene in Santa Cruz de Tenerife",
+  "377156a3940df9d326b5.jpg": "Village of Asni beneath the Atlas Mountains",
+  "fe0bce1bc6ecad4f6ca2.jpg": "Sculpted stonework on the Palace of Versailles",
+  "7f5f41543f9d2f743142.jpg": "Tower Bridge spanning the River Thames",
+  "e400dd7daa5e776fe2b4.jpg": "City of London skyline above the River Thames",
+  "01c4facaf3ac88f5693b.jpg": "Southwark Bridge crossing the River Thames",
+  "346e3922013f06073d90.jpg": "London skyline and Tower Bridge viewed across the Thames",
+  "69ca1304ced4086a03fb.jpg": "Piazza Unità d’Italia and the waterfront in Trieste",
+  "0121b7fda98075e10582.jpg": "Beach and turquoise water at Ksamil",
+  "79145d638f44e6ef199f.jpg": "Train beside the Douro riverfront in Porto",
+  "d14169c7d33f62ecb0d2.jpg": "Cristo Rei overlooking Almada and the Tagus estuary",
+  "212fca572c38b45a2d48.jpg": "Budva’s old town beside the Adriatic coast",
+};
+
+const photoAltByFile: Record<string, string> = {
+  ...legacyPhotoAltByFile,
+  "371d900197422429c758.jpg": "Tihuta Pass winding through forested mountains",
+  "cc140791abf978f33b39.jpg": "Stone memorial standing in a grassy park",
+  "921107e74fcb8cbc24b2.jpg": "The Flint Tower within the Tower of London",
+  "ce329a7f737a1f7d300b.jpg": "View of Faro, Portugal",
+  "446c0001fec2905f7c26.jpg": "Stonehenge stones across an open landscape",
+  "38a546002b3928634217.jpg": "Union Square in Timisoara, framed by historic facades",
+  "80b33bc98beab1c7f1f6.jpg": "Pastel Baroque facades around Union Square in Timisoara",
+  "766447d1defdda7b6443.jpg": "Street scene in Santa Cruz de Tenerife",
+  "377156a3940df9d326b5.jpg": "Village of Asni beneath the Atlas Mountains",
+  "fe0bce1bc6ecad4f6ca2.jpg": "Sculpted stonework on the Palace of Versailles",
+  "7f5f41543f9d2f743142.jpg": "Tower Bridge spanning the River Thames",
+  "e400dd7daa5e776fe2b4.jpg": "City of London skyline above the River Thames",
+  "01c4facaf3ac88f5693b.jpg": "Southwark Bridge crossing the River Thames",
+  "346e3922013f06073d90.jpg": "London skyline and Tower Bridge viewed across the Thames",
+  "69ca1304ced4086a03fb.jpg": "Piazza Unita d'Italia and the waterfront in Trieste",
+  "0121b7fda98075e10582.jpg": "Beach and turquoise water at Ksamil",
+  "79145d638f44e6ef199f.jpg": "Dom Luis I Bridge over the Douro",
+  "d14169c7d33f62ecb0d2.jpg": "Cristo Rei statue and tower in Almada",
+  "212fca572c38b45a2d48.jpg": "Budva's old town beside the Adriatic coast",
+  "2130d92693efe191c6b7.jpg": "A fallen tree arches over a path in an Amsterdam park",
+  "76f62dea3d521d36fe66.jpg": "Statue on a plinth in an Amsterdam park",
+  "c6d2bcfd2fea9ec10746.jpg": "Historic Amsterdam station beside a canal",
+  "95ec1bb8ae3d479cf8e8.jpg": "Hillside view across Baile Herculane and the valley",
+  "3c1d3e7df40393065f83.jpg": "Colourful mural along a Belfast street",
+  "571fe48763d622d6dd07.jpg": "Illuminated artwork in a Belfast street display",
+  "696f314ecd2a6130da0f.jpg": "Belfast waterfront at night",
+  "e21e2ae61500048a112f.jpg": "Church facade and bell towers in Bologna",
+  "b35b46333b26ab9bd507.jpg": "Modern building and planted walls in Cannes",
+  "fd16281b5a377a7615b2.jpg": "View across Cannes rooftops toward the coast",
+  "4c43891eec54ff32800b.jpg": "Open meadow and wooded hills in southwest Romania",
+  "813fe8ec5205c9aba66b.jpg": "Rolling wooded hills beneath a cloudy sky",
+  "84b641bd4242f02c9e8b.jpg": "Forest-covered hills under a bright sky",
+  "f10c2bc14ecb5bd02ca1.jpg": "Wide view over the wooded hills of Caras-Severin",
+  "7328ea52e22df60c75d3.jpg": "Ornamental fountain in a walled garden in Casablanca",
+  "6cecdced9de4154dfb95.jpg": "Water rushing through a forested gorge at Bigar",
+  "9044a79c48cea324ea6b.jpg": "Wooden pavilion beside a path in a forest park",
+  "9debe0ccf465ad2558b5.jpg": "Shallow stream running beneath a forest canopy",
+  "dc34f50e9a66fc7125c5.jpg": "Waterfall cascading over mossy rocks in a forest",
+  "742432f57dfa1fc5cace.jpg": "Still lake bordered by wooded hills near Dognecea",
+  "84698eef16af8544f0a3.jpg": "Lake and green shoreline near Dognecea",
+  "d20b6180417bd0fdf63c.jpg": "Sculpture outside a modern building in Dublin",
+  "4ca39342d00e462a7f4d.jpg": "Roast meal with potatoes on a serving tray",
+  "72269f8dc95560097913.jpg": "Gothic bell tower rising above Flensburg",
+  "a972d31fee899a01bd99.jpg": "Flensburg harbour lights reflected on dark water",
+  "a9870520decf8f4e7354.jpg": "Boats moored in Flensburg harbour at night",
+  "e5dd2bcd8d7414ddb2d8.jpg": "Harbour and historic waterfront buildings in Flensburg",
+  "3e9720a255faca53dd63.jpg": "White water flowing through a rocky river gorge",
+  "23aa07cc2b0ede218d08.jpg": "Stone memorial in a Glasgow park",
+  "8117e84f84a0b6e383eb.jpg": "Glasgow City Chambers illuminated at night",
+  "a42111e59ce186086603.jpg": "Colourful mural on a Glasgow building wall",
+  "474d2ba38aeccf94bd0c.jpg": "Ornate historic building in Hamburg",
+  "157a1841100bbd4cd708.jpg": "Arched entrance opening onto a courtyard on Ile Saint-Honorat",
+  "76f2aa55a57bdd835f88.jpg": "Flowering garden path on Ile Saint-Honorat",
+  "a9cb3b45a7d058b627d2.jpg": "Bell tower and palms in La Laguna",
+  "b950ec2566dcf8bf4a9e.jpg": "Stone bell tower beside a church in La Laguna",
+  "c124bbc88ac48962e0cc.jpg": "Church facade and bell tower in La Laguna",
+  "60ea0c336e5ff21a8c29.jpg": "Breakfast plate and orange juice at a Larnaca cafe",
+  "8411954916d0ddc074ca.jpg": "Tea and dessert on a Marrakech terrace",
+  "41fde63231d2a335c9df.jpg": "Plate of food served at an Oxford restaurant",
+  "e890538d72e225034d0d.jpg": "Stone facade and lawn at an Oxford college",
+  "32a4f95d5b286e10f2d8.jpg": "Park path and bare trees in Timisoara",
+  "9f5aa19561d76dfe1c9b.jpg": "Lampposts and winter trees beside a Timisoara park path",
+  "bd8f8501c403226d8931.jpg": "Open paved path through a Timisoara park",
+  "c4d84ee4aa5deafbe709.jpg": "Grilled meal with fries on a restaurant plate",
+  "e7589403cc4df8d778bb.jpg": "Historic Paris building beside the river",
+  "2917332985d4fd9cac36.jpg": "Open meadow bordered by trees in Soceni",
+  "8337b8550e1ead652225.jpg": "Grassy path crossing a broad meadow in Soceni",
+  "8b8c295cea3ed755d734.jpg": "Large trees across a quiet meadow in Soceni",
+  "b7b742708370aa59e40b.jpg": "Tree canopy rising above a grassy clearing in Soceni",
+  "40b80736baaf15b01c4c.jpg": "Bell tower and stone buildings in Split",
+  "e716d64c7fd57f827de6.jpg": "Statue of a robed figure beside a Split bell tower",
+  "bdc2d510dbba2503138a.jpg": "Stone church facade and bell tower in Supetar",
+  "0b9634bc167c8be61385.jpg": "Fountain in a paved square in Szeged",
+  "1193d645c88ecb4b465e.jpg": "Green park with benches and flowering trees in Szeged",
+  "acda1bd9819b69bb516a.jpg": "Paved square and historic civic buildings in Szeged",
+  "42a5432b72be365aa2ad.jpg": "Church bell tower beside a village square in Tenerife",
+  "41981a323b3723a0cb01.jpg": "Lake edged by forest at Trei Ape",
+  "a1ab30845cffd98c2199.jpg": "Shoreline and wooded hills around Trei Ape lake",
+  "ba3c648b3257e8bfdd48.jpg": "Forest reflected in the water at Trei Ape",
+  "be648f0d58c4b2b0e3c1.jpg": "Wide view across Trei Ape lake to wooded hills",
+  "ee27f5b1da9606802e9a.jpg": "Decorative stone entrance in Tunis",
+  "c626ddeca475773d8941.jpg": "Lake and wooded shoreline near Valiug",
+  "8692cf58cbd6fb99cebc.jpg": "Classical garden pavilion among palm trees in Valletta",
+};
+
+const approvedPhotos: Record<string, { src: string; alt: string; caption: string; kind: "founder" | "approved" }> = {
+  "carbunari-sopotu-nou": { src: "/images/journey/cinematic/carbunari-wide.webp", alt: "Forest, hills and river landscape in southwest Romania", caption: "Cărbunari–Șopotu Nou · 2014", kind: "approved" },
+  szeged: { src: "/images/journey/editorial/szeged-garden-2013-scenery.webp", alt: "Flower garden in Szeged", caption: "Szeged · 2013", kind: "approved" },
+  paris: { src: "/images/journey/cinematic/paris-wide.webp", alt: "Paris fountain and surrounding architecture", caption: "Paris · 2018", kind: "approved" },
+  amsterdam: { src: "/images/journey/editorial/amsterdam-pond-2018-scenery.webp", alt: "Still pond and leafy park in Amsterdam", caption: "Amsterdam · 2018", kind: "approved" },
+  marrakech: { src: "/images/journey/cinematic/morocco-courtyard-wide.webp", alt: "Moroccan courtyard framed by traditional architecture", caption: "Marrakech · 2023", kind: "approved" },
+  giza: { src: "/images/journey/cinematic/giza-wide.webp", alt: "The pyramids rising above the desert at Giza", caption: "Giza · 2024", kind: "approved" },
+  valletta: { src: "/images/journey/editorial/valletta-2024-scenery.webp", alt: "Garden pavilion and fountain in Valletta", caption: "Valletta · 2024", kind: "approved" },
+  flensburg: { src: "/images/journey/cinematic/flensburg-night-wide.webp", alt: "Flensburg harbour at night with lights reflected on the water", caption: "Flensburg · 2025", kind: "approved" },
+  "la-laguna": { src: "/images/journey/editorial/tenerife-church-square-2026.webp", alt: "Historic church tower above a town square in La Laguna", caption: "San Cristóbal de La Laguna · 2026", kind: "approved" },
+  "london-walk": { src: "/images/journey/london-walk-2016.webp", alt: "Florin walking between London buildings with the Shard ahead", caption: "London · 2016", kind: "founder" },
+  "london-earth": { src: "/images/journey/london-earth-2020.webp", alt: "Florin beside the Earth installation at the Old Royal Naval College in Greenwich", caption: "Greenwich, London · 2020", kind: "founder" },
+};
+const approvedGalleryExtras: Record<string, { src: string; alt: string; caption: string; kind: "approved" }[]> = {
+  flensburg: [{ src: "/images/journey/flensburg-night-2025.webp", alt: "Night view of Flensburg with the waterfront and city lights", caption: "Flensburg · 2025", kind: "approved" }],
+};
+
+const image = (src: string) => (imageVariants as any)[src] || { src };
+const years = Array.from({ length: 21 }, (_, index) => String(2006 + index));
+const extraPath = import.meta.env.DEV ? process.env.VNM_PRIVATE_EXTRA_CHAPTERS : undefined;
+const extraChapters: any = extraPath ? JSON.parse(readFileSync(extraPath, "utf8")) : null;
+const mappedPlaces = ([...atlasData.destinations, ...(extraChapters?.destinations || [])] as any[]).flatMap((destination) =>
+  (destination.years || []).map((year: string) => ({
+    ...destination,
+    year,
+    country: countryName(destination.countryCode),
+    story: storyFor(destination, year),
+    anchor: `atlas-story-${destination.id}-${year}`,
+    media: privateMedia[`${destination.id}|${year}`] || { photos: [], videos: [] },
+    photo: destination.id === "london" && year === "2016" ? approvedPhotos["london-walk"]
+      : destination.id === "london" && year === "2020" ? approvedPhotos["london-earth"]
+      : approvedPhotos[destination.id] || null,
+  })),
+);
+const yearViews = years.map((year) => {
+  const places = mappedPlaces.filter((place) => place.year === year);
+  const countries = [...new Set(places.map((place) => place.country))].sort((a, b) => a.localeCompare(b));
+  const groups = countries.map((country) => ({ country, places: places.filter((place) => place.country === country).sort((a, b) => a.name.localeCompare(b.name)) }));
+  const score = (group: any) => group.places.reduce((total: number, place: any) => total
+    + (place.photo || place.media.photos.length || place.media.videos.length ? 4 : 0)
+    + (place.story?.firstPerson || place.story?.narrative ? 2 : 0)
+    + Math.min(3, place.story?.sections?.length || 0), 0);
+  const defaultCountry = year === "2023" && groups.some((group) => group.country === "Portugal")
+    ? "Portugal"
+    : [...groups].sort((a, b) => score(b) - score(a) || a.country.localeCompare(b.country))[0]?.country;
+  return { year, places, groups, countries, defaultCountry };
+});
+const currentYear = "2023";
+const finalePhoto = mediaUrl("a-a972d31fee899a01bd99.jpg");
+const heroPhoto = mediaUrl("p-1418.jpg");
+const finaleStrip = ["p-1819.jpg", "p-1585.jpg", "p-1418.jpg", "p-406.jpg", "p-2060.jpg", "p-372.jpg", "p-1379.jpg", "p-2291.jpg"].map((file) => mediaUrl(file)).filter(Boolean);
+let featureCount = 0;
+const openingPortrait = approvedPhotos["london-earth"];
+const clips = [
+  { name: "edinburgh-06", title: "Edinburgh", cap: "Still water beneath bare winter branches" },
+  { name: "edinburgh-10", title: "Edinburgh", cap: "A garden stream moving over stone" },
+  { name: "richmond-pond", title: "Richmond Park", cap: "Richmond Park · 2020" },
+  { name: "richmond-grassland", title: "Richmond Park", cap: "Richmond Park · 2020" },
+  { name: "morocco-minaret", title: "Morocco", cap: "A minaret against the sky" },
+  { name: "morocco-garden", title: "Morocco", cap: "Palms and shade in a garden" },
+  { name: "istanbul-16", title: "Istanbul", cap: "A waterfront and crossing over the water" },
+  { name: "dubai-23", title: "Dubai", cap: "Burj Khalifa above reflecting water" },
+];
+
+// With Florin's private media present, "A journey in motion" shows his own films.
+const featuredFilms = [
+  ["porto|2023", "v-913.mp4", "Porto"], ["almada|2023", "v-915.mp4", "Almada"], ["giza|2024", "v-838.mp4", "Giza"],
+  ["kravice|2025", "v-1116.mp4", "Kravice Waterfalls"], ["edinburgh|2019", "v-1404.mp4", "Edinburgh"], ["bled|2022", "v-962.mp4", "Bled"],
+  ["mostar|2025", "v-1126.mp4", "Mostar"], ["venice|2025", "v-1169.mp4", "Venice"],
+].flatMap(([key, file, title]) => {
+  const film = privateMedia[key]?.videos.find((item) => item.file === file);
+  return film ? [{ title, cap: `${film.alt} · ${key.split("|")[1]}`, src: mediaUrl(film.file), poster: mediaUrl(film.poster) }] : [];
+});
+---
+
+<div class="journey-documentary" data-journey-documentary>
+  <header class="journey-intro" style={heroPhoto ? `--hero-photo:url(${heroPhoto})` : undefined}>
+    <div class="intro-inner">
+      <div>
+        <p class="eyebrow">Visio Nova Mundi presents</p>
+        <h1>The World <em>Through My Eyes</em></h1>
+        <p class="intro-sub">Beyond Borders <span aria-hidden="true">—</span> The Journey Behind the Vision</p>
+      </div>
+      <p class="intro-thought">Travel opened my eyes.<br />Education expanded my horizons.<br />Compassion gave my dreams a purpose.</p>
+    </div>
+  </header>
+
+  <nav class="act-rail" aria-label="Journey acts"><a href="#journey-prologue" data-act-link="journey-prologue"><span>I</span><em>Prologue</em></a><a href="#journey-act-2" data-act-link="journey-act-2"><span>II</span><em>Travel</em></a><a href="#journey-act-3" data-act-link="journey-act-3"><span>III</span><em>Motion</em></a><a href="#journey-act-4" data-act-link="journey-act-4"><span>IV</span><em>Education</em></a><a href="#journey-act-5" data-act-link="journey-act-5"><span>V</span><em>Compassion</em></a><a href="#journey-act-6" data-act-link="journey-act-6"><span>VI</span><em>Onward</em></a></nav>
+  <div class="journey-progress" aria-hidden="true"><i></i></div>
+  <div class="journey-documentary__content">
+    <section class="journey-prologue" id="journey-prologue" aria-labelledby="journey-prologue-title">
+      <div class="prologue-inner" data-reveal>
+        <p class="act-label">Prologue <span aria-hidden="true">·</span> The dream</p>
+        <h2 id="journey-prologue-title">A curious mind, looking outward</h2>
+        <p class="prologue-quote">My journey began in modest circumstances, where opportunity was limited but imagination was not.</p>
+        <p class="prologue-text">I kept a quiet dream of discovering the world and one day helping others. Work and education widened the horizon. Travel gave that curiosity somewhere to go.</p>
+        <a class="prologue-begin" href="#journey-range-title">Begin the journey <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <div class="act-bridge" style="--top:#123a63;--bottom:#f8fafc"><span class="bridge-num" aria-hidden="true">II</span><p data-reveal>Wherever the road led, the same dream travelled with me: that one day I would be able to help people.</p></div>
+
+    <section class="journey-explorer" id="journey-act-2" aria-labelledby="journey-range-title">
+      <div class="range-heading">
+        <div><p class="eyebrow">Act II · Travel opened my eyes</p><h2 id="journey-range-title">2006 <span>—</span> 2026</h2></div>
+        <p>One year at a time. Countries first, then the cities and places within.</p>
+      </div>
+
+      <nav class="year-navigation year-navigation--desktop" aria-label="Choose a year">
+        {years.map((year) => <button type="button" data-year-choice={year} aria-pressed={year === currentYear ? "true" : "false"}>{year}</button>)}
+      </nav>
+      <div class="year-navigation year-navigation--mobile" aria-label="Choose a year">
+        <button type="button" data-year-step="previous" aria-label="Previous year">‹</button>
+        <output data-current-year>{currentYear}</output>
+        <button type="button" data-year-step="next" aria-label="Next year">›</button>
+        <details class="all-years"><summary>All years</summary><div class="year-grid">
+          {years.map((year) => <button type="button" data-year-choice={year} aria-pressed={year === currentYear ? "true" : "false"}>{year}</button>)}
+        </div></details>
+      </div>
+
+      <div class="year-panels" aria-live="polite">
+          {yearViews.map(({ year, places, groups, countries, defaultCountry }) => (
+          <section class="year-panel" data-year-panel={year} aria-labelledby={`year-title-${year}`} hidden={year !== currentYear}>
+            <div class="year-summary">
+              <div><p class="eyebrow">A year in the journey</p><h2 id={`year-title-${year}`} tabindex="-1">{year}</h2></div>
+              {places.length
+                ? <p>{countries.length} {countries.length === 1 ? "country" : "countries"} <span aria-hidden="true">·</span> {places.length} {places.length === 1 ? "place" : "places"}</p>
+                : <p class="open-year">An open chapter, ready for more memories.</p>}
+            </div>
+            {places.length ? <>
+              <nav class="country-tabs" role="tablist" aria-label={`${year} countries`}>
+                {groups.map((group) => <button type="button" role="tab" data-country-tab={fold(group.country)} data-default={group.country === defaultCountry ? "true" : "false"} aria-selected={group.country === defaultCountry ? "true" : "false"} aria-controls={`country-${year}-${fold(group.country).replace(/ /g, "-")}`}>{group.country}<span>{group.places.length}</span></button>)}
+              </nav>
+              <div class="country-panels">
+                {groups.map((group) => (
+                  <section class="country-panel" id={`country-${year}-${fold(group.country).replace(/ /g, "-")}`} data-country-panel={fold(group.country)} role="tabpanel" aria-label={`${group.country} · ${year}`} hidden={group.country !== defaultCountry}>
+                    <header class="country-heading"><div><p class="eyebrow">{year} · destination chapters</p><h3>{group.country}</h3></div><p>{group.places.length} {group.places.length === 1 ? "place" : "places"}</p></header>
+                    <div class="destination-grid">
+                      {group.places.map((place, placeIndex) => {
+                        const story = place.story;
+                        const sections = story?.sections || [];
+                        const description = story?.intro || "";
+                        const own = place.media;
+                        const label = `${place.name} · ${year}`;
+                        const photos = own.photos.map((item: any) => ({
+                          src: mediaUrl(item.file),
+                          alt: photoAltByFile[item.file.replace(/^a-/, "")] || item.alt || place.name,
+                          still: Boolean(item.filmStill),
+                        }));
+                        const films = own.videos.map((item: any) => ({ src: mediaUrl(item.file), poster: mediaUrl(item.poster), alt: item.alt || place.name }));
+                        const committed = place.photo ? { ...place.photo, ...(() => { const variant = image(place.photo.src); return { src: variant.src || place.photo.src, srcset: variant.variants?.map((v: any) => `${v.src} ${v.width}w`).join(", ") }; })() } : null;
+                        // Lost 2006–2009 albums: credited supporting photographs stand in until Florin's own are recovered.
+                        const support = photos.length || films.length ? [] : (own.support || []).map((item: any) => ({ src: mediaUrl(item.file), alt: item.alt, credit: `Photo: ${item.creator} · ${item.license}`, sourceUrl: item.sourceUrl, licenseUrl: item.licenseUrl, license: item.license }));
+                        const hero = photos[0] ? { type: "photo", ...photos[0] } : films[0] ? { type: "film", ...films[0] } : committed ? { type: "photo", ...committed } : support[0] ? { type: "support", ...support[0] } : null;
+                        const morePhotos = hero?.type === "photo" && photos[0] ? photos.slice(1) : photos;
+                        const moreSupport = hero?.type === "support" ? support.slice(1) : [];
+                        const moreFilms = hero?.type === "film" ? films.slice(1) : films;
+                        const originalCount = photos.filter((item: any) => !item.still).length;
+                        const lead = placeIndex === 0 && ((hero?.type === "photo" && (hero.still ? group.places.length >= 3 : originalCount < 2)) || (hero?.type === "support" && group.places.length >= 3));
+                        const feature = (hero?.type === "photo" && !hero.still && originalCount >= 2) || lead;
+                        const flip = feature && featureCount++ % 2 === 1;
+                        const counts = [photos.length && `${photos.length} ${photos.length === 1 ? "photograph" : "photographs"}`, films.length && `${films.length} ${films.length === 1 ? "film" : "films"}`].filter(Boolean).join(" · ");
+                        return (
+                          <article class:list={["destination-card", !hero && "destination-card--written", feature && "destination-card--feature", lead && "destination-card--lead", flip && "is-flip"]} id={place.anchor} data-destination-card>
+                            {hero?.type === "photo" ? <figure class="destination-photo">
+                              <button type="button" class="photo-open" data-lightbox-src={hero.src} data-lightbox-alt={hero.alt} data-lightbox-caption={hero.alt} data-lightbox-credit={hero.still ? `A frame from my film · ${label}` : `Florin · ${label}`} aria-label={`View photograph: ${hero.alt}`}>
+                                <img class="backdrop" src={hero.src} alt="" aria-hidden="true" loading="lazy" decoding="async" /><img src={hero.src} srcset={hero.srcset} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 32vw" alt={hero.alt} loading="lazy" decoding="async" />
+                              </button>
+                              {counts && <span class="media-count">{counts}</span>}
+                              <figcaption><span>{hero.still ? "A frame from my film" : "From my travels"}</span><small>{hero.alt}</small></figcaption>
+                            </figure>
+                            : hero?.type === "film" ? <figure class="destination-photo destination-photo--film">
+                              <button type="button" class="film-play" data-film-src={hero.src} data-film-alt={hero.alt} aria-label={`Play film: ${hero.alt}`}><img class="backdrop" src={hero.poster} alt="" aria-hidden="true" loading="lazy" decoding="async" /><img src={hero.poster} alt={hero.alt} loading="lazy" decoding="async" /><span class="play-icon" aria-hidden="true"></span></button>
+                              {counts && <span class="media-count">{counts}</span>}
+                              <figcaption><span>Filmed on my travels</span><small>{hero.alt}</small></figcaption>
+                            </figure>
+                            : hero?.type === "support" ? <figure class="destination-photo">
+                              <button type="button" class="photo-open" data-lightbox-src={hero.src} data-lightbox-alt={hero.alt} data-lightbox-caption={hero.alt} data-lightbox-credit={hero.credit} data-lightbox-source={hero.sourceUrl} data-lightbox-license={hero.license} data-lightbox-license-url={hero.licenseUrl} aria-label={`View photograph: ${hero.alt}`}>
+                                <img class="backdrop" src={hero.src} alt="" aria-hidden="true" loading="lazy" decoding="async" /><img src={hero.src} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 32vw" alt={hero.alt} loading="lazy" decoding="async" />
+                              </button>
+                              <figcaption><span>{hero.alt}</span><small class="photo-credit">{hero.credit}</small></figcaption>
+                            </figure>
+                            : <div class="destination-photo destination-photo--quiet" aria-hidden="true"><span>{place.country} · {year}</span><b>{place.name}</b></div>}
+                            <div class="destination-copy">
+                              <div class="card-meta"><time datetime={year}>{year}</time><span>{place.country}</span></div>
+                              <h4>{place.name}</h4>
+                              {description && <p class="destination-description">{description}</p>}
+                              <details class="story-details">
+                                <summary>Explore the story <span aria-hidden="true">＋</span></summary>
+                                <div class="story-content">
+                                  {story?.note && <p>{story.note}</p>}
+                                  {story?.link && <p><a class="source-link" href={story.link}>Read the main {place.name} story</a></p>}
+                                  {sections.map((section) => <section><h5>{section.heading}</h5><p>{section.text}</p></section>)}
+                                  {moreSupport.length > 0 && <div class="photo-gallery" aria-label={`${place.name} photographs`}>
+                                    <h5>{place.name}</h5>
+                                    {moreSupport.map((item: any) => <figure><button type="button" class="photo-open" data-lightbox-src={item.src} data-lightbox-alt={item.alt} data-lightbox-caption={item.alt} data-lightbox-credit={item.credit} data-lightbox-source={item.sourceUrl} data-lightbox-license={item.license} data-lightbox-license-url={item.licenseUrl} aria-label={`View photograph: ${item.alt}`}><img src={item.src} sizes="(max-width: 680px) 50vw, 24vw" alt={item.alt} loading="lazy" decoding="async" /></button><figcaption><span>{item.alt}</span><small class="photo-credit">{item.credit}</small></figcaption></figure>)}
+                                  </div>}
+                                  {(morePhotos.length > 0 || moreFilms.length > 0) && <div class="photo-gallery" aria-label={`${place.name} photographs and films`}>
+                                    <h5>Through my lens</h5>
+                                    {moreFilms.map((film: any) => <figure class="gallery-film"><button type="button" class="film-play" data-film-src={film.src} data-film-alt={film.alt} aria-label={`Play film: ${film.alt}`}><img src={film.poster} alt={film.alt} loading="lazy" decoding="async" /><span class="play-icon" aria-hidden="true"></span></button><figcaption><span>{film.alt}</span><small>Film</small></figcaption></figure>)}
+                                    {morePhotos.map((item: any) => <figure><button type="button" class="photo-open" data-lightbox-src={item.src} data-lightbox-alt={item.alt} data-lightbox-caption={item.alt} data-lightbox-credit={`Florin · ${label}`} aria-label={`View photograph: ${item.alt}`}><img src={item.src} sizes="(max-width: 680px) 50vw, 24vw" alt={item.alt} loading="lazy" decoding="async" /></button><figcaption><span>{item.alt}</span></figcaption></figure>)}
+                                  </div>}
+                                </div>
+                              </details>
+                            </div>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  </section>
+                ))}
+              </div>
+            </> : <p class="year-open-note">The story keeps its place in the timeline. Its next destination can be added when it is ready.</p>}
+          </section>
+        ))}
+      </div>
+
+      <details class="atlas-disclosure" id="journey-atlas-disclosure">
+        <summary><span><small>Explore the geography</small><strong>Open the interactive atlas</strong></span><span class="atlas-chevron" aria-hidden="true">＋</span></summary>
+        <JourneyAtlas />
+      </details>
+    </section>
+
+    <div class="act-bridge" style="--top:#f8fafc;--bottom:#0b1f3a"><span class="bridge-num" aria-hidden="true">III</span><p data-reveal>Between the places there was movement: water, light, streets, and the quiet in-between moments.</p></div>
+
+    <section class="motion-section" id="journey-act-3" aria-labelledby="motion-title">
+      <div class="motion-heading"><p class="eyebrow">Act III · Moments in motion</p><h2 id="motion-title">A journey in motion</h2><p>{featuredFilms.length ? "Moments I filmed along the way." : "Quiet water, gardens, architecture and city reflections."}</p></div>
+      <div class="motion-grid">
+        {featuredFilms.length ? featuredFilms.map((film) => <figure class="motion-card"><video muted loop playsinline controls preload="none" poster={film.poster} aria-label={`${film.title}: ${film.cap}`}><source src={film.src} type="video/mp4" /></video><figcaption><strong>{film.title}</strong><span>{film.cap}</span></figcaption></figure>) : clips.map((clip) => <figure class="motion-card" data-clip-frame><video data-clip muted loop playsinline controls preload="none" poster={`/images/journey/cinematic/${clip.name}-poster.webp`} aria-label={`${clip.title}: ${clip.cap}. Silent clip.`}><source src={`/media/journey/cinematic/${clip.name}.webm`} data-src={`/media/journey/cinematic/${clip.name}.webm`} type="video/webm" /><source src={`/media/journey/cinematic/${clip.name}.mp4`} data-src={`/media/journey/cinematic/${clip.name}.mp4`} type="video/mp4" /></video><p class="clip-status" data-clip-status role="status" aria-live="polite" hidden>This clip could not be played. Its still image remains available.</p><button class="clip-retry" data-clip-retry type="button" hidden>Retry this clip</button><figcaption><strong>{clip.title}</strong><span>{clip.cap}</span></figcaption></figure>)}
+      </div>
+    </section>
+
+    <div class="act-bridge" style="--top:#0b1f3a;--bottom:#f3f7fb"><span class="bridge-num" aria-hidden="true">IV</span><p data-reveal>The more I saw, the more I wanted to understand.</p></div>
+
+    <section class="journey-vision" id="journey-act-4" aria-labelledby="journey-vision-title">
+      <div class="vision-inner" data-reveal>
+        <p class="act-label">Act IV <span aria-hidden="true">·</span> Education expanded my horizons</p>
+        <h2 id="journey-vision-title">Learning changes how we see the world</h2>
+        <p class="vision-lead">Travel, education and the people I meet keep widening my perspective. Each culture offers another way to understand the world; each question reminds me there is more to learn.</p>
+        <div class="vision-columns">
+          <p>I am drawn to computer science and artificial intelligence, to history and the stories of human societies, and to the possibilities that innovation may open for the future.</p>
+          <p>Life has also taught me resilience, independence, compassion and forgiveness. These are values I continue to learn from and carry into the future.</p>
+        </div>
+        <a class="vision-link" href="/about/#education-innovation">Education and innovation interests <span aria-hidden="true">↗</span></a>
+        <div class="vision-vnm" id="journey-act-5">
+          <p class="thread-line thread-line--dark" data-reveal>Through all of it, I never stopped dreaming that one day I would be able to help people. That dream is the vision behind Visio Nova Mundi.</p>
+          <p class="act-label">Act V <span aria-hidden="true">·</span> Compassion gave my dreams a purpose</p>
+          <p class="vision-mark">Visio Nova Mundi</p>
+          <p class="vision-statement">An expression of a lifelong aspiration to help others, bringing together compassion, education, technology and innovation to explore possibilities for a better future.</p>
+          <ul class="vision-projects">
+            <li><a href="/unity-house/">Unity House</a><span>Community health and wellbeing research and development.</span></li>
+            <li><a href="/admintrace/">AdminTrace</a><span>A concept in development, exploring clearer ways to follow complex administrative processes.</span></li>
+            <li><a href="/project-clandestinus/">Project Clandestinus</a><span>An independent creative and publishing venture, separately owned and operated from Visio Nova Mundi CIC.</span></li>
+          </ul>
+          <p class="vision-small">Each has its own purpose, ownership and development stage; their progress is described on their own pages.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey-close" id="journey-act-6" aria-labelledby="journey-close-title" style={finalePhoto ? `--finale-photo:url(${finalePhoto})` : undefined}>
+      {finaleStrip.length > 0 && <div class="finale-strip" aria-hidden="true"><div class="finale-track">{[...finaleStrip, ...finaleStrip].map((src) => <img src={src} alt="" loading="lazy" decoding="async" />)}</div></div>}
+      <div class="finale-inner">
+        <p class="act-label">Act VI <span aria-hidden="true">·</span> The journey continues</p>
+        <h2 id="journey-close-title">The journey continues.</h2>
+        <p class="finale-lines" data-reveal><span>Travel opened my eyes.</span> <span>Education expanded my horizons.</span> <span>Compassion gave my dreams a purpose.</span></p>
+        <div class="finale-route" data-reveal aria-hidden="true"><svg viewBox="0 0 600 90" preserveAspectRatio="none"><path pathLength="1" d="M4 78 C 120 78, 170 20, 300 38 S 480 70, 586 12" /><circle cx="586" cy="12" r="5" /></svg></div>
+        <p class="finale-beginning" data-reveal>This is not an ending. It is where the next road begins, and Visio Nova Mundi is the beginning of something greater.</p>
+        <p class="finale-brand">Visio Nova Mundi <span>A New Vision of the World</span></p>
+        <a href="/about/">Meet the founder <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <p class="image-note">{featuredFilms.length ? "The photographs and films in these chapters are my own. A few early chapters, whose albums were lost, use credited photographs by other photographers until mine are recovered." : "The photographs in these chapters come from my own travels."}</p>
+  </div>
+
+  <dialog class="photo-dialog" data-photo-dialog aria-label="Photograph viewer"><form method="dialog"><button class="dialog-close" aria-label="Close photograph">Close</button></form><figure><img data-dialog-image alt="" /><figcaption><span data-dialog-caption></span><small data-dialog-credit></small><nav class="dialog-photo-links" aria-label="Photograph attribution"><a data-dialog-source target="_blank" rel="noreferrer" hidden>Source page</a><a data-dialog-license target="_blank" rel="noreferrer" hidden>Licence</a></nav></figcaption></figure></dialog>
+</div>
+
+<script>
+  document.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-film-src]");
+    if (!button) return;
+    const video = document.createElement("video");
+    video.className = "film-playing";
+    video.controls = true; video.autoplay = true; video.playsInline = true;
+    video.src = button.dataset.filmSrc || "";
+    video.setAttribute("aria-label", `Film: ${button.dataset.filmAlt || ""}`);
+    document.querySelectorAll<HTMLVideoElement>("video.film-playing").forEach((other) => other.pause());
+    button.replaceWith(video);
+    video.focus();
+  });
+</script>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-journey-documentary]");
+  if (root) {
+    const years = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-year-choice]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-year-panel]"));
+    const mobileYear = root.querySelector<HTMLOutputElement>("[data-current-year]");
+    const setCountry = (panel: HTMLElement, countryId?: string) => {
+      const tabs = Array.from(panel.querySelectorAll<HTMLButtonElement>("[data-country-tab]"));
+      const selected = tabs.find((tab) => tab.dataset.countryTab === countryId) || tabs.find((tab) => tab.dataset.default === "true") || tabs[0];
+      for (const tab of tabs) {
+        const active = tab === selected;
+        tab.setAttribute("aria-selected", String(active));
+        const group = panel.querySelector<HTMLElement>(`[data-country-panel="${tab.dataset.countryTab}"]`);
+        if (group) group.hidden = !active;
+      }
+    };
+    const setYear = (year: string, countryId?: string, updateUrl = true) => {
+      const panel = panels.find((item) => item.dataset.yearPanel === year) || panels[0];
+      if (!panel) return;
+      for (const button of years) button.setAttribute("aria-pressed", String(button.dataset.yearChoice === panel.dataset.yearPanel));
+      for (const item of panels) item.hidden = item !== panel;
+      if (mobileYear) mobileYear.value = panel.dataset.yearPanel || "";
+      setCountry(panel, countryId);
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("year", panel.dataset.yearPanel || "2023");
+        const selectedCountry = panel.querySelector<HTMLButtonElement>('[data-country-tab][aria-selected="true"]')?.dataset.countryTab;
+        if (selectedCountry) url.searchParams.set("country", selectedCountry); else url.searchParams.delete("country");
+        url.searchParams.delete("city");
+        history.replaceState({}, "", url);
+      }
+      document.dispatchEvent(new CustomEvent("vnm:year-selected", { detail: { year: panel.dataset.yearPanel || "2023" } }));
+    };
+    years.forEach((button) => button.addEventListener("click", () => {
+      setYear(button.dataset.yearChoice || "2023");
+      root.querySelector<HTMLElement>(".year-summary h2")?.focus({ preventScroll: true });
+    }));
+    root.querySelectorAll<HTMLButtonElement>("[data-country-tab]").forEach((tab) => tab.addEventListener("click", () => {
+      const panel = tab.closest<HTMLElement>("[data-year-panel]");
+      if (!panel) return;
+      setCountry(panel, tab.dataset.countryTab);
+      const year = panel.dataset.yearPanel || "2023";
+      const url = new URL(window.location.href); url.searchParams.set("year", year); url.searchParams.set("country", tab.dataset.countryTab || ""); url.searchParams.delete("city"); history.replaceState({}, "", url);
+      tab.focus();
+    }));
+    root.querySelectorAll<HTMLElement>("[role='tablist']").forEach((tablist) => tablist.addEventListener("keydown", (event) => {
+      if (!(event instanceof KeyboardEvent) || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>("[role='tab']"));
+      if (!tabs.length) return;
+      const current = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      const index = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (current + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+      event.preventDefault();
+      tabs[index].click();
+      tabs[index].focus();
+    }));
+    root.querySelectorAll<HTMLButtonElement>("[data-year-step]").forEach((step) => step.addEventListener("click", () => {
+      const current = Number(mobileYear?.value || "2023");
+      const next = Math.max(2006, Math.min(2026, current + (step.dataset.yearStep === "next" ? 1 : -1)));
+      setYear(String(next));
+    }));
+    const params = new URLSearchParams(window.location.search);
+    setYear(params.get("year") || "2023", params.get("country") || undefined, false);
+    const openDestination = (destinationId: string, year: string, scroll = false) => {
+      const card = root.querySelector<HTMLElement>(`#atlas-story-${CSS.escape(destinationId)}-${year}`);
+      if (!card) return;
+      const country = card.closest<HTMLElement>("[data-country-panel]")?.dataset.countryPanel;
+      setYear(year, country);
+      const story = card.querySelector<HTMLDetailsElement>(".story-details");
+      if (story) story.open = true;
+      if (scroll) requestAnimationFrame(() => card.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "center" }));
+    };
+    const requestedCity = params.get("city");
+    const requestedYear = params.get("year") || "2023";
+    if (requestedCity) openDestination(requestedCity, requestedYear);
+    root.querySelectorAll<HTMLAnchorElement>("a[href^='#atlas-story-']").forEach((link) => link.addEventListener("click", (event) => {
+      const match = link.getAttribute("href")?.match(/^#atlas-story-(.+)-(20\d{2})$/);
+      if (!match) return;
+      const [, destinationId, year] = match;
+      if (!root.querySelector(`#atlas-story-${CSS.escape(destinationId)}-${year}`)) return;
+      event.preventDefault();
+      openDestination(destinationId, year, true);
+      history.replaceState({}, "", `?year=${year}&city=${encodeURIComponent(destinationId)}`);
+    }));
+    const atlasDetails = root.querySelector<HTMLDetailsElement>("#journey-atlas-disclosure");
+    atlasDetails?.addEventListener("toggle", () => {
+      if (atlasDetails.open) document.dispatchEvent(new CustomEvent("vnm:year-selected", { detail: { year: mobileYear?.value || "2023" } }));
+    });
+    document.addEventListener("vnm:atlas-year-selected", ((event: CustomEvent<{ year: string }>) => setYear(event.detail.year)) as EventListener);
+    const dialog = root.querySelector<HTMLDialogElement>("[data-photo-dialog]");
+    const dialogImage = dialog?.querySelector<HTMLImageElement>("[data-dialog-image]");
+    const dialogCaption = dialog?.querySelector<HTMLElement>("[data-dialog-caption]");
+    const dialogCredit = dialog?.querySelector<HTMLElement>("[data-dialog-credit]");
+    const dialogSource = dialog?.querySelector<HTMLAnchorElement>("[data-dialog-source]");
+    const dialogLicense = dialog?.querySelector<HTMLAnchorElement>("[data-dialog-license]");
+    root.querySelectorAll<HTMLButtonElement>("[data-lightbox-src]").forEach((button) => button.addEventListener("click", () => {
+      if (!dialog || !dialogImage) return;
+      dialogImage.src = button.dataset.lightboxSrc || "";
+      dialogImage.alt = button.dataset.lightboxAlt || "";
+      if (dialogCaption) dialogCaption.textContent = button.dataset.lightboxCaption || "";
+      if (dialogCredit) dialogCredit.textContent = button.dataset.lightboxCredit || "";
+      const sourceUrl = button.dataset.lightboxSource || "";
+      if (dialogSource) { const validSource = /^https:\/\//i.test(sourceUrl); dialogSource.href = validSource ? sourceUrl : "#"; dialogSource.hidden = !validSource; }
+      const licenseUrl = button.dataset.lightboxLicenseUrl || "";
+      if (dialogLicense) { const validLicense = /^https:\/\//i.test(licenseUrl); dialogLicense.href = validLicense ? licenseUrl : "#"; dialogLicense.textContent = button.dataset.lightboxLicense || "Licence"; dialogLicense.hidden = !validLicense; }
+      dialog.showModal();
+    }));
+    dialog?.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+    root.querySelectorAll<HTMLVideoElement>("video[data-clip]").forEach((video) => {
+      const frame = video.closest<HTMLElement>("[data-clip-frame]");
+      const status = frame?.querySelector<HTMLElement>("[data-clip-status]");
+      const retry = frame?.querySelector<HTMLButtonElement>("[data-clip-retry]");
+      video.addEventListener("loadeddata", () => {
+        video.dataset.loaded = "true";
+        if (status) status.hidden = true;
+        if (retry) retry.hidden = true;
+      });
+      video.addEventListener("error", () => {
+        video.dataset.loaded = "false";
+        if (status) { status.textContent = "This clip did not load. You can retry it."; status.hidden = false; }
+        if (retry) retry.hidden = false;
+      });
+      retry?.addEventListener("click", async () => {
+        const timestamp = Date.now();
+        for (const source of Array.from(video.querySelectorAll<HTMLSourceElement>("source[data-src]"))) {
+          const base = source.dataset.src || "";
+          source.src = `${base}${base.includes("?") ? "&" : "?"}retry=${timestamp}`;
+        }
+        if (status) { status.textContent = "Retrying this clip…"; status.hidden = false; }
+        retry.hidden = true;
+        video.dataset.loaded = "false";
+        video.load();
+        try { await video.play(); } catch { /* Native controls remain available after a successful reload. */ }
+      });
+    });
+  }
+</script>
+
+<style>
+  .journey-documentary{--j-ink:#112b38;--j-muted:#3e5563;--j-blue:#1d4ed8;--j-primary:#2563eb;--j-mist:#e3eef0;--j-line:#c9d8dd;--j-bg:#f8fafc;--j-serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--j-sans:"Atkinson Hyperlegible Next",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--j-ink);background:var(--j-bg);font-family:var(--j-sans);overflow-wrap:anywhere}
+  .journey-documentary *{box-sizing:border-box}
+  .journey-documentary button,.journey-documentary summary,.journey-documentary a{font:inherit}
+  .journey-intro{background:#112b38;color:#fff;padding:2rem clamp(1.25rem,5vw,5rem)}
+  .intro-inner{max-width:1320px;min-height:170px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:2rem}
+  .eyebrow{margin:0 0 .75rem;color:#1d4ed8;font-size:.74rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+  .journey-intro .eyebrow{color:#a9cbe6}
+  .journey-intro h1{margin:0;color:#fff;font:400 clamp(2.5rem,5vw,4rem)/1 var(--j-serif);letter-spacing:-.035em}
+  .journey-intro h1 em{color:#c8e2ff;font-weight:400}
+  .intro-thought{margin:0;color:#eff6ff;font-size:1rem;line-height:1.7}
+  .journey-explorer{max-width:1320px;margin:auto;padding:2.4rem clamp(1rem,4vw,3.25rem) 3.8rem}
+  .range-heading{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:1rem}
+  .range-heading h2{margin:0;font:400 clamp(1.6rem,3.2vw,2.25rem)/1.1 var(--j-serif)}
+  .range-heading h2 span{color:var(--j-blue)}
+  .range-heading>p{max-width:410px;margin:0;color:var(--j-muted);line-height:1.55}
+  .year-navigation--desktop{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:.4rem;margin:0 0 1.45rem}
+  .year-navigation button{min-height:46px;border:1px solid var(--j-line);border-radius:10px;background:#fff;color:var(--j-ink);font-size:.9rem;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+  .year-navigation button:hover{border-color:var(--j-primary);transform:translateY(-1px)}
+  .year-navigation button:focus-visible,.country-tabs button:focus-visible,.story-details summary:focus-visible,.photo-open:focus-visible,.atlas-disclosure summary:focus-visible,.journey-close a:focus-visible{outline:3px solid var(--j-primary);outline-offset:3px}
+  .year-navigation button[aria-pressed="true"]{background:#1d4ed8;border-color:#1d4ed8;color:white;font-weight:700}
+  .year-navigation--mobile{display:none}
+  .year-panel[hidden],.country-panel[hidden]{display:none!important}
+  .year-summary{display:flex;align-items:end;justify-content:space-between;gap:1rem;padding:1.25rem 0 1rem;border-top:1px solid var(--j-line)}
+  .year-summary .eyebrow{margin-bottom:.3rem}
+  .year-summary h2{margin:0;font:400 clamp(2rem,4vw,3rem)/1 var(--j-serif)}
+  .year-summary>p{margin:0;color:var(--j-muted);font-size:.95rem}
+  .open-year{font-family:var(--j-serif);font-size:1.18rem!important}
+  .country-tabs{display:flex;gap:.55rem;overflow-x:auto;padding:.4rem .2rem .65rem;margin:0 0 1rem;border-bottom:1px solid var(--j-line);scrollbar-width:thin}
+  .country-tabs button{flex:none;min-height:46px;padding:.6rem .85rem;border:1px solid var(--j-line);border-radius:999px;background:#fff;color:var(--j-ink);cursor:pointer;white-space:nowrap}
+  .country-tabs button[aria-selected="true"]{background:#112b38;border-color:#112b38;color:#fff}
+  .country-tabs span{display:inline-grid;place-items:center;min-width:1.45rem;height:1.45rem;margin-left:.5rem;padding:0 .25rem;border-radius:50%;background:#e3eef0;color:#112b38;font-size:.75rem;font-weight:700}
+  .country-heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin:1.2rem 0 .9rem}
+  .country-heading .eyebrow{margin-bottom:.25rem}
+  .country-heading h3{margin:0;font:400 clamp(1.8rem,3.5vw,2.5rem)/1.1 var(--j-serif)}
+  .country-heading>p{margin:0;color:var(--j-muted)}
+  .destination-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}
+  .destination-card{min-width:0;overflow:clip;border:1px solid var(--j-line);border-radius:18px;background:#fff;box-shadow:0 10px 30px #112b3809;transition:box-shadow .25s,transform .25s}
+  .destination-card:target,.destination-card:focus-within{scroll-margin-top:1rem}
+  .destination-card:has(.story-details[open]){grid-column:1/-1;box-shadow:0 18px 48px #112b3818}
+  .destination-photo{margin:0;background:#fff}
+  .destination-photo .photo-open{display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;background:#e3eef0;cursor:zoom-in}
+  .destination-photo img{display:block;width:100%;height:100%;object-fit:cover}
+  .destination-photo figcaption{display:grid;gap:.08rem;padding:.38rem .72rem .48rem;border-top:1px solid var(--j-line);background:#fff;color:#405866;font-size:.68rem;line-height:1.35}
+  .destination-photo figcaption small{color:#405866;font-size:.66rem;overflow-wrap:anywhere}
+  .destination-photo--quiet{display:flex;flex-direction:column;justify-content:end;gap:.35rem;padding:1rem;background:#112b38;color:white}
+  .destination-photo--quiet span{color:#c8e2ff;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .destination-photo--quiet b{max-width:20ch;font:400 1.6rem/1.12 var(--j-serif)}
+  .destination-photo--editorial{padding:.52rem .78rem;border-bottom:1px solid var(--j-line);background:#f3f7f9;color:#405866}
+  .destination-photo--editorial span{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .destination-copy{padding:1rem 1rem .9rem}
+  .card-meta{display:flex;gap:.5rem;align-items:center;margin-bottom:.5rem;color:var(--j-muted);font-size:.74rem}
+  .card-meta time{padding:.27rem .55rem;border-radius:999px;background:#e3eef0;color:#112b38;font-weight:750}
+  .card-meta span{letter-spacing:.06em;text-transform:uppercase}
+  .destination-copy h4{margin:0 0 .45rem;font:500 1.45rem/1.15 var(--j-serif);overflow-wrap:break-word;hyphens:manual}
+  .destination-description{margin:0;color:#243f4c;font-size:.93rem;line-height:1.55}
+  .personal-line{margin:.65rem 0 0;padding-left:.75rem;border-left:2px solid #1d4ed8;color:#3e5563;font-size:.88rem;line-height:1.5}
+  .destination-photo{position:relative}
+  .photo-credit{color:#6a7f8b!important;font-size:.62rem!important;letter-spacing:.01em}
+  .media-count{position:absolute;top:.6rem;right:.6rem;padding:.25rem .55rem;border-radius:999px;background:#0b1f2bcc;color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.02em;backdrop-filter:blur(4px);pointer-events:none}
+  .destination-photo--film video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b1f2b}
+  .destination-photo--quiet{min-height:clamp(150px,18vw,210px);background:radial-gradient(120% 140% at 100% 0%,#1d4ed8 0%,#123a63 45%,#0b1f2b 100%)}
+  .destination-photo--quiet b{font-size:clamp(1.5rem,2.2vw,2rem)}
+  .photo-gallery .gallery-film video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b1f2b}
+  .film-play{position:relative;display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;background:#0b1f2b;cursor:pointer;overflow:hidden}
+  .film-play img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .film-play:hover img,.film-play:focus-visible img{transform:scale(1.03)}
+  .play-icon{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#ffffffe6;box-shadow:0 6px 24px #0b1f2b55}
+  .play-icon::after{content:"";position:absolute;left:23px;top:18px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #1d4ed8}
+  .photo-gallery .play-icon{width:42px;height:42px;margin:-21px 0 0 -21px}.photo-gallery .play-icon::after{left:16px;top:12px;border-width:9px 0 9px 14px}
+  .film-playing{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#0b1f2b}
+  .destination-photo .photo-open,.destination-photo .film-play{position:relative;overflow:hidden;background:#0b1f2b}
+  .destination-photo .photo-open img:not(.backdrop),.destination-photo .film-play img:not(.backdrop){position:relative;object-fit:contain}
+  .destination-photo img.backdrop{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(22px) brightness(.72) saturate(1.1)}
+  .story-details{margin-top:.8rem;border-top:1px solid var(--j-line)}
+  .story-details>summary{display:flex;min-height:46px;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem 0;color:#1d4ed8;font-size:.9rem;font-weight:700;cursor:pointer;list-style:none}
+  .story-details>summary::-webkit-details-marker{display:none}
+  .story-details[open]>summary span{transform:rotate(45deg)}
+  .story-details>summary span{font-size:1.25rem;transition:transform .2s}
+  .story-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:.4rem 0 .5rem;animation:story-in .28s ease-out both}
+  .story-content section{min-width:0}
+  .story-content h5,.photo-gallery h5{margin:0 0 .4rem;color:#112b38;font:600 1rem/1.2 var(--j-serif)}
+  .story-content p{margin:0;color:#243f4c;font-size:.9rem;line-height:1.62}
+  .source-link{align-self:end;color:#1d4ed8;font-size:.85rem;line-height:1.4}
+  .photo-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-top:.4rem}
+  .photo-gallery h5{grid-column:1/-1}
+  .photo-gallery figure{min-width:0;margin:0;border:1px solid var(--j-line);border-radius:12px;overflow:clip;background:#fff}
+  .photo-gallery .photo-open{display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;background:#e3eef0;cursor:zoom-in}
+  .photo-gallery img{width:100%;height:100%;object-fit:cover}
+  .photo-gallery figcaption{display:grid;gap:.18rem;padding:.55rem;color:#112b38;font-size:.74rem;line-height:1.35}
+  .photo-gallery figcaption small{color:#3e5563}
+  .photo-gallery figcaption a{color:#1d4ed8}
+  .year-open-note{max-width:48rem;padding:1.2rem;border-left:3px solid #1d4ed8;background:#fff;color:#3e5563;line-height:1.65}
+  .atlas-disclosure{margin-top:1.7rem;border:1px solid var(--j-line);border-radius:16px;background:#fff;overflow:clip}
+  .atlas-disclosure>summary{display:flex;min-height:72px;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.1rem;cursor:pointer;list-style:none}
+  .atlas-disclosure>summary::-webkit-details-marker{display:none}
+  .atlas-disclosure>summary span:first-child{display:grid;gap:.2rem}
+  .atlas-disclosure>summary small{color:#3e5563;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .atlas-disclosure>summary strong{color:#112b38;font:500 1.2rem/1.2 var(--j-serif)}
+  .atlas-chevron{display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:50%;background:#e3eef0;color:#1d4ed8;font-size:1.25rem;transition:transform .2s}
+  .atlas-disclosure[open] .atlas-chevron{transform:rotate(45deg)}
+  .atlas-disclosure :global(.journey-atlas){padding:1.5rem clamp(1rem,3vw,2.5rem);background:#112b38;overflow:clip}
+  .atlas-disclosure :global(.atlas-heading){margin-bottom:1.2rem}
+  .atlas-disclosure :global(.atlas-heading h2){font-size:clamp(2rem,4vw,3.5rem)}
+  .motion-section{padding:3.2rem clamp(1rem,4vw,3.25rem);background:#e3eef0}
+  .motion-heading{max-width:1320px;margin:0 auto 1.1rem}
+  .motion-heading h2{margin:0;font:400 clamp(2rem,4vw,3rem)/1.08 var(--j-serif)}
+  .motion-heading>p:last-child{margin:.5rem 0 0;color:#3e5563}
+  .motion-grid{max-width:1320px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+  .motion-card{min-width:0;margin:0;overflow:clip;border:1px solid #c9d8dd;border-radius:14px;background:#fff}
+  .motion-card video{display:block;width:100%;aspect-ratio:16/10;background:#112b38;object-fit:cover}
+  .clip-status{margin:0;padding:.5rem .7rem;color:#112b38;font-size:.82rem;line-height:1.45}
+  .clip-retry{min-height:44px;margin:.2rem .65rem;padding:.45rem .7rem;border:1px solid #1d4ed8;border-radius:8px;background:#fff;color:#1d4ed8;font-weight:700;cursor:pointer}
+  .clip-retry[hidden],.clip-status[hidden]{display:none}
+  .motion-card figcaption{display:grid;gap:.2rem;padding:.65rem .75rem;color:#112b38;font-size:.82rem}
+  .motion-card figcaption span{color:#3e5563;line-height:1.4}
+  .journey-close{padding:4rem 1.2rem;text-align:center;background:#112b38;color:#fff}
+  .journey-close .eyebrow{color:#a9cbe6}
+  .journey-close h2{margin:.2rem auto .7rem;font:400 clamp(2.4rem,5vw,4rem)/1.05 var(--j-serif)}
+  .journey-close>p:not(.eyebrow){max-width:48rem;margin:0 auto 1.25rem;color:#eaf3fb;line-height:1.65}
+  .journey-close a{display:inline-flex;min-height:46px;align-items:center;gap:.5rem;padding:.65rem 1rem;border:1px solid #a9cbe6;border-radius:999px;color:#fff;text-decoration:none}
+  .image-note{max-width:1320px;margin:0 auto;padding:1rem clamp(1rem,4vw,3.25rem) 1.5rem;color:#3e5563;font-size:.78rem;line-height:1.5}
+  .photo-dialog{width:min(94vw,1100px);max-height:92vh;padding:0;border:0;border-radius:16px;background:#112b38;color:white;box-shadow:0 20px 100px #0008}
+  .photo-dialog::backdrop{background:#07141bd9}
+  .photo-dialog form{position:absolute;z-index:1;top:.75rem;right:.75rem}
+  .dialog-close{min-height:44px;padding:.5rem .8rem;border:1px solid #fff8;border-radius:999px;background:#112b38;color:#fff;cursor:pointer}
+  .photo-dialog figure{margin:0}
+  .photo-dialog img{display:block;max-width:100%;max-height:calc(92vh - 5rem);margin:auto;object-fit:contain}
+  .photo-dialog figcaption{display:grid;gap:.25rem;padding:.75rem 1rem;color:#fff}
+  .photo-dialog figcaption small{color:#c9d8dd}
+  .dialog-photo-links{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.82rem}
+  .dialog-photo-links a{color:#d7e9ff;text-decoration:underline}
+  @keyframes story-in{from{transform:translateY(8px)}to{transform:translateY(0)}}
+  @media(max-width:1100px){.year-navigation--desktop{grid-template-columns:repeat(11,minmax(0,1fr))}.destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.motion-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:680px){
+    .journey-intro{padding-block:1.5rem}.intro-inner{min-height:0;display:grid;gap:1rem}.journey-intro h1{font-size:2.5rem;line-height:1.02}.intro-thought{font-size:.93rem;line-height:1.55}
+    .journey-explorer{padding:1.5rem 1rem 2.5rem}.range-heading{display:grid;gap:.55rem}.range-heading>p{font-size:.9rem}.year-navigation--desktop{display:none}.year-navigation--mobile{display:grid;grid-template-columns:46px 1fr 46px;gap:.5rem;align-items:center;margin:0 0 1rem}.year-navigation--mobile>output{display:grid;place-items:center;min-height:46px;border-radius:10px;background:#112b38;color:#fff;font:500 1.25rem var(--j-serif)}.all-years{grid-column:1/-1;position:relative}.all-years>summary{display:grid;place-items:center;min-height:44px;border:1px solid var(--j-line);border-radius:10px;background:#fff;color:#112b38;font-weight:650;cursor:pointer;list-style:none}.all-years>summary::-webkit-details-marker{display:none}.year-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;padding:.55rem;margin-top:.4rem;border:1px solid var(--j-line);border-radius:12px;background:white}.year-grid button{min-height:44px}
+    .year-summary{align-items:center}.year-summary>p{font-size:.82rem;text-align:right}.country-tabs{margin-inline:-.2rem}.country-tabs button{min-height:44px;padding-inline:.7rem;font-size:.85rem}.country-heading{margin-top:.9rem}.country-heading h3{font-size:2rem}.country-heading>p{font-size:.82rem}.destination-grid{grid-template-columns:1fr;gap:.75rem}.destination-card:has(.story-details[open]){grid-column:auto}.destination-photo .photo-open{max-height:240px}.destination-photo--quiet{aspect-ratio:16/7;min-height:120px}.destination-copy{padding:.85rem}.destination-copy h4{font-size:1.35rem}.destination-description{font-size:.9rem}.story-content{grid-template-columns:1fr;gap:.8rem}.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-gallery figure:last-child:nth-child(odd){grid-column:1/-1}
+    .atlas-disclosure{margin-top:1.2rem}.atlas-disclosure :global(.journey-atlas){padding:1.2rem .8rem}.atlas-disclosure :global(.atlas-toolbar){grid-template-columns:1fr!important}.atlas-disclosure :global(.atlas-main){grid-template-columns:1fr!important}.atlas-disclosure :global(.atlas-heading h2){font-size:2rem}.motion-section{padding:2rem 1rem}.motion-grid{grid-template-columns:1fr}.motion-heading h2{font-size:2.25rem}.journey-close{padding:3rem 1.1rem}.image-note{padding:1rem;font-size:.75rem}
+  }
+  @media(prefers-reduced-motion:reduce){.journey-documentary *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+  /* Cinematic autobiography: prologue, acts, vision and finale */
+  .intro-sub{margin:.7rem 0 0;color:#c8e2ff;font:400 clamp(.95rem,1.4vw,1.15rem)/1.4 var(--j-serif);letter-spacing:.06em}
+  .act-label{margin:0 0 1rem;color:#2563eb;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+  .journey-prologue{background:linear-gradient(180deg,#0b1f3a 0%,#123a63 100%);color:#eaf2ff;padding:clamp(4rem,12vh,9rem) clamp(1.2rem,5vw,4rem)}
+  .journey-prologue .prologue-inner{max-width:760px;margin:0 auto}
+  .journey-prologue .act-label{color:#8fb8ff}
+  .journey-prologue h2{margin:0 0 1.6rem;font:400 clamp(2.2rem,4.8vw,3.8rem)/1.05 var(--j-serif);letter-spacing:-.02em;color:#fff}
+  .journey-prologue .prologue-quote{margin:0;max-width:24ch;font:italic 400 clamp(1.5rem,3vw,2.3rem)/1.3 var(--j-serif);color:#cfe1ff}
+  .journey-prologue .prologue-text{max-width:50ch;margin:1.6rem 0 0;font:400 clamp(1.05rem,1.5vw,1.2rem)/1.75 var(--j-serif);color:#b9cdea}
+  .prologue-begin{display:inline-block;margin-top:2rem;color:#fff;font-weight:700;letter-spacing:.08em;text-decoration:none;border-bottom:1px solid #5b8dd9}
+  .journey-vision{background:linear-gradient(180deg,#f3f7fb 0%,#e3edf9 100%);padding:clamp(3.5rem,9vh,7rem) clamp(1.2rem,5vw,4rem);color:#0b1f3a}
+  .journey-vision .vision-inner{max-width:900px;margin:0 auto}
+  .journey-vision h2{margin:0 0 1.2rem;font:400 clamp(2rem,4vw,3.2rem)/1.08 var(--j-serif);letter-spacing:-.02em}
+  .journey-vision .vision-lead{max-width:56ch;font:400 1.2rem/1.7 var(--j-serif);color:#244858}
+  .journey-vision .vision-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;margin:1.4rem 0;color:#35566a;line-height:1.7}
+  .journey-vision .vision-link{color:#1d4ed8;font-weight:700}
+  .journey-vision .vision-vnm{margin-top:3rem;padding-top:2rem;border-top:1px solid #b9cfe8}
+  .journey-vision .vision-mark{margin:0;font:400 clamp(1.8rem,3.5vw,2.8rem)/1.1 var(--j-serif);color:#1d4ed8}
+  .journey-vision .vision-statement{max-width:58ch;font:italic 400 1.2rem/1.65 var(--j-serif);color:#244858}
+  .journey-vision .vision-projects{list-style:none;margin:1.4rem 0;padding:0;display:grid;gap:.9rem}
+  .journey-vision .vision-projects a{display:block;font-weight:700;color:#0b1f3a}
+  .journey-vision .vision-projects span{color:#4a6577}
+  .journey-vision .vision-small{color:#5d7384;font-size:.88rem}
+  .journey-close .act-label{color:#8fb8ff}
+  .journey-close .finale-lines{display:grid;gap:.4rem;font:400 clamp(1.15rem,2vw,1.5rem)/1.4 var(--j-serif);color:#eaf2ff}
+  .journey-close .finale-brand{margin:1.6rem 0 0;font:400 1.35rem/1.2 var(--j-serif);color:#fff}.journey-close .finale-brand span{display:block;margin-top:.25rem;color:#9ec3ff;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+
+  /* Subtle cinematic transitions */
+  .thread-line{max-width:34ch;margin:0 auto;padding:clamp(2.6rem,7vh,4.5rem) 1.4rem;text-align:center;font:italic 400 clamp(1.2rem,2.4vw,1.7rem)/1.45 var(--j-serif);color:#244858;position:relative}
+  .thread-line:before{content:"";display:block;width:1px;height:2.6rem;margin:0 auto 1.2rem;background:linear-gradient(#2563eb00,#2563eb)}
+  .thread-line--dark{margin:0 0 2.2rem;padding:0 0 0;text-align:left;max-width:48ch;font-size:clamp(1.15rem,2vw,1.5rem);color:#1d4ed8}
+  .thread-line--dark:before{display:none}
+  .journey-close{position:relative;overflow:hidden;background:#0b1f3a}
+  .journey-close:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b1f3a 0%,rgba(11,31,58,.78) 45%,rgba(11,31,58,.9) 100%),var(--finale-photo,none) center/cover;opacity:1;z-index:0}
+  .journey-close>*{position:relative;z-index:1}
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
+  [data-reveal].is-in{opacity:1;transform:none}
+  .destination-card{transition:box-shadow .4s ease,transform .4s ease}
+  .destination-photo img:not(.backdrop){transition:transform 1.2s ease}
+  .destination-card:hover .destination-photo img:not(.backdrop){transform:scale(1.015)}
+  @media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}.destination-card:hover .destination-photo img{transform:none}}
+
+  /* Cinematic visual pass */
+  .journey-intro{position:relative;overflow:hidden;background:#0b1f3a;padding:0 clamp(1.25rem,5vw,5rem)}
+  .journey-intro:before{content:"";position:absolute;inset:-4%;background:linear-gradient(180deg,rgba(11,31,58,.55) 0%,rgba(11,31,58,.35) 40%,rgba(11,31,58,.92) 100%),linear-gradient(90deg,rgba(11,31,58,.8),rgba(11,31,58,.1) 70%),var(--hero-photo,none) center/cover;animation:kenburns 28s ease-in-out infinite alternate}
+  .journey-intro .intro-inner{position:relative;min-height:clamp(380px,64vh,620px);align-items:end;padding:clamp(3rem,8vh,5rem) 0 clamp(2rem,5vh,3.5rem)}
+  .journey-intro h1{font-size:clamp(2.8rem,6.5vw,5.5rem);text-shadow:0 2px 30px #0b1f3a99}
+  .journey-intro .intro-thought{font:italic 400 clamp(1rem,1.6vw,1.3rem)/1.7 var(--j-serif);text-align:right;text-shadow:0 1px 18px #0b1f3a}
+  @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07) translateY(-1.5%)}}
+  .act-bridge{position:relative;display:grid;place-items:center;align-content:center;gap:.8rem;min-height:clamp(320px,52vh,460px);padding:3rem 1.4rem;text-align:center;background:linear-gradient(180deg,var(--top) 0%,#0b1f3a 40%,#0b1f3a 60%,var(--bottom) 100%)}
+  .act-bridge .bridge-num{font:400 clamp(3rem,8vw,6rem)/1 var(--j-serif);color:transparent;-webkit-text-stroke:1px #6f9be0;letter-spacing:.04em}
+  .act-bridge p{max-width:30ch;margin:0;font:italic 400 clamp(1.3rem,2.8vw,2rem)/1.45 var(--j-serif);color:#eaf2ff}
+  .motion-section{background:#0b1f3a;padding-block:1rem 3.5rem}
+  .motion-heading .eyebrow{color:#8fb8ff}.motion-heading h2{color:#fff}.motion-heading>p:last-child{color:#b9cdea}
+  .motion-card{border-color:#1d4268;background:#10294a}
+  .motion-card figcaption{color:#eaf2ff}.motion-card figcaption span{color:#9fb7d6}
+  .destination-grid{grid-auto-flow:row dense;gap:1.2rem}
+  .destination-card--feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:0;border-radius:22px;background:linear-gradient(160deg,#f3f7fb,#dbe8f7);box-shadow:0 30px 70px #0b1f3a22}
+  .destination-card--feature.is-flip{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+  .destination-card--feature.is-flip .destination-photo{order:2}
+  .destination-card--feature .destination-photo{background:#0b1f3a}
+  .destination-card--feature .destination-photo .photo-open{aspect-ratio:auto;height:100%;min-height:clamp(340px,40vw,560px)}
+  .destination-card--feature .destination-photo .photo-open img:not(.backdrop){position:absolute;inset:0;height:100%;object-fit:contain}
+  .destination-card--feature .destination-photo .photo-open img.is-wide:not(.backdrop){object-fit:cover}
+  .destination-card--feature .destination-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem .8rem;border:0;background:linear-gradient(transparent,#0b1f3acc);color:#fff}
+  .destination-card--feature .destination-photo figcaption small{color:#dbe8f7}
+  .destination-card--feature .destination-copy{align-self:center;padding:clamp(1.4rem,3vw,2.8rem)}
+  .destination-card--feature .destination-copy h4{font-size:clamp(1.6rem,2.3vw,2.5rem);letter-spacing:-.02em;overflow-wrap:break-word}
+  .destination-card--feature .destination-description{font:400 1.08rem/1.7 var(--j-serif)}
+  .destination-card--feature .destination-photo figcaption .photo-credit{color:#e6f0fc!important;font-size:.7rem!important}
+  .destination-card--feature .destination-photo figcaption{text-shadow:0 1px 8px #0b1f3a}
+  .destination-card--feature:has(.story-details[open]),.destination-card--feature.is-flip:has(.story-details[open]){grid-template-columns:1fr}
+  .destination-card--feature:has(.story-details[open]) .destination-photo{order:0}
+  .destination-card--feature:has(.story-details[open]) .destination-photo .photo-open{height:auto;min-height:0;aspect-ratio:16/8}
+  .journey-vision .vision-vnm{margin-top:3.5rem;padding:clamp(2rem,5vw,3.5rem);border:0;border-radius:24px;background:radial-gradient(120% 90% at 85% 0%,#2563eb66,transparent 60%),linear-gradient(160deg,#0b1f3a,#123a63);color:#eaf2ff;box-shadow:0 30px 80px #0b1f3a40}
+  .journey-vision .vision-vnm .thread-line--dark{color:#cfe1ff}
+  .journey-vision .vision-vnm .act-label{color:#8fb8ff}
+  .journey-vision .vision-vnm .vision-mark{color:#fff;font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.02em}
+  .journey-vision .vision-vnm .vision-statement{color:#cfe1ff}
+  .journey-vision .vision-vnm .vision-projects{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .journey-vision .vision-vnm .vision-projects li{padding:1.1rem;border:1px solid #2a5a9a;border-radius:14px;background:#ffffff0f}
+  .journey-vision .vision-vnm .vision-projects a{color:#fff}.journey-vision .vision-vnm .vision-projects span{color:#b9cdea}.journey-vision .vision-vnm .vision-small{color:#9fb7d6}
+  .journey-close .finale-brand{margin:1.8rem 0 1.4rem}
+  .destination-card--lead{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+  .destination-card--lead.is-flip{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+  .destination-card--lead .destination-photo .photo-open{min-height:clamp(380px,34vw,500px)}
+  .journey-close{display:grid;place-items:center;min-height:min(96vh,860px);padding:clamp(6rem,14vh,9rem) 1.2rem 4rem}
+  .journey-close:before{animation:kenburns 30s ease-in-out infinite alternate;inset:-4%;background:linear-gradient(180deg,#0b1f3a 0%,rgba(11,31,58,.72) 40%,rgba(11,31,58,.94) 100%),var(--finale-photo,none) center/cover}
+  .journey-close:after{content:"";position:absolute;left:0;right:0;top:0;height:160px;background:linear-gradient(#e3edf9,rgba(227,237,249,0));z-index:1;pointer-events:none}
+  .finale-strip{position:absolute;left:0;right:0;top:clamp(5.5rem,13vh,8rem);height:clamp(110px,18vh,170px);overflow:hidden;opacity:.5;z-index:1;-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+  .finale-track{display:flex;gap:.7rem;width:max-content;height:100%;animation:drift 90s linear infinite}
+  .finale-track img{height:100%;width:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;filter:saturate(.85)}
+  @keyframes drift{to{transform:translateX(-50%)}}
+  .finale-inner{position:relative;z-index:2;max-width:46rem;margin-top:clamp(7rem,16vh,10rem)}
+  .journey-close h2{font-size:clamp(2.8rem,7vw,5.4rem);letter-spacing:-.03em;text-shadow:0 2px 30px #0b1f3a}
+  .finale-route{margin:1.6rem auto .4rem;width:min(560px,86%)}
+  .finale-route svg{display:block;width:100%;height:64px;overflow:visible}
+  .finale-route path{fill:none;stroke:#8fb8ff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
+  .finale-route circle{fill:#fff;opacity:0;filter:drop-shadow(0 0 8px #8fb8ff)}
+  .finale-route.is-in path{animation:draw 3.6s ease forwards}.finale-route.is-in circle{animation:glow 1s ease 3.4s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}@keyframes glow{to{opacity:1}}
+  .journey-close .finale-beginning{max-width:34ch;margin:.8rem auto 0;font:italic 400 clamp(1.25rem,2.4vw,1.75rem)/1.5 var(--j-serif);color:#fff}
+  .act-rail{position:fixed;z-index:30;right:1rem;top:50%;display:none;flex-direction:column;gap:.55rem;transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .4s}
+  .act-rail.is-on{opacity:1;pointer-events:auto}
+  .act-rail a{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;color:#6f8aa8;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-decoration:none}
+  .act-rail a em{max-width:0;overflow:hidden;white-space:nowrap;font-style:normal;transition:max-width .3s;text-transform:uppercase}
+  .act-rail a:hover em,.act-rail a.is-current em{max-width:8rem}
+  .act-rail a span{display:grid;place-items:center;min-width:2rem;height:2rem;border:1px solid currentColor;border-radius:50%;background:#0b1f3add;backdrop-filter:blur(4px)}
+  .act-rail a.is-current{color:#fff}.act-rail a.is-current span{background:#1d4ed8;border-color:#1d4ed8}
+  @media(min-width:1280px){.act-rail{display:flex}}
+  .journey-progress{position:fixed;z-index:31;left:0;top:0;right:0;height:3px;pointer-events:none;opacity:0;transition:opacity .3s}
+  .journey-progress.is-on{opacity:1}.journey-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#8fb8ff)}
+  @media(max-width:900px){.destination-card--feature,.destination-card--feature.is-flip{grid-template-columns:1fr}.destination-card--feature.is-flip .destination-photo{order:0}.destination-card--feature .destination-photo .photo-open{min-height:0;aspect-ratio:4/3}.journey-intro .intro-inner{flex-direction:column;align-items:flex-start}.journey-intro .intro-thought{text-align:left}.finale-strip{opacity:.4}}
+  @media (prefers-reduced-motion:reduce){.journey-intro:before,.journey-close:before,.finale-track{animation:none}.finale-route path{stroke-dashoffset:0;animation:none}.finale-route circle{opacity:1;animation:none}}
+</style>
+
+<script>
+  const revealTargets = document.querySelectorAll<HTMLElement>("[data-reveal]");
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    revealTargets.forEach((el) => el.classList.add("is-in"));
+  } else {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.2 });
+    revealTargets.forEach((el) => io.observe(el));
+  }
+</script>
+
+<script>
+  const rail = document.querySelector<HTMLElement>(".act-rail");
+  const bar = document.querySelector<HTMLElement>(".journey-progress");
+  const doc = document.querySelector<HTMLElement>("[data-journey-documentary]");
+  const actIds = ["journey-prologue", "journey-act-2", "journey-act-3", "journey-act-4", "journey-act-5", "journey-act-6"];
+  const tick = () => {
+    if (!doc) return;
+    const r = doc.getBoundingClientRect();
+    const inView = r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4;
+    rail?.classList.toggle("is-on", inView); bar?.classList.toggle("is-on", inView);
+    const fill = bar?.querySelector("i") as HTMLElement | null;
+    if (fill) fill.style.width = `${Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))) * 100}%`;
+    let current = actIds[0];
+    for (const id of actIds) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.5) current = id; }
+    document.querySelectorAll<HTMLElement>("[data-act-link]").forEach((a) => a.classList.toggle("is-current", a.dataset.actLink === current));
+  };
+  addEventListener("scroll", tick, { passive: true }); addEventListener("resize", tick); tick();
+  document.querySelectorAll<HTMLImageElement>(".destination-card--feature .photo-open img:not(.backdrop)").forEach((img) => {
+    const mark = () => { if (img.naturalWidth >= img.naturalHeight * 1.25) img.classList.add("is-wide"); };
+    if (img.complete) mark(); else img.addEventListener("load", mark, { once: true });
+  });
+</script>

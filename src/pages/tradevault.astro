@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import StatusGovernance from "../components/StatusGovernance.astro";
+import ProjectUpdates from "../components/ProjectUpdates.astro";
 
 const benefits = [
   {
@@ -44,7 +46,12 @@ const benefits = [
     </aside>
   </section>
 
-  <p class="ownershipNote">TradeVault is a founder-led product innovation venture being developed alongside the wider Visio Nova Mundi ecosystem.</p>
+  <StatusGovernance stage="Pre-prototype development" operator="Separate founder-led venture; trading entity and product-liability arrangements require confirmation." delivery="Painter Pro concept validation; not a product currently available for sale." funding="Separate ownership, IP and finances; CIC grants or sponsorship do not automatically finance it." boundary="TradeVault is not a CIC programme or commissioned CIC service. Future manufacturing and sales need their own responsible operator and agreements." />
+
+  <figure class="project-concept-visual">
+    <img src="/images/tradevault-concept.webp" alt="Concept visual of two people checking a protected artisan object during a handover, suggesting trusted custody and verification." loading="eager" decoding="async" width="1536" height="1024" data-project-image />
+    <figcaption>Concept visual · early product exploration</figcaption>
+  </figure>
 
   <section class="section introSection" aria-labelledby="about-tradevault">
     <div class="sectionHead">
@@ -96,7 +103,7 @@ const benefits = [
       <h2 id="development-approach">Thoughtful progress, step by step.</h2>
       <p>TradeVault products are being developed through staged concept validation, prototyping and professional feedback before manufacturing decisions are made.</p>
     </div>
-    <a class="btn primary" href="/timeline">View the project timeline</a>
+    <a class="btn primary" href="/timeline/">View the project timeline</a>
   </section>
 
   <section class="closingNote">
@@ -146,4 +153,5 @@ const benefits = [
     @media(max-width:800px){.tradevaultHero{grid-template-columns:1fr}.developmentSection{flex-direction:column;align-items:stretch}}
     @media(max-width:600px){.benefitGrid{grid-template-columns:1fr}.benefitCard{min-height:0}.painterCard{flex-direction:column;padding:18px}.painterCopy h2{font-size:22px}.productStatus{white-space:normal}.futureSection{padding:18px}.developmentSection{padding:18px}.btn{width:100%;white-space:normal;text-align:center}.closingNote{padding:16px}.closingNote>p:not(.eyebrow){font-size:17px}.closingNote .closingLine{font-size:19px}}
   </style>
+  <ProjectUpdates project="tradevault" />
 </BaseLayout>

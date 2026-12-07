@@ -2,7 +2,12 @@
 const {
   title = "Visio Nova Mundi",
   description = "Visio Nova Mundi CIC — Innovation, research and systems reform for long-term community impact.",
+  socialImage = "/images/vnm-social-card.png",
 } = Astro.props;
+const siteOrigin = "https://www.visionovamundi.com";
+const canonical = new URL(Astro.url.pathname, siteOrigin).href;
+const pageTitle = title ? `${title} | Visio Nova Mundi` : "Visio Nova Mundi CIC";
+const socialImageUrl = new URL(socialImage, siteOrigin).href;
 ---
 
 <!DOCTYPE html>
@@ -10,8 +15,28 @@ const {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title ? `${title} | Visio Nova Mundi` : "Visio Nova Mundi CIC"}</title>
+  <title>{pageTitle}</title>
   <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="theme-color" content="#f8fafc" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Visio Nova Mundi CIC" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:image" content={socialImageUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Visio Nova Mundi — A New Vision of the World" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={socialImageUrl} />
+  <meta name="twitter:image:alt" content="Visio Nova Mundi — A New Vision of the World" />
 </head>
 
 <body>
@@ -45,19 +70,10 @@ const {
 
       <nav id="primary-navigation" data-site-nav aria-label="Main navigation">
         <span class="nav-indicator" aria-hidden="true"></span>
-        <a href="/">Home</a>
-        <a href="/impact">Impact</a>
-        <a href="/about">About</a>
-        <a href="/services">Services</a>
-        <a href="/projects">Projects</a>
-        <a href="/unity-house">Unity House</a>
-        <a href="/timeline">Timeline</a>
-        <a href="/circular-justice">Circular Justice</a>
-        <a href="/tree-of-life">Tree of Life</a>
-        <a href="/project-clandestinus">Clandestinus</a>
-        <a href="/admintrace">AdminTrace</a>
-        <a href="/tradevault">TradeVault</a>
-        <a href="/contact" class="nav-btn">Contact</a>
+        <a href="/about/">About</a>
+        <a href="/projects/">Projects</a>
+        <a href="/governance/">Governance</a>
+        <a href="/contact/" class="nav-btn">Contact</a>
       </nav>
     </div>
   </header>
@@ -67,18 +83,52 @@ const {
   </main>
 
   <footer class="footer">
-    © {new Date().getFullYear()} Visio Nova Mundi CIC
+    <div class="footer-groups">
+      <section class="footer-group" data-footer-group>
+        <h2><button class="footer-toggle" type="button" data-footer-toggle aria-controls="footer-organisation-links" aria-expanded="false"><span>Organisation</span><span class="footer-chevron" aria-hidden="true"></span></button></h2>
+        <ul class="footer-submenu" id="footer-organisation-links" aria-hidden="true" inert>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/governance/">Governance</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </section>
+      <section class="footer-group" data-footer-group>
+        <h2><button class="footer-toggle" type="button" data-footer-toggle aria-controls="footer-work-links" aria-expanded="false"><span>Work</span><span class="footer-chevron" aria-hidden="true"></span></button></h2>
+        <ul class="footer-submenu" id="footer-work-links" aria-hidden="true" inert>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/commissioners-partners/">For Commissioners &amp; Partners</a></li>
+          <li><a href="/timeline/">Timeline</a></li>
+        </ul>
+      </section>
+      <section class="footer-group" data-footer-group>
+        <h2><button class="footer-toggle" type="button" data-footer-toggle aria-controls="footer-ecosystem-links" aria-expanded="false"><span>Ecosystem &amp; Related</span><span class="footer-chevron" aria-hidden="true"></span></button></h2>
+        <ul class="footer-submenu" id="footer-ecosystem-links" aria-hidden="true" inert>
+          <li><a href="/tree-of-life/">Tree of Life framework</a></li>
+          <li><a href="/ventures/">Independent Founder Ventures</a></li>
+          <li><a href="/research-future/">Research &amp; Future Concepts</a></li>
+        </ul>
+      </section>
+    </div>
+    <p>© {new Date().getFullYear()} Visio Nova Mundi CIC · Company 16947678</p>
   </footer>
 
 <style>
   :root {
+    /* Core palette */
+    --ink: #112b38;
+    --teal: #2563eb;
+    --amber: #1d4ed8;
+    --mist: #e3eef0;
+    --line: #c9d8dd;
     --bg: #f8fafc;
+    /* Shared tokens used across page styles */
     --glass: rgba(255, 255, 255, 0.78);
-    --border: rgba(15, 23, 42, 0.14);
-    --text: #0f172a;
-    --muted: #334155;
+    --border: rgba(17, 43, 56, 0.14);
+    --text: var(--ink);
+    --muted: #3e5563;
     --primary: #2563eb;
     --radius: 22px;
+    --font-sans: "Atkinson Hyperlegible Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 
   * {
@@ -86,14 +136,16 @@ const {
   }
 
   :where(a, button, input, textarea, select):focus-visible {
-    outline: 3px solid #0f766e;
+    outline: 3px solid #2563eb;
     outline-offset: 3px;
-    box-shadow: 0 0 0 6px rgba(15, 118, 110, 0.22);
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.22);
   }
 
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.55;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
@@ -107,7 +159,7 @@ const {
     inset: 0;
     background:
       radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.18), transparent 45%),
-      radial-gradient(circle at 80% 30%, rgba(16, 185, 129, 0.15), transparent 45%),
+      radial-gradient(circle at 80% 30%, rgba(29, 78, 216, 0.12), transparent 45%),
       radial-gradient(circle at 50% 80%, rgba(59, 130, 246, 0.12), transparent 50%);
     z-index: -1;
   }
@@ -150,10 +202,10 @@ const {
     color: var(--text);
     text-decoration: none;
     background:
-      radial-gradient(circle at 12% 52%, rgba(16, 185, 129, 0.25), transparent 29%),
+      radial-gradient(circle at 12% 52%, rgba(29, 78, 216, 0.20), transparent 29%),
       radial-gradient(circle at 48% 22%, rgba(37, 99, 235, 0.22), transparent 34%),
-      radial-gradient(circle at 90% 72%, rgba(16, 185, 129, 0.18), transparent 31%),
-      linear-gradient(115deg, rgba(255, 255, 255, 0.68), rgba(231, 245, 255, 0.58), rgba(238, 255, 250, 0.62));
+      radial-gradient(circle at 90% 72%, rgba(59, 130, 246, 0.16), transparent 31%),
+      linear-gradient(115deg, rgba(255, 255, 255, 0.68), rgba(231, 245, 255, 0.58), rgba(239, 246, 255, 0.62));
     transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
   }
 
@@ -180,9 +232,9 @@ const {
     inset: -85% -18%;
     border-radius: 50%;
     background:
-      radial-gradient(ellipse at 25% 58%, rgba(16, 185, 129, 0.18), transparent 28%),
+      radial-gradient(ellipse at 25% 58%, rgba(29, 78, 216, 0.16), transparent 28%),
       radial-gradient(ellipse at 57% 34%, rgba(37, 99, 235, 0.18), transparent 34%),
-      radial-gradient(ellipse at 84% 66%, rgba(16, 185, 129, 0.14), transparent 25%);
+      radial-gradient(ellipse at 84% 66%, rgba(59, 130, 246, 0.12), transparent 25%);
     filter: blur(8px);
     transform: scale(0.86) rotate(-5deg);
     transition: transform 0.35s ease, opacity 0.35s ease;
@@ -199,7 +251,7 @@ const {
     overflow: visible;
     border: 1px solid rgba(255, 255, 255, 0.62);
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 7%, rgba(16, 185, 129, 0.36) 21%, rgba(37, 99, 235, 0.25) 48%, transparent 72%);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 7%, rgba(59, 130, 246, 0.32) 21%, rgba(37, 99, 235, 0.25) 48%, transparent 72%);
     transition: transform 0.3s ease, filter 0.3s ease;
   }
 
@@ -219,7 +271,7 @@ const {
     position: absolute;
     width: 18px;
     height: 18px;
-    border: 1px solid rgba(16, 185, 129, 0.5);
+    border: 1px solid rgba(37, 99, 235, 0.5);
     border-radius: 50%;
     transform: rotate(36deg) scaleY(0.46);
   }
@@ -248,7 +300,7 @@ const {
   .brand:hover,
   .brand:focus-visible,
   .brand:active {
-    border-color: rgba(16, 185, 129, 0.36);
+    border-color: rgba(37, 99, 235, 0.36);
     box-shadow: 0 8px 22px rgba(37, 99, 235, 0.13);
   }
 
@@ -316,7 +368,7 @@ const {
     height: 0;
     border: 1px solid rgba(37, 99, 235, 0.25);
     border-radius: 999px;
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(16, 185, 129, 0.15));
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(29, 78, 216, 0.10));
     backdrop-filter: blur(6px);
     opacity: 0;
     pointer-events: none;
@@ -421,7 +473,7 @@ const {
   .motion-ready [data-tilt-card]:focus-within {
     transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-4px) scale(1.008);
     box-shadow: 0 18px 44px rgba(8, 34, 45, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.64);
-    border-color: rgba(15, 118, 110, 0.32);
+      border-color: rgba(37, 99, 235, 0.32);
   }
 
   .motion-ready [data-tilt-card]:hover::before,
@@ -434,7 +486,7 @@ const {
     padding: 12px 20px;
     border-radius: 999px;
     border: 1px solid rgba(37, 99, 235, 0.25);
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(16, 185, 129, 0.15));
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(29, 78, 216, 0.10));
     backdrop-filter: blur(8px);
     font-weight: 600;
     text-decoration: none;
@@ -538,9 +590,82 @@ const {
       transition-duration: 0.01ms !important;
     }
   }
+
 </style>
 
 <style is:global>
+  @font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url("/fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url("/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  :where(button, input, select, textarea) { font-family: inherit; }
+  .project-concept-visual {
+    position: relative;
+    width: min(100%, 1120px);
+    aspect-ratio: 1.5;
+    overflow: hidden;
+    margin: 24px auto;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: #e8f0f2;
+  }
+  .project-concept-visual img[data-project-image] {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .project-concept-visual figcaption {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255,255,255,.62);
+    border-radius: 999px;
+    background: rgba(248,252,252,.9);
+    color: #164e56;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    backdrop-filter: blur(8px);
+  }
+  @media (max-width: 600px) {
+    .project-concept-visual { aspect-ratio: 1.3; border-radius: 18px; }
+  }
+
+  .institutional-hero { padding: 18px 0 30px; max-width: 92ch; }
+  .institutional-hero h1 { font-size: clamp(38px,5.5vw,62px); line-height: 1.1; letter-spacing: -.04em; margin: 10px 0 18px; }
+  .institutional-lead { font-size: 1.2rem; line-height: 1.75; color: var(--muted); }
+  .institutional-eyebrow { color: #1d4ed8; font-weight: 800; font-size: .875rem; text-transform: uppercase; letter-spacing: .1em; }
+  .institutional-section { margin: 38px 0; }
+  .institutional-section h2, .institutional-panel h2 { font-size: clamp(24px,3vw,34px); letter-spacing: -.025em; }
+  .institutional-section p, .institutional-panel p { line-height: 1.75; color: var(--muted); }
+  .institutional-panel { margin: 26px 0; padding: clamp(20px,3vw,32px); border: 1px solid var(--border); border-radius: 22px; background: linear-gradient(135deg,rgba(37,99,235,.08),rgba(29,78,216,.06)); }
+  .institutional-actions { display: flex; flex-wrap: wrap; gap: 18px; }
+  .institutional-actions a, .institutional-panel a { color: #1d4ed8; font-weight: 750; }
+  .footer-groups { max-width: 1060px; margin: 0 auto 32px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; gap: 28px; text-align: left; }
+  .footer-group { min-width: 0; }
+  .footer-groups h2 { margin: 0; font-size: .95rem; color: var(--teal); }
+  .footer-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 0; border: 0; color: inherit; background: transparent; font: inherit; text-align: left; cursor: pointer; }
+  .footer-chevron { width: 7px; height: 7px; flex: 0 0 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .18s ease; }
+  .footer-toggle[aria-expanded="true"] .footer-chevron { transform: translateY(2px) rotate(225deg); }
+  .footer-submenu { max-height: 0; margin: 0; padding: 0; overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: max-height .22s ease, opacity .18s ease, transform .18s ease, visibility 0s linear .22s; list-style: none; }
+  .footer-group[data-open="true"] .footer-submenu { max-height: 18rem; margin-top: 4px; opacity: 1; visibility: visible; transform: translateY(0); transition-delay: 0s; }
+  .footer-groups .footer-submenu a { display: flex; align-items: center; min-height: 44px; padding: 8px 0; color: var(--muted); line-height: 1.5; }
+  @media(max-width:600px) { .footer-groups { grid-template-columns: 1fr; gap: 8px; } }
+  @media(prefers-reduced-motion: reduce) { .footer-chevron, .footer-submenu { transition: none; } }
   .skip-link { position: absolute; top: -100px; left: 16px; z-index: 100; padding: 12px; background: white; color: #0f172a; }
   .skip-link:focus { top: 12px; }
   main { overflow-wrap: anywhere; }
@@ -556,7 +681,7 @@ const {
     position: relative;
     overflow: hidden;
     border-radius: 20px;
-    background-image: linear-gradient(135deg, rgba(37,99,235,.11), rgba(16,185,129,.09));
+    background-image: linear-gradient(135deg, rgba(37,99,235,.11), rgba(29,78,216,.07));
     background-color: var(--glass);
     border: 1px solid rgba(37,99,235,.2);
     box-shadow: 0 10px 40px rgba(37,99,235,.12), inset 0 1px 0 rgba(255,255,255,.64);
@@ -641,7 +766,7 @@ const {
     nav[data-site-nav] > a:hover,
     nav[data-site-nav] > a:focus-visible,
     nav[data-site-nav] > a[aria-current="page"] {
-      background: linear-gradient(120deg, rgba(37, 99, 235, 0.09), rgba(16, 185, 129, 0.09));
+      background: linear-gradient(120deg, rgba(37, 99, 235, 0.09), rgba(29, 78, 216, 0.06));
     }
 
     nav[data-site-nav] > a.nav-btn {
@@ -657,20 +782,43 @@ const {
   }
 
   main {
-    animation: vnm-page-arrive 0.55s ease-out both;
+    animation: vnm-page-arrive 0.55s ease-out backwards;
   }
 
   .motion-ready .vnm-reveal {
-    opacity: 1;
-    transform: none;
+    opacity: 0;
+    transform: translateY(22px);
     transition:
-      opacity 0.56s ease-out var(--vnm-reveal-delay, 0ms),
-      transform 0.56s cubic-bezier(0.22, 1, 0.36, 1) var(--vnm-reveal-delay, 0ms);
+      opacity 0.7s ease-out var(--vnm-reveal-delay, 0ms),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--vnm-reveal-delay, 0ms);
   }
 
   .motion-ready .vnm-reveal.is-visible {
     opacity: 1;
     transform: translateY(0);
+  }
+
+  .motion-ready img[data-project-image].vnm-image-reveal {
+    opacity: .01;
+    transform: translateY(16px) scale(.98);
+    transition:
+      opacity .72s ease-out var(--vnm-image-delay, 0ms),
+      transform .78s cubic-bezier(.22, 1, .36, 1) var(--vnm-image-delay, 0ms);
+  }
+
+  .motion-ready img[data-project-image].vnm-image-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .motion-ready .project-visual:hover img[data-project-image],
+    .motion-ready .project-visual:focus-visible img[data-project-image],
+    .motion-ready .project-concept-visual:hover img[data-project-image],
+    .motion-ready .book-i-cover:hover img[data-project-image],
+    .motion-ready .book-ii-cover:hover img[data-project-image] {
+      transform: translateY(-2px) scale(1.035);
+    }
   }
 
   .motion-ready .flow > div,
@@ -770,7 +918,8 @@ const {
     }
     to {
       opacity: 1;
-      transform: translateY(0);
+      /* none (not translateY(0)) so main never becomes a containing block for fixed layers. */
+      transform: none;
     }
   }
 
@@ -810,7 +959,19 @@ const {
     .motion-ready .vnm-reveal {
       opacity: 1;
     }
+
+    img[data-project-image] {
+      opacity: 1 !important;
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+    }
   }
+
+  /* Shared heading family (VNM 2.0). */
+  main h1, main h2, main h3 { font-family: var(--font-sans); }
+  h1, h2, h3 { line-height: 1.15; }
+  .footer { border-top: 1px solid var(--border); }
 </style>
 
 <script>
@@ -903,6 +1064,101 @@ const {
     mobileNavQuery.addEventListener("change", () => setMenuOpen(false));
   }
 
+  const footerGroups = Array.from(document.querySelectorAll<HTMLElement>("[data-footer-group]"));
+  const footerCanHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+  let lastFooterInput: "keyboard" | "pointer" | "touch" = "keyboard";
+
+  document.addEventListener("keydown", () => {
+    lastFooterInput = "keyboard";
+  }, true);
+  document.addEventListener("pointerdown", (event) => {
+    lastFooterInput = event.pointerType === "touch" ? "touch" : "pointer";
+  }, { capture: true, passive: true });
+
+  const footerControllers: Array<{ group: HTMLElement; close: () => void }> = [];
+
+  footerGroups.forEach((group) => {
+    const toggle = group.querySelector<HTMLButtonElement>("[data-footer-toggle]");
+    const submenuId = toggle?.getAttribute("aria-controls");
+    const submenu = submenuId ? document.getElementById(submenuId) : null;
+    if (!toggle || !(submenu instanceof HTMLElement)) return;
+
+    let pointerOpen = false;
+    let focusOpen = false;
+    let tappedOpen = false;
+    let suppressNextKeyboardFocus = false;
+
+    const setExpanded = (expanded: boolean) => {
+      group.dataset.open = String(expanded);
+      toggle.setAttribute("aria-expanded", String(expanded));
+      submenu.setAttribute("aria-hidden", String(!expanded));
+      submenu.inert = !expanded;
+    };
+
+    const updateExpanded = () => setExpanded(pointerOpen || focusOpen || tappedOpen);
+    const close = () => {
+      pointerOpen = false;
+      focusOpen = false;
+      tappedOpen = false;
+      updateExpanded();
+    };
+    const closeOtherGroups = () => {
+      footerControllers.forEach((controller) => {
+        if (controller.group !== group) controller.close();
+      });
+    };
+
+    footerControllers.push({ group, close });
+    setExpanded(false);
+
+    group.addEventListener("pointerenter", (event) => {
+      if (!footerCanHover.matches || event.pointerType !== "mouse") return;
+      pointerOpen = true;
+      closeOtherGroups();
+      updateExpanded();
+    });
+
+    group.addEventListener("pointerleave", (event) => {
+      if (!footerCanHover.matches || event.pointerType !== "mouse") return;
+      pointerOpen = false;
+      updateExpanded();
+    });
+
+    group.addEventListener("focusin", () => {
+      if (suppressNextKeyboardFocus) {
+        suppressNextKeyboardFocus = false;
+        return;
+      }
+      if (lastFooterInput !== "keyboard") return;
+      focusOpen = true;
+      tappedOpen = false;
+      closeOtherGroups();
+      updateExpanded();
+    });
+
+    group.addEventListener("focusout", (event) => {
+      if (event.relatedTarget instanceof Node && group.contains(event.relatedTarget)) return;
+      focusOpen = false;
+      updateExpanded();
+    });
+
+    toggle.addEventListener("click", () => {
+      if (footerCanHover.matches && lastFooterInput !== "touch") return;
+      tappedOpen = !tappedOpen;
+      if (tappedOpen) closeOtherGroups();
+      updateExpanded();
+    });
+
+    group.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      close();
+      if (submenu.contains(document.activeElement)) {
+        suppressNextKeyboardFocus = true;
+        toggle.focus();
+      }
+    });
+  });
+
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   if (!prefersReducedMotion.matches) {
@@ -917,6 +1173,7 @@ const {
       "main .flow > div",
       "main .pilotFlow > div",
       "main .branchGrid span",
+      "main [data-reveal]",
     ].join(", ")));
 
     const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -932,6 +1189,22 @@ const {
       element.classList.add("vnm-reveal");
       element.style.setProperty("--vnm-reveal-delay", `${Math.min(index % 6, 5) * 45}ms`);
       revealObserver.observe(element);
+    });
+
+    const projectImages = Array.from(document.querySelectorAll<HTMLImageElement>("img[data-project-image]"));
+    const imageRevealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -28px" });
+
+    projectImages.forEach((image, index) => {
+      image.classList.add("vnm-image-reveal");
+      image.style.setProperty("--vnm-image-delay", `${Math.min(index % 3, 2) * 55}ms`);
+      imageRevealObserver.observe(image);
     });
 
     if (window.matchMedia("(pointer: fine)").matches) {

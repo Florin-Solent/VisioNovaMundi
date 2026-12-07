@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import StatusGovernance from "../components/StatusGovernance.astro";
+import ProjectUpdates from "../components/ProjectUpdates.astro";
 
 const hubModules = [
   {
@@ -208,6 +210,13 @@ const romaniaResponses = [
       <span>Village</span><b aria-hidden="true">→</b><span>Hub</span><b aria-hidden="true">→</b><span>People &amp; services</span><b aria-hidden="true">→</b><span>Learning</span><b aria-hidden="true">→</b><span>Connected villages</span>
     </div>
   </section>
+
+  <StatusGovernance stage="Concept / proposed pilot" operator="VNM-developed proposal; future delivery operator and local roles remain to be agreed." delivery="No operating hub or confirmed pilot. Reci is the first proposed location for discussion." funding="No confirmed pilot funding." partnership="Documented correspondence and referrals only; not approval, endorsement or formal partnership." boundary="Local participation, permissions, safeguarding, governance and resources must be agreed before delivery. Clandestinus remains a separate founder venture." />
+
+  <figure class="project-concept-visual">
+    <img src="/images/satul-conectat-romania-concept.webp" alt="Concept visual of people of different generations learning together in a Romanian village community hub, with surrounding rural homes and hills." loading="eager" decoding="async" width="1536" height="1024" data-project-image />
+    <figcaption>Concept visual · proposed community hub</figcaption>
+  </figure>
 
   <section class="sc-section journey-section" aria-labelledby="journey-title">
     <div class="section-heading">
@@ -433,8 +442,8 @@ const romaniaResponses = [
       <p>Visio Nova Mundi welcomes exploratory dialogue with communes, schools, public institutions, universities, NGOs, rural development organisations, digital inclusion groups, connectivity and technology providers, tourism bodies and eligible programme partners.</p>
       <p class="partnership-note">A workable proposal needs local need, clear responsibilities, a suitable place, proportionate safeguards, a feasible budget and the right approvals before delivery is considered.</p>
       <div class="hero-actions">
-        <a class="sc-button primary" href="/contact">Discuss the project <span aria-hidden="true">↗</span></a>
-        <a class="sc-button" href="/projects">Back to projects <span aria-hidden="true">→</span></a>
+        <a class="sc-button primary" href="/contact/">Discuss the project</a>
+        <a class="sc-button" href="/projects/">Back to projects <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="partnership-mark" aria-hidden="true">
@@ -603,6 +612,16 @@ const romaniaResponses = [
     .learning-copy-card .eyebrow { margin-bottom: 8px; font-size: 10px; }
     .learning-copy-card p:last-child { margin: 0; color: #4c6071; font-size: 14px; line-height: 1.72; }
     .safeguard-card { border-color: rgba(15, 118, 110, 0.2); background: rgba(239, 250, 248, 0.76); }
+    .learning-section .section-heading .eyebrow { color: #1e3a5f; }
+    .learning-section .section-heading h2 { color: #102a43; }
+    .learning-section .section-heading > p:not(.eyebrow),
+    .learning-section .learner-node strong,
+    .learning-section .learning-hub strong,
+    .learning-section .learner-node small,
+    .learning-section .learning-hub small,
+    .learning-section .learning-copy-card .eyebrow,
+    .learning-section .learning-copy-card p:last-child,
+    .learning-section .safeguard-card p { color: #334155; }
     .clandestinus-panel { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 0.34fr); gap: 20px 30px; overflow: hidden; margin-top: 20px; padding: clamp(22px, 4vw, 34px); border: 1px solid rgba(37, 99, 235, 0.2); border-radius: 25px; background: radial-gradient(ellipse at 91% 12%, rgba(16, 185, 129, 0.16), transparent 36%), linear-gradient(135deg, rgba(243, 249, 255, 0.94), rgba(236, 249, 246, 0.91)); }
     .clandestinus-panel::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.26; background-image: radial-gradient(rgba(37, 99, 235, 0.38) 0.7px, transparent 0.7px); background-size: 20px 20px; mask-image: linear-gradient(90deg, transparent 40%, #000); }
     .education-sequence { position: relative; z-index: 1; display: flex; grid-column: 1 / -1; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: #45647a; font-size: 10px; font-weight: 850; letter-spacing: 0.11em; }
@@ -787,6 +806,16 @@ const romaniaResponses = [
       .hero-actions .sc-button { flex: 1 1 175px; }
     }
 
+    /* Keep all section copy legible over the translucent blue/teal panels. */
+    .sc-section :is(h2, h3, h4, p, span, strong, small, time) { color: #102a43 !important; }
+    .learning-section .section-heading { padding: 18px; border: 1px solid rgba(37, 99, 235, 0.16); border-radius: 17px; background: #fff !important; }
+    .learning-section :is(.learner-node, .learning-hub, .learning-copy-card) { background: #fff !important; }
+    .learning-section :is(.section-heading, .learner-node, .learning-hub, .learning-copy-card) :is(h2, h3, h4, p, span, strong, small, time, .eyebrow) { color: #0b1220 !important; }
+
+    /* Keep readable copy fully opaque during the shared section entrance. */
+    .sc-section.learning-section.vnm-reveal { opacity: 1; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--vnm-reveal-delay, 0ms); }
+    .sc-section.learning-section.vnm-reveal.is-visible { opacity: 1; }
+
     @media (max-width: 380px) {
       .sc-hero { padding-right: 15px; padding-left: 15px; }
       .sc-hero h1 { font-size: 32px; }
@@ -805,4 +834,5 @@ const romaniaResponses = [
       .sc-hero h1 span { opacity: 1; transform: none; }
     }
   </style>
+  <ProjectUpdates project="satul-conectat-romania" />
 </BaseLayout>

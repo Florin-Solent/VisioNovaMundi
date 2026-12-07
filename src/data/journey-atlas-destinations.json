@@ -1,0 +1,2058 @@
+{
+  "dataset": "Natural Earth populated places",
+  "citation": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/ ; https://github.com/nvkelso/natural-earth-vector/tree/master/geojson ; Added 2006–2009 marker coordinates cross-checked with OpenStreetMap Nominatim on 2026-12-01.",
+  "destinations": [
+    {
+      "id": "bargau-region",
+      "name": "Bârgău · mountains, pass and river",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "region",
+      "coordinates": [
+        25.02016,
+        47.26655
+      ],
+      "years": [
+        "2006"
+      ],
+      "coordinateNote": "Approximate regional marker; not an exact river or photo location.",
+      "evidenceNote": "Founder-confirmed Bârgău landscape memory · 2006; exact day and river name not recorded."
+    },
+    {
+      "id": "bistrita",
+      "name": "Bistrița",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        24.49639,
+        47.1327
+      ],
+      "years": [
+        "2006"
+      ],
+      "coordinateNote": "City-centre marker.",
+      "evidenceNote": "Founder-confirmed destination memory · 2006; exact day not recorded."
+    },
+    {
+      "id": "cluj-napoca",
+      "name": "Cluj-Napoca",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        23.58995,
+        46.76938
+      ],
+      "years": [
+        "2006"
+      ],
+      "coordinateNote": "City-centre marker.",
+      "evidenceNote": "Founder-confirmed destination memory · 2006; exact day not recorded."
+    },
+    {
+      "id": "otelu-rosu",
+      "name": "Oțelu Roșu",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        22.35774,
+        45.51983
+      ],
+      "years": [
+        "2007"
+      ],
+      "coordinateNote": "City-centre marker.",
+      "evidenceNote": "Founder-confirmed destination memory · 2007; exact day not recorded."
+    },
+    {
+      "id": "caransebes",
+      "name": "Caransebeș",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        22.21822,
+        45.41061
+      ],
+      "years": [
+        "2007"
+      ],
+      "coordinateNote": "City-centre marker.",
+      "evidenceNote": "Founder-confirmed destination memory · 2007; exact day not recorded."
+    },
+    {
+      "id": "lugoj",
+      "name": "Lugoj",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        21.90632,
+        45.68625
+      ],
+      "years": [
+        "2008"
+      ],
+      "coordinateNote": "City-centre marker.",
+      "evidenceNote": "Founder-confirmed destination memory · 2008; exact day not recorded."
+    },
+    {
+      "id": "motru",
+      "name": "Motru",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        22.96788,
+        44.8011
+      ],
+      "years": [
+        "2008"
+      ],
+      "coordinateNote": "City-centre marker.",
+      "evidenceNote": "Founder-confirmed destination memory · 2008; exact day not recorded."
+    },
+    {
+      "id": "poiana-marului-caras",
+      "name": "Poiana Mărului · Caraș-Severin",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "village",
+      "coordinates": [
+        22.54071,
+        45.40328
+      ],
+      "years": [
+        "2009",
+        "2019"
+      ],
+      "coordinateNote": "Village centroid; county specified by founder.",
+      "evidenceNote": "Founder-confirmed village memory · 2009; exact day not recorded."
+    },
+    {
+      "id": "timisoara",
+      "name": "Timișoara",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        21.223448,
+        45.758821
+      ],
+      "years": [
+        "2012",
+        "2013"
+      ]
+    },
+    {
+      "id": "szeged",
+      "name": "Szeged",
+      "countryCode": "HUN",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        20.150026,
+        46.250393
+      ],
+      "years": [
+        "2013"
+      ]
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -0.118668,
+        51.501941
+      ],
+      "years": [
+        "2014",
+        "2015",
+        "2016",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ]
+    },
+    {
+      "id": "ulm",
+      "name": "Ulm",
+      "countryCode": "DEU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        9.999999,
+        48.400391
+      ],
+      "years": [
+        "2016",
+        "2017",
+        "2018"
+      ]
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "countryCode": "FRA",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        2.33139,
+        48.868639
+      ],
+      "years": [
+        "2018"
+      ]
+    },
+    {
+      "id": "versailles",
+      "name": "Versailles",
+      "countryCode": "FRA",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        2.133348,
+        48.80047
+      ],
+      "years": [
+        "2018"
+      ]
+    },
+    {
+      "id": "amsterdam",
+      "name": "Amsterdam",
+      "countryCode": "NLD",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        4.914694,
+        52.351915
+      ],
+      "years": [
+        "2018",
+        "2024"
+      ]
+    },
+    {
+      "id": "edinburgh",
+      "name": "Edinburgh",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -3.219091,
+        55.948328
+      ],
+      "years": [
+        "2019",
+        "2022"
+      ]
+    },
+    {
+      "id": "glasgow",
+      "name": "Glasgow",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -4.252653,
+        55.876351
+      ],
+      "years": [
+        "2020"
+      ]
+    },
+    {
+      "id": "belfast",
+      "name": "Belfast",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -5.960034,
+        54.600012
+      ],
+      "years": [
+        "2020"
+      ]
+    },
+    {
+      "id": "dublin",
+      "name": "Dublin",
+      "countryCode": "IRL",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -6.250852,
+        53.335007
+      ],
+      "years": [
+        "2020"
+      ]
+    },
+    {
+      "id": "oxford",
+      "name": "Oxford",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -1.249986,
+        51.770418
+      ],
+      "years": [
+        "2021"
+      ]
+    },
+    {
+      "id": "cambridge",
+      "name": "Cambridge",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        0.116623,
+        52.200391
+      ],
+      "years": [
+        "2019"
+      ]
+    },
+    {
+      "id": "kolding",
+      "name": "Kolding",
+      "countryCode": "DNK",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        9.4722,
+        55.4937
+      ],
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "id": "frankfurt",
+      "name": "Frankfurt",
+      "countryCode": "DEU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        8.675015,
+        50.099977
+      ],
+      "years": [
+        "2020",
+        "2022"
+      ]
+    },
+    {
+      "id": "klagenfurt",
+      "name": "Klagenfurt",
+      "countryCode": "AUT",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        14.31002,
+        46.620344
+      ],
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "id": "ljubljana",
+      "name": "Ljubljana",
+      "countryCode": "SVN",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        14.514969,
+        46.055288
+      ],
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "id": "bled",
+      "name": "Bled",
+      "countryCode": "SVN",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        14.1146,
+        46.3683
+      ],
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "id": "kranjska-gora",
+      "name": "Kranjska Gora",
+      "countryCode": "SVN",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        13.7857,
+        46.484
+      ],
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "id": "warsaw",
+      "name": "Warsaw",
+      "countryCode": "POL",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        20.998054,
+        52.251947
+      ],
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "id": "new-york",
+      "name": "New York",
+      "countryCode": "USA",
+      "continent": "North America",
+      "kind": "city",
+      "coordinates": [
+        -73.981963,
+        40.751925
+      ],
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "id": "trieste",
+      "name": "Trieste",
+      "countryCode": "ITA",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        13.800026,
+        45.650378
+      ],
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "id": "barcelona",
+      "name": "Barcelona",
+      "countryCode": "ESP",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        2.181425,
+        41.385245
+      ],
+      "years": [
+        "2023"
+      ]
+    },
+    {
+      "id": "benidorm",
+      "name": "Benidorm",
+      "countryCode": "ESP",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -0.1225,
+        38.5411
+      ],
+      "years": [
+        "2023"
+      ]
+    },
+    {
+      "id": "tirana",
+      "name": "Tirana",
+      "countryCode": "ALB",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        19.818883,
+        41.327541
+      ],
+      "years": [
+        "2023"
+      ]
+    },
+    {
+      "id": "saranda",
+      "name": "Sarandë",
+      "countryCode": "ALB",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        19.999999,
+        39.877002
+      ],
+      "years": [
+        "2023"
+      ]
+    },
+    {
+      "id": "himare",
+      "name": "Himarë",
+      "countryCode": "ALB",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        19.7447,
+        40.1017
+      ],
+      "years": [
+        "2023"
+      ]
+    },
+    {
+      "id": "ksamil",
+      "name": "Ksamil",
+      "countryCode": "ALB",
+      "continent": "Europe",
+      "kind": "place",
+      "coordinates": [
+        19.999,
+        39.7689
+      ],
+      "years": [
+        "2023"
+      ]
+    },
+    {
+      "id": "porto",
+      "name": "Porto",
+      "countryCode": "PRT",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -8.621947,
+        41.151952
+      ],
+      "years": [
+        "2023"
+      ]
+    },
+    {
+      "id": "almada",
+      "name": "Almada",
+      "countryCode": "PRT",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -9.1569,
+        38.6795
+      ],
+      "years": [
+        "2023"
+      ]
+    },
+    {
+      "id": "faro",
+      "name": "Faro",
+      "countryCode": "PRT",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -7.933273,
+        37.01708
+      ],
+      "years": [
+        "2023"
+      ]
+    },
+    {
+      "id": "casablanca",
+      "name": "Casablanca",
+      "countryCode": "MAR",
+      "continent": "Africa",
+      "kind": "city",
+      "coordinates": [
+        -7.618313,
+        33.601922
+      ],
+      "years": [
+        "2023",
+        "2024"
+      ]
+    },
+    {
+      "id": "marrakech",
+      "name": "Marrakech",
+      "countryCode": "MAR",
+      "continent": "Africa",
+      "kind": "city",
+      "coordinates": [
+        -8.001933,
+        31.631939
+      ],
+      "years": [
+        "2023"
+      ]
+    },
+    {
+      "id": "rabat",
+      "name": "Rabat",
+      "countryCode": "MAR",
+      "continent": "Africa",
+      "kind": "city",
+      "coordinates": [
+        -6.836408,
+        34.025307
+      ],
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "id": "fes",
+      "name": "Fes",
+      "countryCode": "MAR",
+      "continent": "Africa",
+      "kind": "city",
+      "coordinates": [
+        -5.002323,
+        34.056546
+      ],
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "id": "asni",
+      "name": "Asni",
+      "countryCode": "MAR",
+      "continent": "Africa",
+      "kind": "place",
+      "coordinates": [
+        -7.97,
+        31.25
+      ],
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "id": "ouzooud",
+      "name": "Ouzoud Falls",
+      "countryCode": "MAR",
+      "continent": "Africa",
+      "kind": "place",
+      "coordinates": [
+        -6.72,
+        32.011
+      ],
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "id": "istanbul",
+      "name": "Istanbul",
+      "countryCode": "TUR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        29.008056,
+        41.106942
+      ],
+      "years": [
+        "2023"
+      ]
+    },
+    {
+      "id": "cairo",
+      "name": "Cairo",
+      "countryCode": "EGY",
+      "continent": "Africa",
+      "kind": "city",
+      "coordinates": [
+        31.248022,
+        30.051906
+      ],
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "id": "giza",
+      "name": "Giza",
+      "countryCode": "EGY",
+      "continent": "Africa",
+      "kind": "city",
+      "coordinates": [
+        31.190024,
+        30.009989
+      ],
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "id": "alexandria-egypt",
+      "name": "Alexandria",
+      "countryCode": "EGY",
+      "continent": "Africa",
+      "kind": "city",
+      "coordinates": [
+        29.9481,
+        31.202
+      ],
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "id": "luxor",
+      "name": "Luxor",
+      "countryCode": "EGY",
+      "continent": "Africa",
+      "kind": "city",
+      "coordinates": [
+        32.650038,
+        25.700019
+      ],
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "id": "abu-dhabi",
+      "name": "Abu Dhabi",
+      "countryCode": "ARE",
+      "continent": "Asia",
+      "kind": "city",
+      "coordinates": [
+        54.366593,
+        24.466684
+      ],
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "id": "dubai",
+      "name": "Dubai",
+      "countryCode": "ARE",
+      "continent": "Asia",
+      "kind": "city",
+      "coordinates": [
+        55.278029,
+        25.231942
+      ],
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "id": "larnaca",
+      "name": "Larnaca",
+      "countryCode": "CYP",
+      "continent": "Asia",
+      "kind": "city",
+      "coordinates": [
+        33.6233,
+        34.9229
+      ],
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "id": "valletta",
+      "name": "Valletta",
+      "countryCode": "MLT",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        14.514711,
+        35.899733
+      ],
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "id": "mdina",
+      "name": "Mdina",
+      "countryCode": "MLT",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        14.403,
+        35.8858
+      ],
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "id": "bologna",
+      "name": "Bologna",
+      "countryCode": "ITA",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        11.340021,
+        44.500422
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "san-marino",
+      "name": "San Marino",
+      "countryCode": "SMR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        12.44177,
+        43.936096
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "cannes",
+      "name": "Cannes",
+      "countryCode": "FRA",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        7.0128,
+        43.5513
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "saint-tropez",
+      "name": "Saint-Tropez",
+      "countryCode": "FRA",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        6.6407,
+        43.2677
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "monaco",
+      "name": "Monaco",
+      "countryCode": "MCO",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        7.406913,
+        43.739646
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "split",
+      "name": "Split",
+      "countryCode": "HRV",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        16.469992,
+        43.520404
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "supetar",
+      "name": "Supetar",
+      "countryCode": "HRV",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        16.55,
+        43.3847
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "mostar",
+      "name": "Mostar",
+      "countryCode": "BIH",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        17.820039,
+        43.350492
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "kravice",
+      "name": "Kravice Waterfalls",
+      "countryCode": "BIH",
+      "continent": "Europe",
+      "kind": "place",
+      "coordinates": [
+        17.605,
+        43.1575
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "dubrovnik",
+      "name": "Dubrovnik",
+      "countryCode": "HRV",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        18.091392,
+        42.660948
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "kotor",
+      "name": "Kotor",
+      "countryCode": "MNE",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        18.7712,
+        42.4247
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "budva",
+      "name": "Budva",
+      "countryCode": "MNE",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        18.8403,
+        42.2911
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "tunis",
+      "name": "Tunis",
+      "countryCode": "TUN",
+      "continent": "Africa",
+      "kind": "city",
+      "coordinates": [
+        10.179678,
+        36.802778
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "sidi-bou-said",
+      "name": "Sidi Bou Saïd",
+      "countryCode": "TUN",
+      "continent": "Africa",
+      "kind": "city",
+      "coordinates": [
+        10.3417,
+        36.8704
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "las-palmas",
+      "name": "Las Palmas de Gran Canaria",
+      "countryCode": "ESP",
+      "continent": "Africa",
+      "kind": "city",
+      "coordinates": [
+        -15.43,
+        28.1
+      ],
+      "years": [
+        "2026"
+      ]
+    },
+    {
+      "id": "la-laguna",
+      "name": "San Cristóbal de La Laguna",
+      "countryCode": "ESP",
+      "continent": "Africa",
+      "kind": "city",
+      "coordinates": [
+        -16.3159,
+        28.4893
+      ],
+      "years": [
+        "2026"
+      ]
+    },
+    {
+      "id": "flensburg",
+      "name": "Flensburg",
+      "countryCode": "DEU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        9.43332,
+        54.78375
+      ],
+      "years": [
+        "2025"
+      ],
+      "evidenceSummary": "The derived place index groups Flensburg and Glücksburg labels with several 2025 dates; it does not bind each date or media item to one town."
+    },
+    {
+      "id": "gluecksburg",
+      "name": "Glücksburg",
+      "countryCode": "DEU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        9.55218,
+        54.83503
+      ],
+      "years": [
+        "2025"
+      ],
+      "evidenceSummary": "The derived place index groups Flensburg and Glücksburg labels with several 2025 dates; it does not bind each date or media item to one town."
+    },
+    {
+      "id": "tenerife",
+      "name": "Tenerife (island)",
+      "countryCode": "ESP",
+      "continent": "Africa",
+      "kind": "island",
+      "coordinates": [
+        -16.57,
+        28.3
+      ],
+      "years": [
+        "2026"
+      ],
+      "evidenceSummary": "The archive label names Tenerife generally; this island-level marker is approximate and does not assign the post to a city."
+    },
+    {
+      "id": "parcul-copiilor-timisoara",
+      "name": "Parcul Copiilor",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "park",
+      "coordinates": [
+        21.23639,
+        45.75222
+      ],
+      "years": [
+        "2012"
+      ]
+    },
+    {
+      "id": "garana",
+      "name": "Gărâna",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "village",
+      "coordinates": [
+        22.0973564,
+        45.2277578
+      ],
+      "years": [
+        "2012"
+      ]
+    },
+    {
+      "id": "valiug",
+      "name": "Văliug",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "village",
+      "coordinates": [
+        22.03333,
+        45.23333
+      ],
+      "years": [
+        "2012",
+        "2013"
+      ]
+    },
+    {
+      "id": "dognecea",
+      "name": "Dognecea",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "village",
+      "coordinates": [
+        21.75,
+        45.266667
+      ],
+      "years": [
+        "2013",
+        "2014"
+      ]
+    },
+    {
+      "id": "soceni",
+      "name": "Soceni",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "village",
+      "coordinates": [
+        21.94758,
+        45.37276
+      ],
+      "years": [
+        "2013"
+      ]
+    },
+    {
+      "id": "trei-ape",
+      "name": "La Trei Ape",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "lake",
+      "coordinates": [
+        22.1352,
+        45.2163
+      ],
+      "years": [
+        "2013"
+      ]
+    },
+    {
+      "id": "edgware",
+      "name": "Edgware",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "location tag",
+      "coordinates": [
+        -0.27757,
+        51.61208
+      ],
+      "years": [
+        "2015"
+      ]
+    },
+    {
+      "id": "cascada-bigar",
+      "name": "Cascada Bigăr",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "natural landmark",
+      "coordinates": [
+        21.95953,
+        45.00348
+      ],
+      "years": [
+        "2014",
+        "2019"
+      ]
+    },
+    {
+      "id": "carbunari-sopotu-nou",
+      "name": "Cărbunari–Șopotu Nou",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "landscape region",
+      "coordinates": [
+        21.746535,
+        44.837339
+      ],
+      "years": [
+        "2014"
+      ]
+    },
+    {
+      "id": "baile-herculane",
+      "name": "Băile Herculane",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "spa town",
+      "coordinates": [
+        22.414167,
+        44.878611
+      ],
+      "years": [
+        "2014"
+      ]
+    },
+    {
+      "id": "stonehenge",
+      "name": "Stonehenge",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "heritage site",
+      "coordinates": [
+        -1.8572044372559,
+        51.183647254295
+      ],
+      "years": [
+        "2021"
+      ]
+    },
+    {
+      "id": "tower-of-london",
+      "name": "Tower of London",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "heritage site",
+      "coordinates": [
+        -0.076111,
+        51.508056
+      ],
+      "years": [
+        "2014"
+      ]
+    },
+    {
+      "id": "bath",
+      "name": "Bath",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -2.359,
+        51.381
+      ],
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "id": "cardiff",
+      "name": "Cardiff",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -3.1791,
+        51.4816
+      ],
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "id": "canterbury",
+      "name": "Canterbury",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        1.0789,
+        51.2759
+      ],
+      "years": [
+        "2023"
+      ]
+    },
+    {
+      "id": "budapest",
+      "name": "Budapest",
+      "countryCode": "HUN",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        19.040236,
+        47.497913
+      ],
+      "years": [
+        "2013"
+      ],
+      "evidenceSummary": "Founder-confirmed destination and year; the exact day and specific attractions are not established."
+    },
+    {
+      "id": "morahalom",
+      "name": "Mórahalom",
+      "countryCode": "HUN",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        19.885,
+        46.217
+      ],
+      "years": [
+        "2013"
+      ],
+      "evidenceSummary": "Founder-confirmed destination and year; the exact day and specific activities are not established."
+    },
+    {
+      "id": "copenhagen",
+      "name": "Copenhagen",
+      "countryCode": "DNK",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        12.568337,
+        55.676098
+      ],
+      "years": [
+        "2022"
+      ],
+      "evidenceSummary": "Founder-confirmed visit; Facebook album photo records dated 2 July 2022."
+    },
+    {
+      "id": "lisbon",
+      "name": "Lisbon",
+      "countryCode": "PRT",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -9.139337,
+        38.722252
+      ],
+      "years": [
+        "2023"
+      ],
+      "evidenceSummary": "Facebook place records from 30 October to 1 November 2023; personal attraction details are not established."
+    },
+    {
+      "id": "santa-cruz-de-tenerife",
+      "name": "Santa Cruz de Tenerife",
+      "countryCode": "ESP",
+      "continent": "Africa",
+      "kind": "city",
+      "coordinates": [
+        -16.251846,
+        28.463629
+      ],
+      "years": [
+        "2026"
+      ],
+      "evidenceSummary": "Facebook place records in February 2026; dates identify the archive records."
+    },
+    {
+      "id": "podgorica",
+      "name": "Podgorica",
+      "countryCode": "MNE",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        19.259364,
+        42.43042
+      ],
+      "years": [
+        "2025"
+      ],
+      "evidenceSummary": "Facebook place-index record in September 2025; the record date is not treated as an exact travel date."
+    },
+    {
+      "id": "prague",
+      "name": "Prague",
+      "countryCode": "CZE",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        14.42076,
+        50.08804
+      ],
+      "years": [
+        "2022",
+        "2023"
+      ]
+    },
+    {
+      "id": "athens",
+      "name": "Athens",
+      "countryCode": "GRC",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        23.72754,
+        37.98381
+      ],
+      "years": [
+        "2023"
+      ]
+    },
+    {
+      "id": "basel",
+      "name": "Basel",
+      "countryCode": "CHE",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        7.58858,
+        47.5596
+      ],
+      "years": [
+        "2021"
+      ]
+    },
+    {
+      "id": "vatican-city",
+      "name": "Vatican City",
+      "countryCode": "VAT",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        12.45339,
+        41.90292
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "hamburg",
+      "name": "Hamburg",
+      "countryCode": "DEU",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        9.9937,
+        53.5511
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "nice",
+      "name": "Nice",
+      "countryCode": "FRA",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        7.262,
+        43.7102
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "ile-saint-honorat",
+      "name": "Île Saint-Honorat",
+      "countryCode": "FRA",
+      "continent": "Europe",
+      "kind": "island",
+      "coordinates": [
+        7.064,
+        43.506
+      ],
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "id": "durdle-door",
+      "name": "Durdle Door",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "natural landmark",
+      "coordinates": [
+        -2.276,
+        50.621
+      ],
+      "years": [
+        "2019",
+        "2020"
+      ]
+    },
+    {
+      "id": "cheile-carasului",
+      "name": "Cheile Carașului",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "natural landmark",
+      "coordinates": [
+        21.86,
+        45.09
+      ],
+      "years": [
+        "2012"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "hateg",
+      "name": "Hațeg Country",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "region",
+      "coordinates": [
+        22.95,
+        45.61
+      ],
+      "years": [
+        "2019"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "muntele-mic",
+      "name": "Muntele Mic",
+      "countryCode": "ROU",
+      "continent": "Europe",
+      "kind": "mountain",
+      "coordinates": [
+        22.48,
+        45.42
+      ],
+      "years": [
+        "2019"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "laghi-di-fusine",
+      "name": "Laghi di Fusine",
+      "countryCode": "ITA",
+      "continent": "Europe",
+      "kind": "lake",
+      "coordinates": [
+        13.67,
+        46.47
+      ],
+      "years": [
+        "2022"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "florence",
+      "name": "Florence",
+      "countryCode": "ITA",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        11.2558,
+        43.7696
+      ],
+      "years": [
+        "2025"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "rome",
+      "name": "Rome",
+      "countryCode": "ITA",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        12.4964,
+        41.9028
+      ],
+      "years": [
+        "2025"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "venice",
+      "name": "Venice",
+      "countryCode": "ITA",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        12.3155,
+        45.4408
+      ],
+      "years": [
+        "2025"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "tangier",
+      "name": "Tangier",
+      "countryCode": "MAR",
+      "continent": "Africa",
+      "kind": "city",
+      "coordinates": [
+        -5.834,
+        35.7595
+      ],
+      "years": [
+        "2024"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "birmingham",
+      "name": "Birmingham",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -1.8904,
+        52.4862
+      ],
+      "years": [
+        "2023"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "bournemouth",
+      "name": "Bournemouth",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -1.8795,
+        50.7192
+      ],
+      "years": [
+        "2022"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "seven-sisters",
+      "name": "Brighton · Seven Sisters",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "coast",
+      "coordinates": [
+        0.16,
+        50.76
+      ],
+      "years": [
+        "2022"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "bristol",
+      "name": "Bristol",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -2.5879,
+        51.4545
+      ],
+      "years": [
+        "2022"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "clacton-on-sea",
+      "name": "Clacton-on-Sea",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "seaside town",
+      "coordinates": [
+        1.1555,
+        51.7898
+      ],
+      "years": [
+        "2021",
+        "2022"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "goring-on-thames",
+      "name": "Goring-on-Thames",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "village",
+      "coordinates": [
+        -1.137,
+        51.522
+      ],
+      "years": [
+        "2024"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "isle-of-wight",
+      "name": "Isle of Wight",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "island",
+      "coordinates": [
+        -1.3,
+        50.69
+      ],
+      "years": [
+        "2021"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "liverpool",
+      "name": "Liverpool",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -2.9916,
+        53.4084
+      ],
+      "years": [
+        "2023"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "margate",
+      "name": "Margate",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "seaside town",
+      "coordinates": [
+        1.3862,
+        51.3813
+      ],
+      "years": [
+        "2021",
+        "2022"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "portsmouth",
+      "name": "Portsmouth",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -1.088,
+        50.8198
+      ],
+      "years": [
+        "2021"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "southend-on-sea",
+      "name": "Southend-on-Sea",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "seaside town",
+      "coordinates": [
+        0.711,
+        51.5459
+      ],
+      "years": [
+        "2021"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "stoke-on-trent",
+      "name": "Stoke-on-Trent",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        -2.1794,
+        53.0027
+      ],
+      "years": [
+        "2017",
+        "2023"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "thorpe-park",
+      "name": "Thorpe Park",
+      "countryCode": "GBR",
+      "continent": "Europe",
+      "kind": "theme park",
+      "coordinates": [
+        -0.5135,
+        51.404
+      ],
+      "years": [
+        "2022"
+      ],
+      "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    }
+  ],
+  "countryLabels": [
+    {
+      "countryCode": "ROU",
+      "name": "Romania",
+      "coordinates": [
+        26.098001,
+        44.435318
+      ]
+    },
+    {
+      "countryCode": "HUN",
+      "name": "Hungary",
+      "coordinates": [
+        19.081375,
+        47.501952
+      ]
+    },
+    {
+      "countryCode": "GBR",
+      "name": "United Kingdom",
+      "coordinates": [
+        -0.118668,
+        51.501941
+      ]
+    },
+    {
+      "countryCode": "DEU",
+      "name": "Germany",
+      "coordinates": [
+        13.399603,
+        52.523765
+      ]
+    },
+    {
+      "countryCode": "FRA",
+      "name": "France",
+      "coordinates": [
+        2.33139,
+        48.868639
+      ]
+    },
+    {
+      "countryCode": "NLD",
+      "name": "Netherlands",
+      "coordinates": [
+        4.914694,
+        52.351915
+      ]
+    },
+    {
+      "countryCode": "IRL",
+      "name": "Ireland",
+      "coordinates": [
+        -6.250852,
+        53.335007
+      ]
+    },
+    {
+      "countryCode": "DNK",
+      "name": "Denmark",
+      "coordinates": [
+        12.56154,
+        55.68051
+      ]
+    },
+    {
+      "countryCode": "AUT",
+      "name": "Austria",
+      "coordinates": [
+        16.364693,
+        48.201961
+      ]
+    },
+    {
+      "countryCode": "SVN",
+      "name": "Slovenia",
+      "coordinates": [
+        14.514969,
+        46.055288
+      ]
+    },
+    {
+      "countryCode": "CZE",
+      "name": "Czechia",
+      "coordinates": [
+        14.464034,
+        50.085283
+      ]
+    },
+    {
+      "countryCode": "POL",
+      "name": "Poland",
+      "coordinates": [
+        20.998054,
+        52.251947
+      ]
+    },
+    {
+      "countryCode": "USA",
+      "name": "United States of America",
+      "coordinates": [
+        -77.011364,
+        38.901495
+      ]
+    },
+    {
+      "countryCode": "ITA",
+      "name": "Italy",
+      "coordinates": [
+        12.481313,
+        41.897902
+      ]
+    },
+    {
+      "countryCode": "GRC",
+      "name": "Greece",
+      "coordinates": [
+        23.731375,
+        37.985272
+      ]
+    },
+    {
+      "countryCode": "ESP",
+      "name": "Spain",
+      "coordinates": [
+        -3.685298,
+        40.401972
+      ]
+    },
+    {
+      "countryCode": "ALB",
+      "name": "Albania",
+      "coordinates": [
+        19.818883,
+        41.327541
+      ]
+    },
+    {
+      "countryCode": "PRT",
+      "name": "Portugal",
+      "coordinates": [
+        -9.146812,
+        38.724669
+      ]
+    },
+    {
+      "countryCode": "MAR",
+      "name": "Morocco",
+      "coordinates": [
+        -6.836408,
+        34.025307
+      ]
+    },
+    {
+      "countryCode": "TUR",
+      "name": "Turkey",
+      "coordinates": [
+        32.862446,
+        39.929184
+      ]
+    },
+    {
+      "countryCode": "EGY",
+      "name": "Egypt",
+      "coordinates": [
+        31.248022,
+        30.051906
+      ]
+    },
+    {
+      "countryCode": "ARE",
+      "name": "United Arab Emirates",
+      "coordinates": [
+        54.366593,
+        24.466684
+      ]
+    },
+    {
+      "countryCode": "CYP",
+      "name": "Cyprus",
+      "coordinates": [
+        33.366635,
+        35.166677
+      ]
+    },
+    {
+      "countryCode": "MLT",
+      "name": "Malta",
+      "coordinates": [
+        14.514711,
+        35.899733
+      ]
+    },
+    {
+      "countryCode": "SMR",
+      "name": "San Marino",
+      "coordinates": [
+        12.44177,
+        43.936096
+      ]
+    },
+    {
+      "countryCode": "MCO",
+      "name": "Monaco",
+      "coordinates": [
+        7.406913,
+        43.739646
+      ]
+    },
+    {
+      "countryCode": "HRV",
+      "name": "Croatia",
+      "coordinates": [
+        15.999995,
+        45.800007
+      ]
+    },
+    {
+      "countryCode": "BIH",
+      "name": "Bosnia and Herzegovina",
+      "coordinates": [
+        18.383002,
+        43.850022
+      ]
+    },
+    {
+      "countryCode": "MNE",
+      "name": "Montenegro",
+      "coordinates": [
+        19.266307,
+        42.465973
+      ]
+    },
+    {
+      "countryCode": "TUN",
+      "name": "Tunisia",
+      "coordinates": [
+        10.179678,
+        36.802778
+      ]
+    }
+  ],
+  "editorialNote": "Place references and year labels do not by themselves verify travel or visits to specific attractions."
+}

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectUpdates from "../components/ProjectUpdates.astro";
 
 const benefits = [
   {
@@ -29,6 +30,10 @@ const benefits = [
   title="Vialora Voyage"
   description="Vialora Voyage is a premium travel-grooming concept designed to stay packed between trips."
 >
+  <figure class="project-concept-visual">
+    <img src="/images/vialora-voyage-concept.webp" alt="Concept visual of an unbranded compact travel-grooming kit arranged beside an open carry-on in a sunlit room." loading="eager" decoding="async" width="1536" height="1024" data-project-image />
+    <figcaption>Concept visual · exploratory travel-grooming format</figcaption>
+  </figure>
   <section class="conceptHero voyageHero">
     <div class="heroCopy">
       <p class="eyebrow">Founder-led concept · Early concept development</p>
@@ -44,7 +49,7 @@ const benefits = [
     </aside>
   </section>
 
-  <p class="ownershipNote">Founder-led concepts being developed alongside the wider Visio Nova Mundi ecosystem.</p>
+  <p class="ownershipNote">Founder-led concept developed alongside the wider Visio Nova Mundi ecosystem. It is not presented as a CIC-operated programme; a separate legal or operating entity is not established in the current public project record.</p>
   <p class="separationNote">Vialora Voyage is a separate concept from the Vialora fragrance project.</p>
 
   <section class="section benefitsSection" aria-labelledby="benefits-heading">
@@ -65,8 +70,8 @@ const benefits = [
 
   <section class="developmentSection" aria-labelledby="next-step-heading">
     <div>
-      <p class="eyebrow">Project updates</p>
-      <h2 id="next-step-heading">See the concept timeline.</h2>
+      <p class="eyebrow">Project timeline</p>
+      <h2 id="next-step-heading">Follow the concept timeline.</h2>
       <p>Follow the documented steps as the travel-grooming idea develops.</p>
     </div>
     <div class="actions">
@@ -109,4 +114,5 @@ const benefits = [
     @media(max-width:800px){.conceptHero{grid-template-columns:1fr}.developmentSection{flex-direction:column;align-items:stretch}}
     @media(max-width:600px){.benefitGrid{grid-template-columns:1fr}.benefitCard{min-height:0}.developmentSection{padding:18px}.actions{flex-direction:column}.btn{width:100%;white-space:normal;text-align:center}}
   </style>
+  <ProjectUpdates project="vialora-voyage" />
 </BaseLayout>

@@ -1,43 +1,31 @@
-# Astro Starter Kit: Minimal
+# Visio Nova Mundi CIC website
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Source for https://www.visionovamundi.com/, the public website of Visio Nova Mundi Community Interest Company (company no. 16947678).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Built with [Astro](https://astro.build/) and hosted on Cloudflare Pages. A push or merge to `master` deploys to production, so work on a branch and get release approval first.
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro project, you'll see the following folders and files:
+Use the exact Node.js version in `.node-version`. On Windows, run commands through `scripts/with-node.ps1` so a fresh shell and any worktree selects the verified user-local runtime without changing the system PATH. Cloudflare Pages and GitHub Actions read the same repository version file.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+| Command | What it does |
+| :-- | :-- |
+| `npm ci` | Install the exact dependency versions from the lockfile |
+| `npm run dev` | Start a local dev server at `localhost:4321` |
+| `npm run build` | Build the static site into `./dist/` |
+| `npm run preview` | Serve the built site locally |
+| `npm run release:check` | Build and run browser QA (no deployment) |
+| `npm run verify:production` | Read-only checks against the live site |
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Where things live
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `src/pages/` has one `.astro` file per route.
+- `src/layouts/BaseLayout.astro` holds the shared header, footer, design tokens, fonts and page scripts.
+- `src/scripts/home-world.ts` is the homepage 3D Earth (Three.js); `src/scripts/cosmic-world.ts` and `unity-house-world.ts` power the Clandestinus and Services scenes.
+- `src/data/projects.ts` lists every project and its public status.
+- `src/data/project-updates.ts` holds dated project updates. Add only updates backed by project records or published evidence.
+- `public/fonts/` contains Atkinson Hyperlegible Next (SIL Open Font License, see `OFL.txt`).
 
-Any static assets, like images, can be placed in the `public/` directory.
+## VNM release workflow
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Read [Deployment policy](DEPLOYMENT_POLICY.md), [Production manifest](PRODUCTION.md), and [Release QA](docs/release-qa.md). Use `npm run release:check` for local build and browser QA, and `npm run verify:production` for read-only public verification. Neither command deploys.
