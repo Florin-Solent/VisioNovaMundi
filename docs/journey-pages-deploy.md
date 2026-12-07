@@ -66,3 +66,18 @@ Tested commit: `1d08915703f9c11524f326f5e24883aaf26ac8c5` on `release/journey-v3
 - Media check, same-origin: Range/MIME OK for 158/158 films, 483/483 gallery images decoded, 19/19 licensed photographs credited, axe clean, no film downloaded at initial load.
 - Playback and seeking: the first run of the media step on this commit failed 4 desktop seek samples (`v-2344`, `v-944`, `v-922`, `v-930`, contiguous in the sample order) while the laptop was also being used for browser work; mobile passed 10/10. Two unchanged re-runs on an idle laptop (rc-20261207-014247, rc-20261207-014621) passed 10/10 on both viewports, the second as a complete runner pass (ALL STEPS PASSED). The earlier commits' media runs also passed. The cause is attributed to environmental load, which is not proven; the check was not weakened. Re-run the media check on an idle machine before the hosted preview.
 - R2 option build: 505 references under the versioned R2 domain, passed (R2 stays optional and inactive).
+
+## Hosted release phase (2026-12-07)
+
+### Contractual evidence and accepted risk
+- Cloudflare Developer Week 2023 wrap-up (22 May 2023), https://blog.cloudflare.com/developer-week-2023-wrap-up/ : in the "Goodbye, section 2.8" entry Pages is named with Images, R2 and Stream among the Developer Platform services whose content may be delivered through the CDN, including video and other large files. This supports, but does not explicitly confirm, Free-plan Pages use.
+- Current Service-Specific Terms (CDN section) and the "Delivering videos with Cloudflare" page still require a paid/Developer Platform service for video via the CDN. Remaining ambiguity: whether a Free-plan Pages project counts as that service. Likely consequence of a violation: warning, redirect or limit, not billing.
+- Community enquiry (no staff reply as of 11:31 Berlin): checked once daily; does not block the preview.
+- Founder decision 2026-12-07 11:31 Berlin: residual hosting risk accepted for the controlled preview stage. Production release still needs separate approval.
+
+### Hosted preview verification
+- Preview 1, https://5ea025ce.visionovamundi.pages.dev (commit 3d9aa24): media integrity 505/505, but Cloudflare Pages ignored Range (HTTP 200, no Accept-Ranges). Seeking failed on 20/20 sampled films (desktop and mobile). Genuine defect: browsers cannot seek and iOS Safari may not play MP4 without 206.
+- Fix e9d098d: `functions/journey-media/[[path]].js` (Pages Function, /journey-media/* only) answers Range with 206/416 and sets Accept-Ranges. Free Pages Functions allowance: 100,000 requests/day. Also: hosted check counts same-origin refs; deploy script commit message has no spaces. Site content and the 505 media files are unchanged.
+- Preview 2, https://fff13e5f.visionovamundi.pages.dev (commit e9d098d, alias rc2-preview.visionovamundi.pages.dev): remote sha256 505/505; Range 206 + video MIME 158/158 (desktop and mobile); playback + seek 10/10 sampled films on each viewport; galleries decoded 483/483; credits 19/19; 158 film buttons; axe serious/critical none; LCP 1140 ms, CLS 0, 0 film downloads on initial load; 151 chapters; X-Robots-Tag noindex, nofollow; unlisted media path 404; artifact 597 files, 360.7 MiB, largest 15.7 MiB.
+- Production unchanged: www.visionovamundi.com serves deployment bb9825e2 (master 645523a); rollback target 912d0d68 (d80ff5f). No Git-triggered deployment replaced it.
+- Open note: Git auto-deploy of `master` remains enabled; the CF_PAGES guard makes any such build fail rather than replace production. Disabling automatic production deployments needs founder approval.
