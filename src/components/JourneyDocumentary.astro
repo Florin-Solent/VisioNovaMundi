@@ -189,6 +189,9 @@ const yearViews = years.map((year) => {
 });
 const currentYear = "2023";
 const finalePhoto = mediaUrl("a-a972d31fee899a01bd99.jpg");
+const heroPhoto = mediaUrl("p-1418.jpg");
+const finaleStrip = ["p-1819.jpg", "p-1585.jpg", "p-1418.jpg", "p-406.jpg", "p-2060.jpg", "p-372.jpg", "p-1379.jpg", "p-2291.jpg"].map((file) => mediaUrl(file)).filter(Boolean);
+let featureCount = 0;
 const openingPortrait = approvedPhotos["london-earth"];
 const clips = [
   { name: "edinburgh-06", title: "Edinburgh", cap: "Still water beneath bare winter branches" },
@@ -213,7 +216,7 @@ const featuredFilms = [
 ---
 
 <div class="journey-documentary" data-journey-documentary>
-  <header class="journey-intro">
+  <header class="journey-intro" style={heroPhoto ? `--hero-photo:url(${heroPhoto})` : undefined}>
     <div class="intro-inner">
       <div>
         <p class="eyebrow">Visio Nova Mundi presents</p>
@@ -224,6 +227,8 @@ const featuredFilms = [
     </div>
   </header>
 
+  <nav class="act-rail" aria-label="Journey acts"><a href="#journey-prologue" data-act-link="journey-prologue"><span>I</span><em>Prologue</em></a><a href="#journey-act-2" data-act-link="journey-act-2"><span>II</span><em>Travel</em></a><a href="#journey-act-3" data-act-link="journey-act-3"><span>III</span><em>Motion</em></a><a href="#journey-act-4" data-act-link="journey-act-4"><span>IV</span><em>Education</em></a><a href="#journey-act-5" data-act-link="journey-act-5"><span>V</span><em>Compassion</em></a><a href="#journey-act-6" data-act-link="journey-act-6"><span>VI</span><em>Onward</em></a></nav>
+  <div class="journey-progress" aria-hidden="true"><i></i></div>
   <div class="journey-documentary__content">
     <section class="journey-prologue" id="journey-prologue" aria-labelledby="journey-prologue-title">
       <div class="prologue-inner" data-reveal>
@@ -235,9 +240,9 @@ const featuredFilms = [
       </div>
     </section>
 
-    <p class="thread-line" data-reveal>Wherever the road led, the same dream travelled with me: that one day I would be able to help people.</p>
+    <div class="act-bridge" style="--top:#123a63;--bottom:#f8fafc"><span class="bridge-num" aria-hidden="true">II</span><p data-reveal>Wherever the road led, the same dream travelled with me: that one day I would be able to help people.</p></div>
 
-    <section class="journey-explorer" aria-labelledby="journey-range-title">
+    <section class="journey-explorer" id="journey-act-2" aria-labelledby="journey-range-title">
       <div class="range-heading">
         <div><p class="eyebrow">Act II · Travel opened my eyes</p><h2 id="journey-range-title">2006 <span>—</span> 2026</h2></div>
         <p>One year at a time. Countries first, then the cities and places within.</p>
@@ -273,7 +278,7 @@ const featuredFilms = [
                   <section class="country-panel" id={`country-${year}-${fold(group.country).replace(/ /g, "-")}`} data-country-panel={fold(group.country)} role="tabpanel" aria-label={`${group.country} · ${year}`} hidden={group.country !== defaultCountry}>
                     <header class="country-heading"><div><p class="eyebrow">{year} · destination chapters</p><h3>{group.country}</h3></div><p>{group.places.length} {group.places.length === 1 ? "place" : "places"}</p></header>
                     <div class="destination-grid">
-                      {group.places.map((place) => {
+                      {group.places.map((place, placeIndex) => {
                         const story = place.story;
                         const sections = story?.sections || [];
                         const description = story?.intro || "";
@@ -292,9 +297,13 @@ const featuredFilms = [
                         const morePhotos = hero?.type === "photo" && photos[0] ? photos.slice(1) : photos;
                         const moreSupport = hero?.type === "support" ? support.slice(1) : [];
                         const moreFilms = hero?.type === "film" ? films.slice(1) : films;
+                        const originalCount = photos.filter((item: any) => !item.still).length;
+                        const lead = placeIndex === 0 && ((hero?.type === "photo" && (hero.still ? group.places.length >= 3 : originalCount < 2)) || (hero?.type === "support" && group.places.length >= 3));
+                        const feature = (hero?.type === "photo" && !hero.still && originalCount >= 2) || lead;
+                        const flip = feature && featureCount++ % 2 === 1;
                         const counts = [photos.length && `${photos.length} ${photos.length === 1 ? "photograph" : "photographs"}`, films.length && `${films.length} ${films.length === 1 ? "film" : "films"}`].filter(Boolean).join(" · ");
                         return (
-                          <article class:list={["destination-card", !hero && "destination-card--written"]} id={place.anchor} data-destination-card>
+                          <article class:list={["destination-card", !hero && "destination-card--written", feature && "destination-card--feature", lead && "destination-card--lead", flip && "is-flip"]} id={place.anchor} data-destination-card>
                             {hero?.type === "photo" ? <figure class="destination-photo">
                               <button type="button" class="photo-open" data-lightbox-src={hero.src} data-lightbox-alt={hero.alt} data-lightbox-caption={hero.alt} data-lightbox-credit={hero.still ? `A frame from my film · ${label}` : `Florin · ${label}`} aria-label={`View photograph: ${hero.alt}`}>
                                 <img class="backdrop" src={hero.src} alt="" aria-hidden="true" loading="lazy" decoding="async" /><img src={hero.src} srcset={hero.srcset} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 32vw" alt={hero.alt} loading="lazy" decoding="async" />
@@ -354,18 +363,18 @@ const featuredFilms = [
       </details>
     </section>
 
-    <p class="thread-line" data-reveal>Between the places there was movement: water, light, streets, and the quiet in-between moments.</p>
+    <div class="act-bridge" style="--top:#f8fafc;--bottom:#0b1f3a"><span class="bridge-num" aria-hidden="true">III</span><p data-reveal>Between the places there was movement: water, light, streets, and the quiet in-between moments.</p></div>
 
-    <section class="motion-section" aria-labelledby="motion-title">
+    <section class="motion-section" id="journey-act-3" aria-labelledby="motion-title">
       <div class="motion-heading"><p class="eyebrow">Act III · Moments in motion</p><h2 id="motion-title">A journey in motion</h2><p>{featuredFilms.length ? "Moments I filmed along the way." : "Quiet water, gardens, architecture and city reflections."}</p></div>
       <div class="motion-grid">
         {featuredFilms.length ? featuredFilms.map((film) => <figure class="motion-card"><video muted loop playsinline controls preload="none" poster={film.poster} aria-label={`${film.title}: ${film.cap}`}><source src={film.src} type="video/mp4" /></video><figcaption><strong>{film.title}</strong><span>{film.cap}</span></figcaption></figure>) : clips.map((clip) => <figure class="motion-card" data-clip-frame><video data-clip muted loop playsinline controls preload="none" poster={`/images/journey/cinematic/${clip.name}-poster.webp`} aria-label={`${clip.title}: ${clip.cap}. Silent clip.`}><source src={`/media/journey/cinematic/${clip.name}.webm`} data-src={`/media/journey/cinematic/${clip.name}.webm`} type="video/webm" /><source src={`/media/journey/cinematic/${clip.name}.mp4`} data-src={`/media/journey/cinematic/${clip.name}.mp4`} type="video/mp4" /></video><p class="clip-status" data-clip-status role="status" aria-live="polite" hidden>This clip could not be played. Its still image remains available.</p><button class="clip-retry" data-clip-retry type="button" hidden>Retry this clip</button><figcaption><strong>{clip.title}</strong><span>{clip.cap}</span></figcaption></figure>)}
       </div>
     </section>
 
-    <p class="thread-line" data-reveal>The more I saw, the more I wanted to understand.</p>
+    <div class="act-bridge" style="--top:#0b1f3a;--bottom:#f3f7fb"><span class="bridge-num" aria-hidden="true">IV</span><p data-reveal>The more I saw, the more I wanted to understand.</p></div>
 
-    <section class="journey-vision" aria-labelledby="journey-vision-title">
+    <section class="journey-vision" id="journey-act-4" aria-labelledby="journey-vision-title">
       <div class="vision-inner" data-reveal>
         <p class="act-label">Act IV <span aria-hidden="true">·</span> Education expanded my horizons</p>
         <h2 id="journey-vision-title">Learning changes how we see the world</h2>
@@ -375,7 +384,7 @@ const featuredFilms = [
           <p>Life has also taught me resilience, independence, compassion and forgiveness. These are values I continue to learn from and carry into the future.</p>
         </div>
         <a class="vision-link" href="/about/#education-innovation">Education and innovation interests <span aria-hidden="true">↗</span></a>
-        <div class="vision-vnm">
+        <div class="vision-vnm" id="journey-act-5">
           <p class="thread-line thread-line--dark" data-reveal>Through all of it, I never stopped dreaming that one day I would be able to help people. That dream is the vision behind Visio Nova Mundi.</p>
           <p class="act-label">Act V <span aria-hidden="true">·</span> Compassion gave my dreams a purpose</p>
           <p class="vision-mark">Visio Nova Mundi</p>
@@ -390,12 +399,17 @@ const featuredFilms = [
       </div>
     </section>
 
-    <section class="journey-close" aria-labelledby="journey-close-title" style={finalePhoto ? `--finale-photo:url(${finalePhoto})` : undefined}>
-      <p class="act-label">Act VI <span aria-hidden="true">·</span> The journey continues</p>
-      <h2 id="journey-close-title">The journey continues.</h2>
-      <p class="finale-lines"><span>Travel opened my eyes.</span> <span>Education expanded my horizons.</span> <span>Compassion gave my dreams a purpose.</span></p>
-      <p class="finale-brand">Visio Nova Mundi <span>A New Vision of the World</span></p>
-      <a href="/about/">Meet the founder <span aria-hidden="true">↗</span></a>
+    <section class="journey-close" id="journey-act-6" aria-labelledby="journey-close-title" style={finalePhoto ? `--finale-photo:url(${finalePhoto})` : undefined}>
+      {finaleStrip.length > 0 && <div class="finale-strip" aria-hidden="true"><div class="finale-track">{[...finaleStrip, ...finaleStrip].map((src) => <img src={src} alt="" loading="lazy" decoding="async" />)}</div></div>}
+      <div class="finale-inner">
+        <p class="act-label">Act VI <span aria-hidden="true">·</span> The journey continues</p>
+        <h2 id="journey-close-title">The journey continues.</h2>
+        <p class="finale-lines" data-reveal><span>Travel opened my eyes.</span> <span>Education expanded my horizons.</span> <span>Compassion gave my dreams a purpose.</span></p>
+        <div class="finale-route" data-reveal aria-hidden="true"><svg viewBox="0 0 600 90" preserveAspectRatio="none"><path pathLength="1" d="M4 78 C 120 78, 170 20, 300 38 S 480 70, 586 12" /><circle cx="586" cy="12" r="5" /></svg></div>
+        <p class="finale-beginning" data-reveal>This is not an ending. It is where the next road begins, and Visio Nova Mundi is the beginning of something greater.</p>
+        <p class="finale-brand">Visio Nova Mundi <span>A New Vision of the World</span></p>
+        <a href="/about/">Meet the founder <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
     <p class="image-note">{featuredFilms.length ? "The photographs and films in these chapters are my own. A few early chapters, whose albums were lost, use credited photographs by other photographers until mine are recovered." : "The photographs in these chapters come from my own travels."}</p>
   </div>
@@ -738,6 +752,79 @@ const featuredFilms = [
   .destination-photo img:not(.backdrop){transition:transform 1.2s ease}
   .destination-card:hover .destination-photo img:not(.backdrop){transform:scale(1.015)}
   @media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}.destination-card:hover .destination-photo img{transform:none}}
+
+  /* Cinematic visual pass */
+  .journey-intro{position:relative;overflow:hidden;background:#0b1f3a;padding:0 clamp(1.25rem,5vw,5rem)}
+  .journey-intro:before{content:"";position:absolute;inset:-4%;background:linear-gradient(180deg,rgba(11,31,58,.55) 0%,rgba(11,31,58,.35) 40%,rgba(11,31,58,.92) 100%),linear-gradient(90deg,rgba(11,31,58,.8),rgba(11,31,58,.1) 70%),var(--hero-photo,none) center/cover;animation:kenburns 28s ease-in-out infinite alternate}
+  .journey-intro .intro-inner{position:relative;min-height:clamp(380px,64vh,620px);align-items:end;padding:clamp(3rem,8vh,5rem) 0 clamp(2rem,5vh,3.5rem)}
+  .journey-intro h1{font-size:clamp(2.8rem,6.5vw,5.5rem);text-shadow:0 2px 30px #0b1f3a99}
+  .journey-intro .intro-thought{font:italic 400 clamp(1rem,1.6vw,1.3rem)/1.7 var(--j-serif);text-align:right;text-shadow:0 1px 18px #0b1f3a}
+  @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07) translateY(-1.5%)}}
+  .act-bridge{position:relative;display:grid;place-items:center;align-content:center;gap:.8rem;min-height:clamp(320px,52vh,460px);padding:3rem 1.4rem;text-align:center;background:linear-gradient(180deg,var(--top) 0%,#0b1f3a 40%,#0b1f3a 60%,var(--bottom) 100%)}
+  .act-bridge .bridge-num{font:400 clamp(3rem,8vw,6rem)/1 var(--j-serif);color:transparent;-webkit-text-stroke:1px #6f9be0;letter-spacing:.04em}
+  .act-bridge p{max-width:30ch;margin:0;font:italic 400 clamp(1.3rem,2.8vw,2rem)/1.45 var(--j-serif);color:#eaf2ff}
+  .motion-section{background:#0b1f3a;padding-block:1rem 3.5rem}
+  .motion-heading .eyebrow{color:#8fb8ff}.motion-heading h2{color:#fff}.motion-heading>p:last-child{color:#b9cdea}
+  .motion-card{border-color:#1d4268;background:#10294a}
+  .motion-card figcaption{color:#eaf2ff}.motion-card figcaption span{color:#9fb7d6}
+  .destination-grid{grid-auto-flow:row dense;gap:1.2rem}
+  .destination-card--feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:0;border-radius:22px;background:linear-gradient(160deg,#f3f7fb,#dbe8f7);box-shadow:0 30px 70px #0b1f3a22}
+  .destination-card--feature.is-flip{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+  .destination-card--feature.is-flip .destination-photo{order:2}
+  .destination-card--feature .destination-photo{background:#0b1f3a}
+  .destination-card--feature .destination-photo .photo-open{aspect-ratio:auto;height:100%;min-height:clamp(340px,40vw,560px)}
+  .destination-card--feature .destination-photo .photo-open img:not(.backdrop){position:absolute;inset:0;height:100%;object-fit:contain}
+  .destination-card--feature .destination-photo .photo-open img.is-wide:not(.backdrop){object-fit:cover}
+  .destination-card--feature .destination-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem .8rem;border:0;background:linear-gradient(transparent,#0b1f3acc);color:#fff}
+  .destination-card--feature .destination-photo figcaption small{color:#dbe8f7}
+  .destination-card--feature .destination-copy{align-self:center;padding:clamp(1.4rem,3vw,2.8rem)}
+  .destination-card--feature .destination-copy h4{font-size:clamp(1.9rem,3vw,2.8rem);letter-spacing:-.02em}
+  .destination-card--feature .destination-description{font:400 1.08rem/1.7 var(--j-serif)}
+  .destination-card--feature .destination-photo figcaption .photo-credit{color:#e6f0fc!important;font-size:.7rem!important}
+  .destination-card--feature .destination-photo figcaption{text-shadow:0 1px 8px #0b1f3a}
+  .destination-card--feature:has(.story-details[open]),.destination-card--feature.is-flip:has(.story-details[open]){grid-template-columns:1fr}
+  .destination-card--feature:has(.story-details[open]) .destination-photo{order:0}
+  .destination-card--feature:has(.story-details[open]) .destination-photo .photo-open{height:auto;min-height:0;aspect-ratio:16/8}
+  .journey-vision .vision-vnm{margin-top:3.5rem;padding:clamp(2rem,5vw,3.5rem);border:0;border-radius:24px;background:radial-gradient(120% 90% at 85% 0%,#2563eb66,transparent 60%),linear-gradient(160deg,#0b1f3a,#123a63);color:#eaf2ff;box-shadow:0 30px 80px #0b1f3a40}
+  .journey-vision .vision-vnm .thread-line--dark{color:#cfe1ff}
+  .journey-vision .vision-vnm .act-label{color:#8fb8ff}
+  .journey-vision .vision-vnm .vision-mark{color:#fff;font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.02em}
+  .journey-vision .vision-vnm .vision-statement{color:#cfe1ff}
+  .journey-vision .vision-vnm .vision-projects{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .journey-vision .vision-vnm .vision-projects li{padding:1.1rem;border:1px solid #2a5a9a;border-radius:14px;background:#ffffff0f}
+  .journey-vision .vision-vnm .vision-projects a{color:#fff}.journey-vision .vision-vnm .vision-projects span{color:#b9cdea}.journey-vision .vision-vnm .vision-small{color:#9fb7d6}
+  .journey-close .finale-brand{margin:1.8rem 0 1.4rem}
+  .destination-card--lead{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+  .destination-card--lead.is-flip{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+  .destination-card--lead .destination-photo .photo-open{min-height:clamp(380px,34vw,500px)}
+  .journey-close{display:grid;place-items:center;min-height:min(96vh,860px);padding:clamp(6rem,14vh,9rem) 1.2rem 4rem}
+  .journey-close:before{animation:kenburns 30s ease-in-out infinite alternate;inset:-4%;background:linear-gradient(180deg,#0b1f3a 0%,rgba(11,31,58,.72) 40%,rgba(11,31,58,.94) 100%),var(--finale-photo,none) center/cover}
+  .journey-close:after{content:"";position:absolute;left:0;right:0;top:0;height:160px;background:linear-gradient(#e3edf9,rgba(227,237,249,0));z-index:1;pointer-events:none}
+  .finale-strip{position:absolute;left:0;right:0;top:clamp(5.5rem,13vh,8rem);height:clamp(110px,18vh,170px);overflow:hidden;opacity:.5;z-index:1;-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+  .finale-track{display:flex;gap:.7rem;width:max-content;height:100%;animation:drift 90s linear infinite}
+  .finale-track img{height:100%;width:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;filter:saturate(.85)}
+  @keyframes drift{to{transform:translateX(-50%)}}
+  .finale-inner{position:relative;z-index:2;max-width:46rem;margin-top:clamp(7rem,16vh,10rem)}
+  .journey-close h2{font-size:clamp(2.8rem,7vw,5.4rem);letter-spacing:-.03em;text-shadow:0 2px 30px #0b1f3a}
+  .finale-route{margin:1.6rem auto .4rem;width:min(560px,86%)}
+  .finale-route svg{display:block;width:100%;height:64px;overflow:visible}
+  .finale-route path{fill:none;stroke:#8fb8ff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
+  .finale-route circle{fill:#fff;opacity:0;filter:drop-shadow(0 0 8px #8fb8ff)}
+  .finale-route.is-in path{animation:draw 3.6s ease forwards}.finale-route.is-in circle{animation:glow 1s ease 3.4s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}@keyframes glow{to{opacity:1}}
+  .journey-close .finale-beginning{max-width:34ch;margin:.8rem auto 0;font:italic 400 clamp(1.25rem,2.4vw,1.75rem)/1.5 var(--j-serif);color:#fff}
+  .act-rail{position:fixed;z-index:30;right:1rem;top:50%;display:none;flex-direction:column;gap:.55rem;transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .4s}
+  .act-rail.is-on{opacity:1;pointer-events:auto}
+  .act-rail a{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;color:#6f8aa8;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-decoration:none}
+  .act-rail a em{max-width:0;overflow:hidden;white-space:nowrap;font-style:normal;transition:max-width .3s;text-transform:uppercase}
+  .act-rail a:hover em,.act-rail a.is-current em{max-width:8rem}
+  .act-rail a span{display:grid;place-items:center;min-width:2rem;height:2rem;border:1px solid currentColor;border-radius:50%;background:#0b1f3add;backdrop-filter:blur(4px)}
+  .act-rail a.is-current{color:#fff}.act-rail a.is-current span{background:#1d4ed8;border-color:#1d4ed8}
+  @media(min-width:1280px){.act-rail{display:flex}}
+  .journey-progress{position:fixed;z-index:31;left:0;top:0;right:0;height:3px;pointer-events:none;opacity:0;transition:opacity .3s}
+  .journey-progress.is-on{opacity:1}.journey-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#8fb8ff)}
+  @media(max-width:900px){.destination-card--feature,.destination-card--feature.is-flip{grid-template-columns:1fr}.destination-card--feature.is-flip .destination-photo{order:0}.destination-card--feature .destination-photo .photo-open{min-height:0;aspect-ratio:4/3}.journey-intro .intro-inner{flex-direction:column;align-items:flex-start}.journey-intro .intro-thought{text-align:left}.finale-strip{opacity:.4}}
+  @media (prefers-reduced-motion:reduce){.journey-intro:before,.journey-close:before,.finale-track{animation:none}.finale-route path{stroke-dashoffset:0;animation:none}.finale-route circle{opacity:1;animation:none}}
 </style>
 
 <script>
@@ -748,4 +835,27 @@ const featuredFilms = [
     const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.2 });
     revealTargets.forEach((el) => io.observe(el));
   }
+</script>
+
+<script>
+  const rail = document.querySelector<HTMLElement>(".act-rail");
+  const bar = document.querySelector<HTMLElement>(".journey-progress");
+  const doc = document.querySelector<HTMLElement>("[data-journey-documentary]");
+  const actIds = ["journey-prologue", "journey-act-2", "journey-act-3", "journey-act-4", "journey-act-5", "journey-act-6"];
+  const tick = () => {
+    if (!doc) return;
+    const r = doc.getBoundingClientRect();
+    const inView = r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4;
+    rail?.classList.toggle("is-on", inView); bar?.classList.toggle("is-on", inView);
+    const fill = bar?.querySelector("i") as HTMLElement | null;
+    if (fill) fill.style.width = `${Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))) * 100}%`;
+    let current = actIds[0];
+    for (const id of actIds) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.5) current = id; }
+    document.querySelectorAll<HTMLElement>("[data-act-link]").forEach((a) => a.classList.toggle("is-current", a.dataset.actLink === current));
+  };
+  addEventListener("scroll", tick, { passive: true }); addEventListener("resize", tick); tick();
+  document.querySelectorAll<HTMLImageElement>(".destination-card--feature .photo-open img:not(.backdrop)").forEach((img) => {
+    const mark = () => { if (img.naturalWidth >= img.naturalHeight * 1.25) img.classList.add("is-wide"); };
+    if (img.complete) mark(); else img.addEventListener("load", mark, { once: true });
+  });
 </script>
