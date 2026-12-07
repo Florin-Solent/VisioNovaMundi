@@ -330,9 +330,9 @@ const featuredFilms = [
                               <details class="story-details">
                                 <summary>Explore the story <span aria-hidden="true">＋</span></summary>
                                 <div class="story-content">
-                                  {story?.note && <p>{story.note}</p>}
+                                  {story?.note && story.note.split("\n\n").map((paragraph) => <p>{paragraph}</p>)}
                                   {story?.link && <p><a class="source-link" href={story.link}>Read the main {place.name} story</a></p>}
-                                  {sections.map((section) => <section><h5>{section.heading}</h5><p>{section.text}</p></section>)}
+                                  {sections.map((section) => <section><h5>{section.heading}</h5>{section.text.split("\n\n").map((paragraph) => <p>{paragraph}</p>)}</section>)}
                                   {moreSupport.length > 0 && <div class="photo-gallery" aria-label={`${place.name} photographs`}>
                                     <h5>{place.name}</h5>
                                     {moreSupport.map((item: any) => <figure><button type="button" class="photo-open" data-lightbox-src={item.src} data-lightbox-alt={item.alt} data-lightbox-caption={item.alt} data-lightbox-credit={item.credit} data-lightbox-source={item.sourceUrl} data-lightbox-license={item.license} data-lightbox-license-url={item.licenseUrl} aria-label={`View photograph: ${item.alt}`}><img src={item.src} sizes="(max-width: 680px) 50vw, 24vw" alt={item.alt} loading="lazy" decoding="async" /></button><figcaption><span>{item.alt}</span><small class="photo-credit">{item.credit}</small></figcaption></figure>)}
@@ -709,6 +709,7 @@ const featuredFilms = [
   .story-content section{min-width:0}
   .story-content h5,.photo-gallery h5{margin:0 0 .4rem;color:#112b38;font:600 1rem/1.2 var(--j-serif)}
   .story-content p{margin:0;color:#243f4c;font-size:.9rem;line-height:1.62}
+  .story-content p+p{margin-top:.7rem}
   .source-link{align-self:end;color:#1d4ed8;font-size:.85rem;line-height:1.4}
   .photo-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-top:.4rem}
   .photo-gallery h5{grid-column:1/-1}
