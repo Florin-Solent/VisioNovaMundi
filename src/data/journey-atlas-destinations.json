@@ -1365,21 +1365,6 @@
       "evidenceSummary": "Facebook place records in February 2026; dates identify the archive records."
     },
     {
-      "id": "podgorica",
-      "name": "Podgorica",
-      "countryCode": "MNE",
-      "continent": "Europe",
-      "kind": "city",
-      "coordinates": [
-        19.259364,
-        42.43042
-      ],
-      "years": [
-        "2025"
-      ],
-      "evidenceSummary": "Facebook place-index record in September 2025; the record date is not treated as an exact travel date."
-    },
-    {
       "id": "prague",
       "name": "Prague",
       "countryCode": "CZE",
@@ -1406,20 +1391,6 @@
       ],
       "years": [
         "2023"
-      ]
-    },
-    {
-      "id": "basel",
-      "name": "Basel",
-      "countryCode": "CHE",
-      "continent": "Europe",
-      "kind": "city",
-      "coordinates": [
-        7.58858,
-        47.5596
-      ],
-      "years": [
-        "2021"
       ]
     },
     {

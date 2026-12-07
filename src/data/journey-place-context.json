@@ -33,17 +33,6 @@
     "sourceTitle": "Barcelona"
   },
   {
-    "id": "basel",
-    "name": "Basel",
-    "countryCode": "CHE",
-    "years": [
-      "2021"
-    ],
-    "extract": "Basel’s old town gathers around the cathedral hill, market square and Rhine. The Münster’s red sandstone and the Town Hall’s painted courtyard give the city a distinctive civic and architectural centre.",
-    "sourceUrl": "https://www.basel.com/en/places-of-interest/old-town",
-    "sourceTitle": "Old Town · Basel Tourism"
-  },
-  {
     "id": "belfast",
     "name": "Belfast",
     "countryCode": "GBR",
@@ -418,18 +407,6 @@
     "extract": "Parcul Copiilor is a green public space beside the Bega in Timișoara, offering a quieter pause within the city’s architectural and cultural setting. It belongs to the everyday life of the city rather than a single monument story.",
     "sourceUrl": "",
     "sourceTitle": "Parcul Copiilor",
-    "error": "Error: 429"
-  },
-  {
-    "id": "podgorica",
-    "name": "Podgorica",
-    "countryCode": "MNE",
-    "years": [
-      "2025"
-    ],
-    "extract": "Podgorica’s setting is shaped by the meeting of the Morača and Ribnica rivers and by layers of older streets alongside newer civic spaces. Rivers, bridges and nearby hills offer a different perspective on Montenegro from its coastal towns.",
-    "sourceUrl": "",
-    "sourceTitle": "Podgorica",
     "error": "Error: 429"
   },
   {
