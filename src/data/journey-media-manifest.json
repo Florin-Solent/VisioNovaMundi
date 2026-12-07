@@ -1,5 +1,5 @@
 {
-  "approvedItems": 473,
+  "approvedItems": 472,
   "clearanceExportedAt": "2026-12-07T18:15:19.000Z",
   "files": {
     "a-0b9634bc167c8be61385.jpg": {
@@ -420,11 +420,6 @@
     "p-1545.jpg": {
       "bytes": 252700,
       "sha256": "16e7f7b3a2fbfaed438bda6ed1e34f1bb355a8f5fdbe61340d9ef1cbaa5ecd54",
-      "type": "image/jpeg"
-    },
-    "p-1570.jpg": {
-      "bytes": 151693,
-      "sha256": "2346b82bc7c545f6b70daaa31f54f5b9b4033894ceb7e7f865f91b4a20d39b29",
       "type": "image/jpeg"
     },
     "p-1578.jpg": {
