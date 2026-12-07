@@ -433,7 +433,7 @@
   },
   "edgware-2015": {
     "status": "rewrite",
-    "intro": "In June 2015 my London days took me north to Edgware: on 23 June I checked in there, and the next day I was a few minutes away at Canons Park.",
+    "intro": "In June 2015 my London days took me north to Edgware. The evening of 23 June I checked in there, and later that night at Canons Park, a few minutes away.",
     "sections": [
       {
         "heading": "History & architecture",
@@ -451,7 +451,7 @@
   },
   "london-2015": {
     "status": "keep-intro",
-    "intro": "In 2015 I explored the Victoria and Albert Museum, the world’s leading museum of art and design. I checked in there on 8 January, and on 5 February I was at Canary Wharf, where London’s newer skyline begins.",
+    "intro": "In 2015 I explored the Victoria and Albert Museum, the world’s leading museum of art and design, in January. In early February I stood at Canary Wharf, where London’s newer skyline begins.",
     "sections": [
       {
         "heading": "History & architecture",
@@ -1915,7 +1915,7 @@
   },
   "london-2025": {
     "status": "year-entry",
-    "intro": "In 2025 London was where each journey began and ended, from Italy and the Riviera to the Adriatic and Tunisia.",
+    "intro": "In 2025 London was where each journey began and ended, from Italy and the Riviera to the Adriatic and Tunisia. In July I walked through Kew Gardens, where the lake was still bright in the evening sun.",
     "note": null,
     "link": "#atlas-story-london-2014"
   },
