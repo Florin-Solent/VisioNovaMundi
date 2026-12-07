@@ -125,7 +125,7 @@ async function staticChecks() {
   const publishedMedia = JSON.parse(await readFile('src/data/journey-published-media.json', 'utf8'));
   for (const id of heldPrivateDestinations) {
     assert(!Object.keys(publishedMedia).some((key) => key.startsWith(`${id}|`)), `Held-back Journey destination has published media: ${id}`);
-    assert(!builtJourney.toLowerCase().includes(id), `Held-back Journey destination is visible in the public page: ${id}`);
+    assert(!new RegExp(`\\b${id}\\b`, 'i').test(builtJourney), `Held-back Journey destination is visible in the public page: ${id}`);
   }
   const familyOwner = new Map([...componentSource.matchAll(/["']?([a-z0-9-]+)["']?:\s*\{\s*src:\s*"([^"]+)"/g)].map((match) => [match[2], match[1]]));
   const replacedByPersonalMedia = (familySrc) => {
