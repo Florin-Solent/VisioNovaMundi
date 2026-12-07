@@ -1,7 +1,7 @@
 // Cloudflare Pages (Free plan) artifact check for a built dist directory.
 //   node scripts/pages-artifact-check.mjs [dist]
 // Limits (https://developers.cloudflare.com/pages/platform/limits/): 20,000 files per site, 25 MiB per asset.
-// Also enforces the clearance boundary: dist/journey-media == the 505 manifest files with matching checksums, nothing else,
+// Also enforces the clearance boundary: dist/journey-media == the 589 manifest files with matching checksums, nothing else,
 // no legacy Journey media, no private/preview markers, no source maps or register files.
 import { readdirSync, statSync, readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';

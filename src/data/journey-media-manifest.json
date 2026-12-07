@@ -1,6 +1,6 @@
 {
- "approvedItems": 347,
- "clearanceExportedAt": "2026-12-06T20:22:09.964Z",
+ "approvedItems": 429,
+ "clearanceExportedAt": "2026-12-07T13:03:51.000Z",
  "files": {
   "a-0b9634bc167c8be61385.jpg": {
    "bytes": 105421,
@@ -2526,6 +2526,426 @@
    "bytes": 1461856,
    "sha256": "d3f31e70b0a3e23ba990d918c890a31953d62dd666f248cbf2b8c4f5c5f6a7d7",
    "type": "video/mp4"
+  },
+  "s-abu-dhabi-2024.jpg": {
+   "bytes": 63228,
+   "sha256": "978cc51cab22449d965ec1a269c3ca8920022e536c143c71b43688caf89be712",
+   "type": "image/jpeg"
+  },
+  "s-alexandria-egypt-2024.jpg": {
+   "bytes": 79387,
+   "sha256": "3b4cb0b5995d86b66d998f545f9b5915e29f37bc30d7230777c212ea5403cd6f",
+   "type": "image/jpeg"
+  },
+  "s-almada-2023.jpg": {
+   "bytes": 69248,
+   "sha256": "73c2069f4fea91020c6c998279b8de4b34f9772995ebfd779cb8a2830576263c",
+   "type": "image/jpeg"
+  },
+  "p-1593.jpg": {
+   "bytes": 319938,
+   "sha256": "6a021392da117e844e148dc311bee1d06f336a957cc770b034af6c2105a993be",
+   "type": "image/jpeg"
+  },
+  "s-athens-2023.jpg": {
+   "bytes": 89169,
+   "sha256": "6b3f483dd4f7bb651c47a97ca9117dea58c57a0ec50eba66b667565fe6fc2db9",
+   "type": "image/jpeg"
+  },
+  "p-2306.jpg": {
+   "bytes": 714045,
+   "sha256": "0fa76acd19eb0a7406436ee75c3f876947da15c8862c8e32d590501d533f46dc",
+   "type": "image/jpeg"
+  },
+  "s-barcelona-2023.jpg": {
+   "bytes": 62788,
+   "sha256": "bc49a33a80b8d492ca05e053a6ae5821f6008f11acc2c6783db6074a77981035",
+   "type": "image/jpeg"
+  },
+  "s-bath-2022.jpg": {
+   "bytes": 68461,
+   "sha256": "1ec50d4037cb2facdce1cb767456c0e7576acd9133c0f38a22f3db64c44aa01f",
+   "type": "image/jpeg"
+  },
+  "s-benidorm-2023.jpg": {
+   "bytes": 92210,
+   "sha256": "f3d85c86249366ff7d2a035034f3671f80abbeae507e242f47fd7416f39f6ebf",
+   "type": "image/jpeg"
+  },
+  "s-bournemouth-2022.jpg": {
+   "bytes": 65321,
+   "sha256": "edbf410a9ab10a71faa7ac0c5459d797f45cb6d2ffa1970bbaffc1a6cd5c302b",
+   "type": "image/jpeg"
+  },
+  "s-bristol-2022.jpg": {
+   "bytes": 75997,
+   "sha256": "410fb0d0138f1d4c914fb3a9cd21a20c6e348c8a03ba3ce6715c0d73607254a1",
+   "type": "image/jpeg"
+  },
+  "s-budva-2025.jpg": {
+   "bytes": 89485,
+   "sha256": "40e984309a8ab2c9911509ca235b69bfcd5d6482e555bde005873fa66723dd8f",
+   "type": "image/jpeg"
+  },
+  "s-cairo-2024.jpg": {
+   "bytes": 102028,
+   "sha256": "39a4e0d27cfefbcbed1cc33b1a476c55211feb50cedd650f9f2704539799164b",
+   "type": "image/jpeg"
+  },
+  "s-canterbury-2023.jpg": {
+   "bytes": 89530,
+   "sha256": "f279166f259a2e839e292a88ace040466fc1bac9253a51e1533f1abd07f288bb",
+   "type": "image/jpeg"
+  },
+  "s-cardiff-2022.jpg": {
+   "bytes": 64488,
+   "sha256": "7e8f295af4b74347ee3439c750f4258ce3a5f362a550d5523350ac4070421bab",
+   "type": "image/jpeg"
+  },
+  "s-casablanca-2024.jpg": {
+   "bytes": 70986,
+   "sha256": "5bdf20ebc418be59887cd538ca10572ee8ec0633c39564ec43c21111f7d3efc6",
+   "type": "image/jpeg"
+  },
+  "p-471.jpg": {
+   "bytes": 681910,
+   "sha256": "9569bcc51860bdf8b1c505953ac4e102d53f338d94dc4bd53f6d82dfee7d7501",
+   "type": "image/jpeg"
+  },
+  "s-clacton-on-sea-2021.jpg": {
+   "bytes": 85942,
+   "sha256": "74427ce5c1f3ed816a3c9688adf39e70d53247fe3dd8ffbffe2e615a0dc1e362",
+   "type": "image/jpeg"
+  },
+  "s-clacton-on-sea-2022.jpg": {
+   "bytes": 66486,
+   "sha256": "ee83c4d7c960fc5e45444b2d51edebfac48f0e83046e5e097237620c65f174f4",
+   "type": "image/jpeg"
+  },
+  "s-copenhagen-2022.jpg": {
+   "bytes": 99525,
+   "sha256": "8482507812defbc32826d2b2c18260ab9d21c66a6bbe6366c98bed0b68105bc9",
+   "type": "image/jpeg"
+  },
+  "s-dubrovnik-2025.jpg": {
+   "bytes": 60445,
+   "sha256": "047f4943aa7262e64a0159e91d31482bd4fb90ac846df636c43583fb51d9a6d5",
+   "type": "image/jpeg"
+  },
+  "p-1419.jpg": {
+   "bytes": 364215,
+   "sha256": "47ac3e4ee88e04edeb61114e9c0422877ad4d4f1e807ee62125a161d080325a1",
+   "type": "image/jpeg"
+  },
+  "s-edinburgh-2019.jpg": {
+   "bytes": 66924,
+   "sha256": "6e8c64f3ab3a154f1927e25025b72870203339d2d131cd4cd2be5d6a922540eb",
+   "type": "image/jpeg"
+  },
+  "s-edinburgh-2022.jpg": {
+   "bytes": 45303,
+   "sha256": "301bcd505b7847573a45bb24a976d668ccaae8d759a1a56d2b2b34a8c8553d93",
+   "type": "image/jpeg"
+  },
+  "s-fes-2024.jpg": {
+   "bytes": 128970,
+   "sha256": "b311ce55f3291b5aa223d8e004c322da6619f4e8089ef3dc31eed897f1b8d690",
+   "type": "image/jpeg"
+  },
+  "p-183.jpg": {
+   "bytes": 840817,
+   "sha256": "f777bf3b75b8a2f37b1ccdd26061b3d0fc7fc20c1f8f4af4580fe0d8a69299b4",
+   "type": "image/jpeg"
+  },
+  "s-gluecksburg-2025.jpg": {
+   "bytes": 322451,
+   "sha256": "3b9e81189c2ebbe3fa731942114bb5f96ad791fd50b2a300dfe7c9abe5ff9f79",
+   "type": "image/jpeg"
+  },
+  "p-1514.jpg": {
+   "bytes": 546241,
+   "sha256": "09a825374f176770abb8aa059daf46353faa8d23a12ed2ae5beb4c9ad8d78248",
+   "type": "image/jpeg"
+  },
+  "s-istanbul-2023.jpg": {
+   "bytes": 54014,
+   "sha256": "cc89641557c76363b124d034ffae1334370dc709f0167b99cfbffbadda639634",
+   "type": "image/jpeg"
+  },
+  "s-klagenfurt-2022.jpg": {
+   "bytes": 70078,
+   "sha256": "74f2bc621986c2ae86e8205671ea6b8529d0aa6d0c45c4d6f8ddec8a7f9c9e93",
+   "type": "image/jpeg"
+  },
+  "s-kolding-2022.jpg": {
+   "bytes": 102985,
+   "sha256": "e8b045758c799bef68da31676d4d336f0ab9d1e5be941910588da20dd4943cfb",
+   "type": "image/jpeg"
+  },
+  "s-kranjska-gora-2022.jpg": {
+   "bytes": 80709,
+   "sha256": "7e8533a13834e04403c054368e55cc90a74de3107bf23dd875b43e0f514cdd3a",
+   "type": "image/jpeg"
+  },
+  "s-kravice-2025.jpg": {
+   "bytes": 122866,
+   "sha256": "5a8b2b0f1112d61d7320afb0df4a4e725492d387b1e0f77f31f6072b155aaf01",
+   "type": "image/jpeg"
+  },
+  "s-ksamil-2023.jpg": {
+   "bytes": 80918,
+   "sha256": "c8028b63c8df293ea6711f87453ea082850881b053011b5610c0bedbb6d187c0",
+   "type": "image/jpeg"
+  },
+  "s-laghi-di-fusine-2022.jpg": {
+   "bytes": 86876,
+   "sha256": "7d87b2ba80d4b2b9fdda73e892426dc43c57c819cae6902f29f0f04cff5fc35d",
+   "type": "image/jpeg"
+  },
+  "s-larnaca-2024.jpg": {
+   "bytes": 59539,
+   "sha256": "a0a8391cad244f2f252f98fdd2b7042aab5055a90c28548eaa949985e56d15a8",
+   "type": "image/jpeg"
+  },
+  "s-las-palmas-2026.jpg": {
+   "bytes": 389065,
+   "sha256": "5260be54e0edd5903f4771539f532dba30f9fab4ca64a668884ec25c84d3ced1",
+   "type": "image/jpeg"
+  },
+  "s-lisbon-2023.jpg": {
+   "bytes": 59564,
+   "sha256": "819f829d29755cdf4c18fc97244cf2a54f30e64faf1829c15ff0c610ce0ba13f",
+   "type": "image/jpeg"
+  },
+  "s-liverpool-2023.jpg": {
+   "bytes": 59210,
+   "sha256": "7f683929e90662dae971308982337ffabfb68ee54c73f25e2821e8f6b7ae4104",
+   "type": "image/jpeg"
+  },
+  "s-ljubljana-2022.jpg": {
+   "bytes": 63067,
+   "sha256": "675cfb43040f938e74c0f0ad68522a14b0f89c7b2c14af673989356316ae67b6",
+   "type": "image/jpeg"
+  },
+  "p-1498.jpg": {
+   "bytes": 625117,
+   "sha256": "a7419ee1dd58f773cccb5f2df7239124e27dc8a788c4636c7373f7caeea6cc2d",
+   "type": "image/jpeg"
+  },
+  "s-luxor-2024.jpg": {
+   "bytes": 63749,
+   "sha256": "8f587e61da1a27a99c727ee7a789298c5b00b142fac7f2dc6b4039f08dbe4b5e",
+   "type": "image/jpeg"
+  },
+  "s-margate-2021.jpg": {
+   "bytes": 44065,
+   "sha256": "137378f829f58475d33d98ced69b642703163b349438b4a929ff7c8cdbbe0580",
+   "type": "image/jpeg"
+  },
+  "s-margate-2022.jpg": {
+   "bytes": 66561,
+   "sha256": "8de3ae121a4f6bd27e50a22f922cf1a976b4dc6c16243b503ebf227a034abb75",
+   "type": "image/jpeg"
+  },
+  "s-mdina-2024.jpg": {
+   "bytes": 96274,
+   "sha256": "84d5233bf86d5998eb8d4834225f296b099e1a6f9ac4760a31b4bc0106bf197f",
+   "type": "image/jpeg"
+  },
+  "s-monaco-2025.jpg": {
+   "bytes": 73843,
+   "sha256": "ed4e56fffba01ccd242bd916dc785b6e8a37efde8920bdf8ef2bad8aefa9829d",
+   "type": "image/jpeg"
+  },
+  "s-mostar-2025.jpg": {
+   "bytes": 75168,
+   "sha256": "92b74e20d2fd5b8b426a940f188824da81ce2f44f8cc71c999c24d900601fcf9",
+   "type": "image/jpeg"
+  },
+  "s-new-york-2022.jpg": {
+   "bytes": 84452,
+   "sha256": "2b0b5e31a9aa0533cc7c7310363e02bc3a1d453ed7fb6313d663c9386fd78cb0",
+   "type": "image/jpeg"
+  },
+  "s-nice-2025.jpg": {
+   "bytes": 70718,
+   "sha256": "cbb108b0e71199f21ecda5bf0b2dcda6ba2f7606ffd1e96324f5d032fed95297",
+   "type": "image/jpeg"
+  },
+  "s-ouzooud-2024.jpg": {
+   "bytes": 102296,
+   "sha256": "cee27d5076b20d276cb5a3d208f64c84a3e20c6e315bf5f00a8bdbf0407aef81",
+   "type": "image/jpeg"
+  },
+  "p-22.jpg": {
+   "bytes": 724563,
+   "sha256": "d1a32c64557ce10bf33353909af8cff1f0f270d5abbc9197a7060328b92b4fd6",
+   "type": "image/jpeg"
+  },
+  "p-380.jpg": {
+   "bytes": 162470,
+   "sha256": "42764574a28d6dd18229fc9970d43cfb8b78c39d4f2dfbece5512773d73c997b",
+   "type": "image/jpeg"
+  },
+  "s-porto-2023.jpg": {
+   "bytes": 73465,
+   "sha256": "a606496ad0c7f6f50628efa7795a3aa187e09b2b45116c42fe4182765ac94558",
+   "type": "image/jpeg"
+  },
+  "s-portsmouth-2021.jpg": {
+   "bytes": 51783,
+   "sha256": "34e144874f8e96908081a271147adf1a10840de90a2a71b87b5158219ff7f75a",
+   "type": "image/jpeg"
+  },
+  "s-prague-2022.jpg": {
+   "bytes": 35321,
+   "sha256": "4ee06a855c2744eebac5f470dcff6da6669b1d6dc360908ebf3e1446ebd9068b",
+   "type": "image/jpeg"
+  },
+  "s-prague-2023.jpg": {
+   "bytes": 88947,
+   "sha256": "f50d55c1d808de786c7fd3a162015e8c0c9a0d9848f3741fc03e996387dccac9",
+   "type": "image/jpeg"
+  },
+  "s-rabat-2024.jpg": {
+   "bytes": 76678,
+   "sha256": "3aa1ff45f4ed3eedd92416db583832d06a8276a875f58061cbf17c17bd101894",
+   "type": "image/jpeg"
+  },
+  "s-saint-tropez-2025.jpg": {
+   "bytes": 85874,
+   "sha256": "b4779101c243213562268e999c8a261230cef7763724828c4bb393dab27ef7bb",
+   "type": "image/jpeg"
+  },
+  "s-san-marino-2025.jpg": {
+   "bytes": 36693,
+   "sha256": "9e5136cc807072f521c8ebb947017a748bcb7dba20a394111b7a04de33f0c439",
+   "type": "image/jpeg"
+  },
+  "s-saranda-2023.jpg": {
+   "bytes": 83845,
+   "sha256": "9c2b872cfe242ddd74831cdfde889007364ab10c9cb649895cf2a4e3dd5e17e3",
+   "type": "image/jpeg"
+  },
+  "s-sidi-bou-said-2025.jpg": {
+   "bytes": 195693,
+   "sha256": "3e3c504ba44cff9820567d6f67dde305d4f50247d7e9725d8d49d61d1b92f7bb",
+   "type": "image/jpeg"
+  },
+  "s-stoke-on-trent-2023.jpg": {
+   "bytes": 104101,
+   "sha256": "cc198d8f49eec95f54c8053fb92b394431a8c6d2b03636e4e5c99857f5cc3575",
+   "type": "image/jpeg"
+  },
+  "p-339.jpg": {
+   "bytes": 426627,
+   "sha256": "792de1cf2d0cc22a2cd8953d3d3c8efe2f3516678f4855973cf790eb5f5a28e2",
+   "type": "image/jpeg"
+  },
+  "s-tangier-2024.jpg": {
+   "bytes": 134674,
+   "sha256": "9160086d1b451b8a9ba27d1fe86a8c5086ba5a67acaca371fff19268da6c57c4",
+   "type": "image/jpeg"
+  },
+  "s-tirana-2023.jpg": {
+   "bytes": 69201,
+   "sha256": "cf28acb44e71d1812613ccc661bc07bae8290851294c7b4779b34f9f337321f9",
+   "type": "image/jpeg"
+  },
+  "s-trieste-2022.jpg": {
+   "bytes": 64879,
+   "sha256": "00bde965ef75d32fc4f8dad1c3def3de429754eee9a30daf5bda903a021f16cf",
+   "type": "image/jpeg"
+  },
+  "p-71.jpg": {
+   "bytes": 499773,
+   "sha256": "3cb0b07aac1bb1bda2d31b282e97bc042271aadd9a40521ee6653a528f45f101",
+   "type": "image/jpeg"
+  },
+  "p-62.jpg": {
+   "bytes": 453315,
+   "sha256": "caa7fdae39789ab1097efe86f59b9ffb4b6fb9de330394e6cdfe7ddae6c756ea",
+   "type": "image/jpeg"
+  },
+  "s-vatican-city-2025.jpg": {
+   "bytes": 47701,
+   "sha256": "6803b76053060e600017e6e9e68614dfb62cab36d145383289fba3738cc5259f",
+   "type": "image/jpeg"
+  },
+  "s-venice-2025.jpg": {
+   "bytes": 50288,
+   "sha256": "a6960ecf621e7aee141068b8eb07e6dd5df92d379f0d8fe9b5eefcfc85b98975",
+   "type": "image/jpeg"
+  },
+  "z-153554.jpg": {
+   "bytes": 439816,
+   "sha256": "80bf2cc7732028158e6d718e83a46841d8e259614fcecd0461ab226f72926f2b",
+   "type": "image/jpeg"
+  },
+  "z-154027.jpg": {
+   "bytes": 820113,
+   "sha256": "512929e922c8e050891ee8d05cc70a4e0eb418df3f6903cda3be35f0045c0533",
+   "type": "image/jpeg"
+  },
+  "z-121431.jpg": {
+   "bytes": 259701,
+   "sha256": "ec74c2029f6b01b02559aaa2c47f9bf0ac4c312b7dd001fa22cb0553e3248074",
+   "type": "image/jpeg"
+  },
+  "z-131933.jpg": {
+   "bytes": 1122318,
+   "sha256": "04678dc01a4a1a3dd4e11ba7fe8636eb142132c9c89bbd5b9dd68be087b0f0ae",
+   "type": "image/jpeg"
+  },
+  "z-162832.jpg": {
+   "bytes": 628457,
+   "sha256": "0c975e2ffc51402d4f191858214d4e40a9a1119db7332b061fae78031c640f83",
+   "type": "image/jpeg"
+  },
+  "z-160031.jpg": {
+   "bytes": 663485,
+   "sha256": "5022805753e5253aae670276b8ff64fc9cf98622dc01b2a6da3692ed30c5c2df",
+   "type": "image/jpeg"
+  },
+  "z-161321.jpg": {
+   "bytes": 649021,
+   "sha256": "25aa53394c3e78ab17ec474e7e3766d57c7d49399bb0632d5cca27e492812cb0",
+   "type": "image/jpeg"
+  },
+  "z-vid-135527.mp4": {
+   "bytes": 8571572,
+   "sha256": "49885914fdfbea7f4b7b8b82f79ce599cf55709c4fb08dc543083b773ffd2ab6",
+   "type": "video/mp4"
+  },
+  "z-vid-135527.jpg": {
+   "bytes": 93414,
+   "sha256": "bba906c612aa3dbe5b6b7d5fb66b5ca9f85b890d54a6f20ebffcb71c5727d636",
+   "type": "image/jpeg"
+  },
+  "z-vid-120401.mp4": {
+   "bytes": 6605794,
+   "sha256": "b0bfa4c960633014a221efd8102ecf7f6ec2095bf6742ea4e338a9a7d7477c03",
+   "type": "video/mp4"
+  },
+  "z-vid-120401.jpg": {
+   "bytes": 152802,
+   "sha256": "00122d19846445014958d6bc4bdab9d70c9c7e66061044eec30ebf5e9dc2bb8a",
+   "type": "image/jpeg"
+  },
+  "n-150404.jpg": {
+   "bytes": 715967,
+   "sha256": "205d83e5c4c27bec7f832aa68932214407dbbc493be99126994e36140b9603d6",
+   "type": "image/jpeg"
+  },
+  "n-152356.jpg": {
+   "bytes": 549789,
+   "sha256": "69065b9b04e6ce54d8a37418c35790f89f715fd9f7fa948b4f07b1bd45a74199",
+   "type": "image/jpeg"
+  },
+  "n-161543.jpg": {
+   "bytes": 345939,
+   "sha256": "c2db504848887cc8b245bd38605b6a23bb67f4fe7ab2a5385ce8e40737e22180",
+   "type": "image/jpeg"
   }
  },
  "version": "v1"
