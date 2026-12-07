@@ -1,6 +1,12 @@
 {
  "abu-dhabi|2024": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-abu-dhabi-2024.jpg",
+    "alt": "Sheikh Zayed Grand Mosque",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-821.mp4",
@@ -15,7 +21,13 @@
   ]
  },
  "alexandria-egypt|2024": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-alexandria-egypt-2024.jpg",
+    "alt": "Palms along the Alexandria waterfront",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-834.mp4",
@@ -30,7 +42,13 @@
   ]
  },
  "almada|2023": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-almada-2023.jpg",
+    "alt": "Cristo Rei monument, Almada",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-915.mp4",
@@ -81,6 +99,10 @@
    {
     "file": "p-1597.jpg",
     "alt": "A narrow canal between old houses"
+   },
+   {
+    "file": "p-1593.jpg",
+    "alt": "A park pavilion reflected in a pond in Amsterdam"
    }
   ],
   "videos": []
@@ -128,7 +150,13 @@
   ]
  },
  "athens|2023": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-athens-2023.jpg",
+    "alt": "Acropolis rock and city view",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-888.mp4",
@@ -167,12 +195,22 @@
    {
     "file": "p-2314.jpg",
     "alt": "In the spa town"
+   },
+   {
+    "file": "p-2306.jpg",
+    "alt": "A hotel beneath limestone cliffs in the Cerna valley, Băile Herculane"
    }
   ],
   "videos": []
  },
  "barcelona|2023": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-barcelona-2023.jpg",
+    "alt": "Domes and a bell tower in Barcelona",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-873.mp4",
@@ -217,7 +255,13 @@
   ]
  },
  "bath|2022": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-bath-2022.jpg",
+    "alt": "Boats on the River Avon",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-2343.mp4",
@@ -271,7 +315,13 @@
   ]
  },
  "benidorm|2023": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-benidorm-2023.jpg",
+    "alt": "The bay and towers of Benidorm",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-885.mp4",
@@ -353,7 +403,13 @@
   ]
  },
  "bournemouth|2022": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-bournemouth-2022.jpg",
+    "alt": "A sandy cove on the Dorset coast",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-992.mp4",
@@ -368,7 +424,13 @@
   ]
  },
  "bristol|2022": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-bristol-2022.jpg",
+    "alt": "The Clifton Suspension Bridge",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-2348.mp4",
@@ -383,7 +445,13 @@
   ]
  },
  "budva|2025": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-budva-2025.jpg",
+    "alt": "Coastal rocks above Budva",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1141.mp4",
@@ -398,7 +466,13 @@
   ]
  },
  "cairo|2024": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-cairo-2024.jpg",
+    "alt": "A garden in Cairo",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-832.mp4",
@@ -432,7 +506,13 @@
   ]
  },
  "canterbury|2023": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-canterbury-2023.jpg",
+    "alt": "Canterbury Cathedral from the precincts",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-904.mp4",
@@ -502,7 +582,13 @@
   "videos": []
  },
  "cardiff|2022": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-cardiff-2022.jpg",
+    "alt": "Inside Cardiff Castle",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1014.mp4",
@@ -532,7 +618,13 @@
   ]
  },
  "casablanca|2024": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-casablanca-2024.jpg",
+    "alt": "Doves on Mohammed V Square",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-839.mp4",
@@ -610,12 +702,26 @@
    {
     "file": "p-469.jpg",
     "alt": "In Semenic–Cheile Carașului National Park"
+   },
+   {
+    "file": "p-471.jpg",
+    "alt": "A stream tumbling past a stone weir in the Carașului gorge area"
+   },
+   {
+    "file": "p-466.jpg",
+    "alt": "Rooftops and forested hills seen on the Carașului outing"
    }
   ],
   "videos": []
  },
  "clacton-on-sea|2021": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-clacton-on-sea-2021.jpg",
+    "alt": "A shark gliding overhead at the aquarium",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-2186.mp4",
@@ -630,7 +736,13 @@
   ]
  },
  "clacton-on-sea|2022": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-clacton-on-sea-2022.jpg",
+    "alt": "Clacton beach and pier",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1044.mp4",
@@ -667,7 +779,13 @@
   ]
  },
  "copenhagen|2022": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-copenhagen-2022.jpg",
+    "alt": "Copenhagen, Tivoli Gardens and canals",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-2354.mp4",
@@ -737,7 +855,13 @@
   ]
  },
  "dubrovnik|2025": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-dubrovnik-2025.jpg",
+    "alt": "Dubrovnik rooftops and the sea",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1135.mp4",
@@ -760,6 +884,10 @@
    {
     "file": "p-1944.jpg",
     "alt": "On the Jurassic Coast cliffs"
+   },
+   {
+    "file": "p-1419.jpg",
+    "alt": "A turquoise cove and headland on the Lulworth coast"
    }
   ],
   "videos": [
@@ -786,7 +914,13 @@
   ]
  },
  "edinburgh|2019": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-edinburgh-2019.jpg",
+    "alt": "Edinburgh Old Town, Princes Street Gardens and Calton Hill",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1404.mp4",
@@ -801,7 +935,13 @@
   ]
  },
  "edinburgh|2022": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-edinburgh-2022.jpg",
+    "alt": "An exhibit at Camera Obscura and World of Illusions",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-2342.mp4",
@@ -826,7 +966,13 @@
   ]
  },
  "fes|2024": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-fes-2024.jpg",
+    "alt": "Fountain in the Jnan Sbil gardens",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-850.mp4",
@@ -942,6 +1088,10 @@
    {
     "file": "p-197.jpg",
     "alt": "Forest stream and meadows near Gărâna"
+   },
+   {
+    "file": "p-183.jpg",
+    "alt": "A mountain stream through woodland near Gărâna"
    }
   ],
   "videos": []
@@ -1005,7 +1155,13 @@
   ]
  },
  "gluecksburg|2025": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-gluecksburg-2025.jpg",
+    "alt": "A reed-fringed pond in Glücksburg",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1133.mp4",
@@ -1064,6 +1220,10 @@
    {
     "file": "p-1508.jpg",
     "alt": "Inside the Hațeg Country Museum"
+   },
+   {
+    "file": "p-1514.jpg",
+    "alt": "Carved wooden cabinet and tools at the Hațeg Country Museum"
    }
   ],
   "videos": [
@@ -1124,7 +1284,13 @@
   ]
  },
  "istanbul|2023": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-istanbul-2023.jpg",
+    "alt": "The Bosphorus",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-2113.mp4",
@@ -1134,7 +1300,13 @@
   ]
  },
  "klagenfurt|2022": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-klagenfurt-2022.jpg",
+    "alt": "Fountain on the Wörthersee",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-994.mp4",
@@ -1149,7 +1321,13 @@
   ]
  },
  "kolding|2022": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-kolding-2022.jpg",
+    "alt": "A pedal boat on a Kolding pond",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1012.mp4",
@@ -1174,7 +1352,13 @@
   ]
  },
  "kranjska-gora|2022": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-kranjska-gora-2022.jpg",
+    "alt": "Alpine meadows at Kranjska Gora",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-983.mp4",
@@ -1189,7 +1373,13 @@
   ]
  },
  "kravice|2025": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-kravice-2025.jpg",
+    "alt": "The Kravice Waterfalls",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1116.mp4",
@@ -1204,7 +1394,13 @@
   ]
  },
  "ksamil|2023": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-ksamil-2023.jpg",
+    "alt": "Ksamil beach and islands",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-880.mp4",
@@ -1231,7 +1427,13 @@
   "videos": []
  },
  "laghi-di-fusine|2022": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-laghi-di-fusine-2022.jpg",
+    "alt": "Laghi di Fusine",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-972.mp4",
@@ -1246,7 +1448,13 @@
   ]
  },
  "larnaca|2024": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-larnaca-2024.jpg",
+    "alt": "Larnaca marina",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-815.mp4",
@@ -1256,7 +1464,13 @@
   ]
  },
  "las-palmas|2026": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-las-palmas-2026.jpg",
+    "alt": "Las Palmas de Gran Canaria",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1134.mp4",
@@ -1271,7 +1485,13 @@
   ]
  },
  "lisbon|2023": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-lisbon-2023.jpg",
+    "alt": "National Pantheon dome, Lisbon",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-894.mp4",
@@ -1286,7 +1506,13 @@
   ]
  },
  "liverpool|2023": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-liverpool-2023.jpg",
+    "alt": "Liverpool FC stadium wall",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-886.mp4",
@@ -1296,7 +1522,13 @@
   ]
  },
  "ljubljana|2022": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-ljubljana-2022.jpg",
+    "alt": "Ljubljana's old town after rain",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-974.mp4",
@@ -1380,6 +1612,10 @@
    {
     "file": "p-1497.jpg",
     "alt": "Glass art at Kew Gardens"
+   },
+   {
+    "file": "p-1498.jpg",
+    "alt": "An autumn tree in Kew Gardens"
    }
   ],
   "videos": [
@@ -1527,7 +1763,13 @@
   ]
  },
  "luxor|2024": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-luxor-2024.jpg",
+    "alt": "Valley of the Kings path",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-820.mp4",
@@ -1542,7 +1784,13 @@
   ]
  },
  "margate|2021": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-margate-2021.jpg",
+    "alt": "Margate sands and Turner Contemporary",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-2127.mp4",
@@ -1552,7 +1800,13 @@
   ]
  },
  "margate|2022": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-margate-2022.jpg",
+    "alt": "Margate's chalk cliffs and sands",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1092.mp4",
@@ -1582,7 +1836,13 @@
   ]
  },
  "mdina|2024": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-mdina-2024.jpg",
+    "alt": "Inside St Paul's Cathedral, Mdina",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1161.mp4",
@@ -1597,7 +1857,13 @@
   ]
  },
  "monaco|2025": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-monaco-2025.jpg",
+    "alt": "Gardens above Monaco",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1124.mp4",
@@ -1612,7 +1878,13 @@
   ]
  },
  "mostar|2025": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-mostar-2025.jpg",
+    "alt": "Neretva, Old Bridge and minaret",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1126.mp4",
@@ -1651,7 +1923,13 @@
   ]
  },
  "new-york|2022": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-new-york-2022.jpg",
+    "alt": "Inside Stranger Things: The Experience",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-955.mp4",
@@ -1666,7 +1944,13 @@
   ]
  },
  "nice|2025": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-nice-2025.jpg",
+    "alt": "A lake in Nice",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1130.mp4",
@@ -1711,7 +1995,13 @@
   ]
  },
  "ouzooud|2024": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-ouzooud-2024.jpg",
+    "alt": "The Ouzoud Falls",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1181.mp4",
@@ -1755,6 +2045,10 @@
    {
     "file": "p-21.jpg",
     "alt": "Paths in the Children's Park beside the Bega"
+   },
+   {
+    "file": "p-22.jpg",
+    "alt": "A wooden treehouse in Parcul Copiilor, Timișoara"
    }
   ],
   "videos": []
@@ -1784,6 +2078,10 @@
    {
     "file": "p-387.jpg",
     "alt": "Luxor Obelisk at night"
+   },
+   {
+    "file": "p-380.jpg",
+    "alt": "The façade of Paris Gare du Nord"
    }
   ],
   "videos": [
@@ -1832,7 +2130,13 @@
   ]
  },
  "porto|2023": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-porto-2023.jpg",
+    "alt": "Porto rooftops with the Clérigos Tower",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-913.mp4",
@@ -1847,7 +2151,13 @@
   ]
  },
  "portsmouth|2021": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-portsmouth-2021.jpg",
+    "alt": "Lights above the Portsmouth waterfront",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-980.mp4",
@@ -1862,7 +2172,13 @@
   ]
  },
  "prague|2022": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-prague-2022.jpg",
+    "alt": "Prague by night from the river",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-952.mp4",
@@ -1877,7 +2193,13 @@
   ]
  },
  "prague|2023": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-prague-2023.jpg",
+    "alt": "Old Town rooftops from above",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-2170.mp4",
@@ -1887,7 +2209,13 @@
   ]
  },
  "rabat|2024": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-rabat-2024.jpg",
+    "alt": "Palms and a tower in Rabat",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-845.mp4",
@@ -1917,7 +2245,13 @@
   ]
  },
  "saint-tropez|2025": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-saint-tropez-2025.jpg",
+    "alt": "Old walls above Saint-Tropez",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1119.mp4",
@@ -1932,7 +2266,13 @@
   ]
  },
  "san-marino|2025": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-san-marino-2025.jpg",
+    "alt": "View from Mount Titano",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1160.mp4",
@@ -1947,7 +2287,13 @@
   ]
  },
  "saranda|2023": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-saranda-2023.jpg",
+    "alt": "The beach at Sarandë",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-897.mp4",
@@ -1977,7 +2323,13 @@
   ]
  },
  "sidi-bou-said|2025": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-sidi-bou-said-2025.jpg",
+    "alt": "Sidi Bou Saïd",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1132.mp4",
@@ -2060,7 +2412,13 @@
   "videos": []
  },
  "stoke-on-trent|2023": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-stoke-on-trent-2023.jpg",
+    "alt": "A lake in Stoke-on-Trent",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-901.mp4",
@@ -2131,12 +2489,22 @@
    {
     "file": "p-340.jpg",
     "alt": "Fountains and statues near Dóm Square"
+   },
+   {
+    "file": "p-339.jpg",
+    "alt": "A bronze violinist statue on a Szeged street"
    }
   ],
   "videos": []
  },
  "tangier|2024": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-tangier-2024.jpg",
+    "alt": "A garden in Tangier",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-857.mp4",
@@ -2194,7 +2562,13 @@
   "videos": []
  },
  "tirana|2023": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-tirana-2023.jpg",
+    "alt": "Skanderbeg statue, Skanderbeg Square",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-879.mp4",
@@ -2229,7 +2603,13 @@
   "videos": []
  },
  "trieste|2022": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-trieste-2022.jpg",
+    "alt": "Canal Grande with boats",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-2199.mp4",
@@ -2262,6 +2642,14 @@
    {
     "file": "p-69.jpg",
     "alt": "At Ulm's Tiergarten"
+   },
+   {
+    "file": "p-71.jpg",
+    "alt": "A llama at the Tiergarten Ulm zoo"
+   },
+   {
+    "file": "p-62.jpg",
+    "alt": "An emu walking beside a fence at the Tiergarten Ulm"
    }
   ],
   "videos": []
@@ -2312,7 +2700,13 @@
   ]
  },
  "vatican-city|2025": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-vatican-city-2025.jpg",
+    "alt": "St Peter's Square colonnade at night",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1165.mp4",
@@ -2322,7 +2716,13 @@
   ]
  },
  "venice|2025": {
-  "photos": [],
+  "photos": [
+   {
+    "file": "s-venice-2025.jpg",
+    "alt": "Santa Maria della Salute",
+    "filmStill": true
+   }
+  ],
   "videos": [
    {
     "file": "v-1169.mp4",
@@ -2340,5 +2740,66 @@
     "alt": "Castle Square at dusk"
    }
   ]
+ },
+ "zurich|2026": {
+  "photos": [
+   {
+    "file": "z-153554.jpg",
+    "alt": "Fraumünster spire above the old town"
+   },
+   {
+    "file": "z-154027.jpg",
+    "alt": "St Peter church and its clock tower"
+   },
+   {
+    "file": "z-121431.jpg",
+    "alt": "Boats resting on a still Lake Zürich"
+   },
+   {
+    "file": "z-131933.jpg",
+    "alt": "Autumn tree beside the lake shore"
+   },
+   {
+    "file": "z-162832.jpg",
+    "alt": "Swiss National Museum courtyard in winter light"
+   },
+   {
+    "file": "z-160031.jpg",
+    "alt": "Swiss National Museum entrance tower"
+   },
+   {
+    "file": "z-161321.jpg",
+    "alt": "Tiled stove in the Swiss National Museum"
+   }
+  ],
+  "videos": [
+   {
+    "file": "z-vid-135527.mp4",
+    "poster": "z-vid-135527.jpg",
+    "alt": "Morning light over the moored boats on Lake Zürich"
+   },
+   {
+    "file": "z-vid-120401.mp4",
+    "poster": "z-vid-120401.jpg",
+    "alt": "The Limmat quay with the Fraumünster spire in the distance"
+   }
+  ]
+ },
+ "neuschwanstein|2026": {
+  "photos": [
+   {
+    "file": "n-150404.jpg",
+    "alt": "Hohenschwangau village and castle beneath fresh snow"
+   },
+   {
+    "file": "n-152356.jpg",
+    "alt": "Castle walls and tower in the fog"
+   },
+   {
+    "file": "n-161543.jpg",
+    "alt": "Painted Alpine inn and horse at dusk"
+   }
+  ],
+  "videos": []
  }
 }

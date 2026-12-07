@@ -1,7 +1,7 @@
 // RC media acceptance for /journey/: playback + seeking, galleries, credits, privacy, integrity, performance, axe.
 // Local mode (default): serves dist with HTTP Range support and checks the built output.
 // Hosted mode: HOSTED_URL=https://<preview>.pages.dev [JOURNEY_MEDIA_HOST=https://media.visionovamundi.com/journey/v1] tests a deployed
-// Cloudflare Pages preview (same-origin media by default); same browser checks, plus a remote sha256 check of all 505 media files.
+// Cloudflare Pages preview (same-origin media by default); same browser checks, plus a remote sha256 check of all 590 media files.
 // Serves dist with HTTP Range support. Uses the pinned external Playwright, like release-check.mjs.
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';

@@ -1810,6 +1810,34 @@
         "2022"
       ],
       "evidenceNote": "Founder-confirmed through his own Facebook photographs or films."
+    },
+    {
+      "id": "neuschwanstein",
+      "name": "Neuschwanstein Castle",
+      "countryCode": "DEU",
+      "continent": "Europe",
+      "kind": "landmark",
+      "coordinates": [
+        10.7498,
+        47.5576
+      ],
+      "years": [
+        "2026"
+      ]
+    },
+    {
+      "id": "zurich",
+      "name": "Zürich",
+      "countryCode": "CHE",
+      "continent": "Europe",
+      "kind": "city",
+      "coordinates": [
+        8.5417,
+        47.3769
+      ],
+      "years": [
+        "2026"
+      ]
     }
   ],
   "countryLabels": [

@@ -27,7 +27,7 @@ if (production && !(args.has('--founder-approved') && execute)) stop('production
 const branch = production ? 'master' : (process.env.PREVIEW_BRANCH || 'rc2-preview');
 console.log(`commit ${head}\nproject ${PROJECT}, ${production ? 'PRODUCTION (master)' : 'preview branch ' + branch}, ${execute ? 'EXECUTE' : 'dry run'}`);
 
-step('Media integrity against the manifest (505 files, nothing else)');
+step('Media integrity against the manifest (590 files, nothing else)');
 if (!existsSync('public/journey-media')) stop('public/journey-media is missing; restore it from the private release store');
 let r = run('node', ['scripts/journey-media-r2.mjs', 'local', 'public/journey-media'], { stdio: 'inherit' });
 if (r.status !== 0) stop('media does not match the manifest');

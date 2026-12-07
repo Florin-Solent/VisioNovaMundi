@@ -2464,5 +2464,41 @@
     "intro": "In 2020 I first came to Frankfurt, filming the old town, the Römerberg square and the river Main.",
     "note": "The Römer, Frankfurt's city hall since 1405, faces the half-timbered houses of the Römerberg.",
     "link": "#atlas-story-frankfurt-2022"
+  },
+  "neuschwanstein-2026": {
+    "status": "rewrite",
+    "intro": "In December 2026 the road to Neuschwanstein was white with snow, horse-drawn carriages climbing between frosted trees while the castle towers rose out of the fog.",
+    "sections": [
+      {
+        "heading": "History & architecture",
+        "text": "King Ludwig II of Bavaria began Neuschwanstein in 1869 and it was never completed. He saw it as a monument to the culture and kingship of the Middle Ages, built in medieval forms but with the latest technology of its day. The foundation stone was laid on 5 September 1869, and the Gateway Building was finished first."
+      },
+      {
+        "heading": "Museums & landmarks",
+        "text": "Ludwig spent his childhood at nearby Hohenschwangau Castle, once the seat of the medieval knights of Schwangau and rebuilt in the Gothic style from 1832 by his father, Maximilian II. It was there that his passion for the Middle Ages took hold."
+      },
+      {
+        "heading": "Food & local life",
+        "text": "Hohenschwangau is a small Bavarian village of painted inns and guesthouses at the foot of the hill, where horses still draw carriages along the road in winter."
+      }
+    ]
+  },
+  "zurich-2026": {
+    "status": "rewrite",
+    "intro": "Zürich in December 2026 meant lake light, church spires and museum halls glowing against an early winter dusk.",
+    "sections": [
+      {
+        "heading": "History & architecture",
+        "text": "The Fraumünster, Grossmünster, Predigerkirche and St Peter are the four main churches of Zürich’s old town. St Peter, the city’s oldest parish church, carries the largest church clock face in Europe, 8.7 metres across. The Opera House by the Viennese architects Fellner & Helmer opened in 1891, after the earlier theatre burned down in 1890."
+      },
+      {
+        "heading": "Museums & landmarks",
+        "text": "The Swiss National Museum opened in 1898 in a historicist, château-style building by Gustav Gull. A concrete extension by Christ & Gantenbein followed in 2016, and the permanent exhibitions tell the story of Switzerland through armour, stained glass, tiled stoves and costume."
+      },
+      {
+        "heading": "Food & local life",
+        "text": "Along Lake Zürich, boats rest on calm water and autumn leaves cover the shoreline paths, while Christmas markets and trams fill the old town squares."
+      }
+    ]
   }
 }
