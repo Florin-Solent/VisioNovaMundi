@@ -49,8 +49,13 @@
   "almada|2023": {
     "photos": [
       {
+        "file": "v-915-30.jpg",
+        "alt": "Cristo Rei statue above its pedestal in Almada",
+        "filmStill": true
+      },
+      {
         "file": "s-almada-2023.jpg",
-        "alt": "Cristo Rei monument, Almada",
+        "alt": "25 de Abril Bridge over the Tagus, viewed from Almada",
         "filmStill": true
       }
     ],
@@ -58,7 +63,7 @@
       {
         "file": "v-915.mp4",
         "poster": "v-915-30.jpg",
-        "alt": "Cristo Rei monument, Almada"
+        "alt": "Cristo Rei statue in Almada"
       },
       {
         "file": "v-922.mp4",
@@ -1533,8 +1538,13 @@
   "lisbon|2023": {
     "photos": [
       {
+        "file": "v-924-20.jpg",
+        "alt": "National Pantheon dome and terrace, Lisbon",
+        "filmStill": true
+      },
+      {
         "file": "s-lisbon-2023.jpg",
-        "alt": "National Pantheon dome, Lisbon",
+        "alt": "Tiled rooftop overlooking the Tagus, Lisbon",
         "filmStill": true
       }
     ],
