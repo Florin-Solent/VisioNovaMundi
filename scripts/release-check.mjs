@@ -106,12 +106,15 @@ async function staticChecks() {
     ['copenhagen', '2022'],
     ['lisbon', '2023'],
     ['santa-cruz-de-tenerife', '2026'],
-    ['podgorica', '2025'],
   ]);
+  const heldPrivateDestinations = ['basel', 'podgorica'];
   for (const [id, year] of addedChronologyMarkers) {
     const destination = publicAtlas.destinations.find((item) => item.id === id);
     assert(destination, `Chronology marker is missing: ${id}`);
     assert(destination.years.includes(year), `Chronology marker ${id} is missing its supported year ${year}`);
+  }
+  for (const id of heldPrivateDestinations) {
+    assert(!publicAtlas.destinations.some((item) => item.id === id), `Held-back Journey destination is public in the atlas: ${id}`);
   }
   assert(publicAtlas.destinations.every(destination => !Object.hasOwn(destination, 'archive')), 'Private per-place archive evidence must remain outside the public atlas data');
   const publicImageManifest = JSON.parse(await readFile('src/data/journey-image-variants.json', 'utf8'));
@@ -120,6 +123,10 @@ async function staticChecks() {
   // destination (src/data/journey-published-media.json) replaces it on the page.
   const componentSource = await readFile('src/components/JourneyDocumentary.astro', 'utf8');
   const publishedMedia = JSON.parse(await readFile('src/data/journey-published-media.json', 'utf8'));
+  for (const id of heldPrivateDestinations) {
+    assert(!Object.keys(publishedMedia).some((key) => key.startsWith(`${id}|`)), `Held-back Journey destination has published media: ${id}`);
+    assert(!builtJourney.toLowerCase().includes(id), `Held-back Journey destination is visible in the public page: ${id}`);
+  }
   const familyOwner = new Map([...componentSource.matchAll(/["']?([a-z0-9-]+)["']?:\s*\{\s*src:\s*"([^"]+)"/g)].map((match) => [match[2], match[1]]));
   const replacedByPersonalMedia = (familySrc) => {
     const owner = familyOwner.get(familySrc);

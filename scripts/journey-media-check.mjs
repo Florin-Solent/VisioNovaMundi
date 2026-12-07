@@ -25,8 +25,8 @@ const chronologyMarkers = new Map([
   ['copenhagen', '2022'],
   ['lisbon', '2023'],
   ['santa-cruz-de-tenerife', '2026'],
-  ['podgorica', '2025'],
 ]);
+const heldPrivateDestinations = ['basel', 'podgorica'];
 const expectedSources = new Set(journeyClipNames.flatMap(name => [
   `/media/journey/cinematic/${name}.mp4`,
   `/media/journey/cinematic/${name}.webm`,
@@ -353,6 +353,9 @@ export async function checkJourneyMedia({ base, browser, root = resolve('dist'),
     const atlas = page.locator('[data-journey-atlas]');
     const markers = atlas.locator('[data-atlas-marker]');
     assert.equal(await markers.count(), expectedAtlasMarkers, 'Hosted atlas must expose all supported place references');
+    for (const id of heldPrivateDestinations) {
+      assert.equal(await markers.locator(`[data-atlas-marker="${id}"]`).count(), 0, `Held-back Journey destination must remain private: ${id}`);
+    }
     for (const [id, year] of chronologyMarkers) {
       const marker = atlas.locator(`[data-atlas-marker="${id}"]`);
       assert.equal(await marker.count(), 1, `Hosted atlas must expose the supported ${id} marker`);
@@ -506,6 +509,9 @@ export async function checkJourneyMedia({ base, browser, root = resolve('dist'),
       const mobileAtlas = mobilePage.locator('[data-journey-atlas]');
       const mobileMarkers = mobileAtlas.locator('[data-atlas-marker]');
       assert.equal(await mobileMarkers.count(), expectedAtlasMarkers, 'Mobile atlas must expose all supported place references');
+      for (const id of heldPrivateDestinations) {
+        assert.equal(await mobileMarkers.locator(`[data-atlas-marker="${id}"]`).count(), 0, `Mobile atlas exposes a held-back Journey destination: ${id}`);
+      }
       await mobileAtlas.locator('#atlas-year').selectOption('2024');
       const mobileYearPlaces = await mobileMarkers.evaluateAll(items => items
         .filter(marker => !marker.classList.contains('is-filtered-out'))
