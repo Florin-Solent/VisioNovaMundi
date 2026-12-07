@@ -70,7 +70,7 @@ else {
 }
 const html = HOSTED ? await (await fetch(HOSTED + '/journey/')).text() : readFileSync(join(root, 'journey', 'index.html'), 'utf8');
 if (/review-media|:4331|127\.0\.0\.1|private_register|year to verify/.test(html) && !HOSTED) fail('private/preview marker in journey HTML');
-const refs = new Set([...html.matchAll(HOSTED ? new RegExp(MEDIA_ROOT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/([^"\'\\s)&;<]+)', 'g') : /\/journey-media\/([^"'\s)&;<]+)/g)].map((m) => decodeURIComponent(m[1])));
+const refs = new Set([...html.matchAll(process.env.JOURNEY_MEDIA_HOST ? new RegExp(MEDIA_ROOT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/([^"\'\\s)&;<]+)', 'g') : /\/journey-media\/([^"'\s)&;<]+)/g)].map((m) => decodeURIComponent(m[1])));
 for (const r of refs) if (!expected.has(r)) fail('HTML references unlisted media ' + r);
 if (refs.size !== expected.size) fail(`HTML references ${refs.size} files, manifest has ${expected.size}`);
 

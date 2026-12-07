@@ -40,7 +40,7 @@ step('Pages Free plan limits and clearance boundary');
 r = run('node', ['scripts/pages-artifact-check.mjs', 'dist'], { stdio: 'inherit' });
 if (r.status !== 0) stop('artifact check failed');
 
-const wrangler = ['--yes', 'wrangler', 'pages', 'deploy', 'dist', '--project-name', PROJECT, '--branch', branch, '--commit-hash', head, '--commit-message', `Journey V3 ${head.slice(0, 7)}`, '--commit-dirty=false'];
+const wrangler = ['--yes', 'wrangler', 'pages', 'deploy', 'dist', '--project-name', PROJECT, '--branch', branch, '--commit-hash', head, '--commit-message', `Journey-V3-${head.slice(0, 7)}`, '--commit-dirty=false'];
 console.log('\nWrangler command:\n  npx ' + wrangler.join(' '));
 if (!execute) { console.log('\nDry run complete. Nothing was uploaded. Add --execute (preview) after approval.'); process.exit(0); }
 
