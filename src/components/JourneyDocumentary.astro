@@ -807,6 +807,9 @@ const featuredFilms = [
   .journey-documentary{--j-ease:cubic-bezier(.22,1,.36,1);--j-ease-soft:cubic-bezier(.33,1,.68,1)}
   [data-reveal]{transition:opacity .85s var(--j-ease),transform .85s var(--j-ease);transition-delay:var(--stagger,0ms)}
   .motion-ready [data-reveal]:not(.is-in){opacity:0;transform:translateY(14px)}
+  /* Keep moving-film captions at full contrast while the card reveals vertically. */
+  .motion-card[data-reveal]{transition:transform .85s var(--j-ease);transition-delay:var(--stagger,0ms)}
+  .motion-ready .motion-card[data-reveal]:not(.is-in){opacity:1}
   .destination-card{transition:box-shadow .4s var(--j-ease),transform .4s var(--j-ease)}
   .destination-card[data-reveal]{transition:opacity .85s var(--j-ease),transform .85s var(--j-ease),box-shadow .4s var(--j-ease);transition-delay:var(--stagger,0ms),var(--stagger,0ms),0ms}
   .destination-photo img:not(.backdrop){transition:transform 1.4s var(--j-ease)}
