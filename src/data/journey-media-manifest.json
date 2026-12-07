@@ -1,5 +1,5 @@
 {
- "approvedItems": 430,
+ "approvedItems": 429,
  "clearanceExportedAt": "2026-12-07T13:03:51.000Z",
  "files": {
   "a-0b9634bc167c8be61385.jpg": {
@@ -2610,11 +2610,6 @@
   "p-471.jpg": {
    "bytes": 681910,
    "sha256": "9569bcc51860bdf8b1c505953ac4e102d53f338d94dc4bd53f6d82dfee7d7501",
-   "type": "image/jpeg"
-  },
-  "p-466.jpg": {
-   "bytes": 700298,
-   "sha256": "d7b5f5dbd6ba2f98066b01412a0aa6deaf386909f602fa163ef13693520dbcb4",
    "type": "image/jpeg"
   },
   "s-clacton-on-sea-2021.jpg": {
