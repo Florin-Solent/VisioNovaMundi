@@ -1,5 +1,10 @@
 import atlasData from "../data/journey-atlas-destinations.json";
 import copy from "../data/journey-v3-copy.json";
+import { readFileSync } from "node:fs";
+
+// Local preview only: chapters awaiting Florin's approval are never part of the committed data.
+const extraPath = import.meta.env.DEV ? process.env.VNM_PRIVATE_EXTRA_CHAPTERS : undefined;
+const previewExtra: any = extraPath ? JSON.parse(readFileSync(extraPath, "utf8")) : null;
 
 type EditorialSection = { heading: string; text: string };
 type EditorialEntry = {
@@ -11,8 +16,8 @@ type EditorialEntry = {
   private_register?: string;
 };
 
-const source = copy as Record<string, EditorialEntry>;
-const destinations = atlasData.destinations as Array<{ id: string; name: string; years: string[]; countryCode: string }>;
+const source = { ...(copy as Record<string, EditorialEntry>), ...(previewExtra?.copy || {}) } as Record<string, EditorialEntry>;
+const destinations = [...atlasData.destinations, ...(previewExtra?.destinations || [])] as Array<{ id: string; name: string; years: string[]; countryCode: string }>;
 const expected = destinations.flatMap((place) => place.years.map((year) => `${place.id}-${year}`));
 const keys = Object.keys(source);
 const missing = expected.filter((key) => !source[key]);
