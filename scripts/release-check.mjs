@@ -275,6 +275,12 @@ async function qa(base, chromium) {
         await main.waitFor({ state: 'visible' });
         await page.waitForTimeout(700);
         if (!reduced && (viewport.width === 1440 || viewport.width === 390)) {
+          // Scroll-reveal sections fade in over up to ~0.95 s (0.7 s opacity plus a staggered delay). Contrast must be measured on the settled
+          // page, not mid-transition, so wait for every finite in-flight animation to finish (looping marquees are excluded). Nothing is skipped.
+          await page.evaluate(() => Promise.race([
+            Promise.allSettled(document.getAnimations().filter(animation => animation.effect && animation.effect.getComputedTiming().iterations !== Infinity).map(animation => animation.finished)),
+            new Promise(resolve => setTimeout(resolve, 5000)),
+          ]));
           await page.addScriptTag({ path: axePath });
           const result = await page.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } }));
           const violations = result.violations.map(violation => ({ id: violation.id, impact: violation.impact, targets: violation.nodes.map(node => node.target), help: violation.help }));

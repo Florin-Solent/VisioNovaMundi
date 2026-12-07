@@ -67,16 +67,18 @@ try {
   Record 'origin-guard-input' ((GitOut remote get-url origin) -eq $canonical) "local origin '$origin' mapped for this process"
 
   $env:Path = "$nodeHome;$env:Path"
-  $env:JOURNEY_MEDIA_BASE = '/journey-media'   # private local equivalent of R2 until activation is approved
+  Remove-Item Env:JOURNEY_MEDIA_BASE -ErrorAction SilentlyContinue   # default build = same-origin /journey-media (Cloudflare Pages static assets)
   Run 'target-guard' $node @('scripts\check-target.mjs') 5 | Out-Null
   if ($SkipReleaseCheck) { Record 'release-check-full-SKIPPED' $true 'not run in this invocation; full-suite evidence belongs to an earlier commit'; Run 'build-local-media' $node @('node_modules\astro\bin\astro.mjs', 'build') 15 | Out-Null } else {
   Run 'release-check-full' $node @($npmCli, 'run', 'release:check') $ReleaseCheckTimeoutMinutes | Out-Null }
   Copy-Item "$repo\output\release-qa\local.json" (Join-Path $out 'local.json') -ErrorAction SilentlyContinue
+  Run 'pages-artifact-check' $node @('scripts\pages-artifact-check.mjs', 'dist') 10 | Out-Null
   Run 'journey-media-playback' $node @('scripts\rc-journey-media-check.mjs') 40 | Out-Null
 
-  # 4. Default (production) configuration must reference only the versioned R2 media domain.
+  # 4. The optional R2 architecture stays buildable: with JOURNEY_MEDIA_BASE set to the versioned R2 domain it must reference only that domain.
+  $env:JOURNEY_MEDIA_BASE = 'https://media.visionovamundi.com/journey/v1'
+  if (Run 'build-r2-option' $node @('node_modules\astro\bin\astro.mjs', 'build', '--outDir', 'dist-r2') 15) { Run 'r2-option-check' $node @('scripts\rc-r2-config-check.mjs', 'dist-r2') 5 | Out-Null }
   Remove-Item Env:JOURNEY_MEDIA_BASE -ErrorAction SilentlyContinue
-  if (Run 'build-r2-config' $node @('node_modules\astro\bin\astro.mjs', 'build', '--outDir', 'dist-r2') 15) { Run 'r2-config-check' $node @('scripts\rc-r2-config-check.mjs', 'dist-r2') 5 | Out-Null }
   Remove-Item -Recurse -Force (Join-Path $repo 'dist-r2') -ErrorAction SilentlyContinue
 } catch { Record 'runner-exception' $false $_.Exception.Message }
 $failed = @($steps | Where-Object { -not $_.passed })

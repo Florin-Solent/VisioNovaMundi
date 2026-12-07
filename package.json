@@ -8,7 +8,7 @@
   "scripts": {
     "predev": "node scripts/verify-node.mjs",
     "dev": "astro dev",
-    "prebuild": "node scripts/verify-node.mjs",
+    "prebuild": "node scripts/verify-node.mjs && node scripts/require-media.mjs",
     "build": "astro build",
     "prepreview": "node scripts/verify-node.mjs",
     "env:verify": "node scripts/verify-node.mjs",

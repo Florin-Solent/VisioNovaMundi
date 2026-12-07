@@ -1,8 +1,7 @@
 // RC media acceptance for /journey/: playback + seeking, galleries, credits, privacy, integrity, performance, axe.
 // Local mode (default): serves dist with HTTP Range support and checks the built output.
 // Hosted mode: HOSTED_URL=https://<preview>.pages.dev [JOURNEY_MEDIA_HOST=https://media.visionovamundi.com/journey/v1] tests a deployed
-// Cloudflare Pages preview whose media comes from R2 (run only after the media domain is authorised); same browser checks, plus a
-// remote sha256 check of all 505 objects.
+// Cloudflare Pages preview (same-origin media by default); same browser checks, plus a remote sha256 check of all 505 media files.
 // Serves dist with HTTP Range support. Uses the pinned external Playwright, like release-check.mjs.
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
@@ -17,8 +16,9 @@ const PW = '1.64.0-alpha-1790635538000';
 const manifest = JSON.parse(readFileSync('src/data/journey-media-manifest.json', 'utf8'));
 const expected = new Set(Object.keys(manifest.files));
 const HOSTED = (process.env.HOSTED_URL || '').replace(/\/$/, '');
-const MEDIA_ROOT = (process.env.JOURNEY_MEDIA_HOST || `https://media.visionovamundi.com/journey/${manifest.version}`).replace(/\/$/, '');
-const MEDIA_PART = HOSTED ? `/journey/${manifest.version}/` : '/journey-media/';
+// Same-origin by default (Cloudflare Pages static assets). JOURNEY_MEDIA_HOST selects the optional R2 media domain instead.
+const MEDIA_ROOT = (process.env.JOURNEY_MEDIA_HOST || `${HOSTED}/journey-media`).replace(/\/$/, '');
+const MEDIA_PART = process.env.JOURNEY_MEDIA_HOST ? `/journey/${manifest.version}/` : '/journey-media/';
 const failures = [], notes = [];
 const fail = (m) => { failures.push(m); console.error('FAIL', m); };
 const note = (m) => { notes.push(m); console.log(m); };

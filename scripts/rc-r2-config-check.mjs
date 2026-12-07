@@ -1,4 +1,4 @@
-// Production-configuration check: the default build must point to the versioned R2 media domain only.
+// Optional R2 architecture check: a build with JOURNEY_MEDIA_BASE=https://media.visionovamundi.com/journey/v1 must point to the versioned R2 media domain only.
 import { readFileSync } from 'node:fs';
 import { existsSync } from 'node:fs';
 const m = JSON.parse(readFileSync('src/data/journey-media-manifest.json', 'utf8'));
@@ -12,5 +12,5 @@ for (const r of refs) if (!m.files[r]) fail('unlisted ' + r);
 if (html.includes('/journey-media/')) fail('local media path in production build');
 if (!html.includes(prefix)) fail('versioned prefix missing');
 if (/review-media|127\.0\.0\.1|localhost|:4331/.test(html)) fail('preview marker');
-console.log(`R2 production config: ${refs.size} references under ${prefix}; ${bad ? 'FAILED' : 'passed'}`);
+console.log(`R2 option config: ${refs.size} references under ${prefix}; ${bad ? 'FAILED' : 'passed'}`);
 process.exit(bad ? 1 : 0);

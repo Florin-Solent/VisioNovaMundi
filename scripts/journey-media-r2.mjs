@@ -49,7 +49,7 @@ if (cmd === 'plan' || cmd === 'local' || cmd === 'upload') {
 } else if (cmd === 'bucket') {
   const wr = (args) => spawnSync('npx', ['--yes', 'wrangler', ...args], { encoding: 'utf8', shell: process.platform === 'win32' });
   const list = wr(['r2', 'bucket', 'list']);
-  console.log(list.stdout || list.stderr);
+  console.log((list.stdout || '') + (list.stderr || '') + `\nexit status ${list.status}${list.error ? ' ' + list.error.message : ''}`);
   if (list.status !== 0) { console.error('Could not list buckets (not logged in, or R2 not enabled on the account).'); process.exit(1); }
   if (new RegExp(`name:\\s+${BUCKET}\\b`).test(list.stdout)) console.log(`Bucket ${BUCKET} already exists.`);
   else if (!(target === '--execute' || flags.includes('--execute'))) { console.log(`Dry run: would create private bucket ${BUCKET}. Add --execute.`); process.exit(0); }

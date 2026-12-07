@@ -24,9 +24,9 @@ const registerPath = import.meta.env.DEV ? process.env.VNM_PRIVATE_MEDIA_REGISTE
 // Production builds read only the founder-cleared register (journey-v3-publication-clearance.json).
 const privateMedia: Record<string, { photos: { file: string; alt: string }[]; videos: { file: string; poster: string; alt: string }[]; support?: { file: string; alt: string; creator: string; license: string; licenseUrl: string; sourceUrl: string }[] }> =
   registerPath ? JSON.parse(readFileSync(registerPath, "utf8")) : (publishedMedia as any);
-// Production media lives in versioned Cloudflare R2 storage (see docs/journey-media-r2.md).
-// JOURNEY_MEDIA_BASE overrides it for local or preview verification (for example /journey-media).
-const mediaBase = (process.env.JOURNEY_MEDIA_BASE || `https://media.visionovamundi.com/journey/${mediaManifest.version}`).replace(/\/$/, "");
+// Production media is served same-origin from /journey-media/ (Cloudflare Pages static assets, deployed with Wrangler; see docs/journey-pages-deploy.md).
+// JOURNEY_MEDIA_BASE selects another base, for example the optional versioned R2 architecture: https://media.visionovamundi.com/journey/v1 (docs/journey-media-r2.md).
+const mediaBase = (process.env.JOURNEY_MEDIA_BASE || "/journey-media").replace(/\/$/, "");
 const mediaUrl = (file: string) => registerPath
   ? `/review-media/${encodeURIComponent(file)}`
   : (mediaManifest.files as Record<string, unknown>)[file] ? `${mediaBase}/${encodeURIComponent(file)}` : "";
