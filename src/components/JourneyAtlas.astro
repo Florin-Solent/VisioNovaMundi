@@ -175,7 +175,7 @@ const graticules = [
         </div>
         <label class="atlas-country-label-toggle"><input type="checkbox" data-atlas-country-labels /> <span>Country labels</span></label>
       </div>
-      <p class="atlas-map-caption">Explore by year, country or city. The map helps you discover the places and stories connected across my journey.</p>
+      <p class="atlas-map-caption">Explore by year, country or city. The map helps you discover the places and stories connected across my journey. When zoomed in, drag the map or use the zoom buttons to move between places.</p>
     </div>
 
     <aside class="atlas-selected" aria-live="polite" aria-atomic="true" data-atlas-selected>
@@ -250,6 +250,10 @@ const graticules = [
     const total = markers.length;
     const full = { x: 0, y: 0, width: 1200, height: 620 };
     let current = { ...full };
+    const reduceAtlasMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let cameraFrame = 0;
+    let selectedMarkerId = "";
+    let selectionPulseFrame = 0;
 
     const applyFilters = () => {
       const query = (search?.value || "").trim().toLowerCase();
@@ -282,11 +286,45 @@ const graticules = [
       if (empty) empty.hidden = shown !== 0;
     };
 
+    const clampViewBox = (box: typeof full) => {
+      const width = Math.max(165, Math.min(full.width, box.width));
+      const height = Math.max(86, Math.min(full.height, box.height));
+      return {
+        x: Math.max(full.x, Math.min(full.width - width, box.x)),
+        y: Math.max(full.y, Math.min(full.height - height, box.y)),
+        width,
+        height,
+      };
+    };
+
     const setViewBox = (next: typeof full) => {
       if (!map) return;
-      current = { ...next };
-      map.setAttribute("viewBox", `${next.x.toFixed(1)} ${next.y.toFixed(1)} ${next.width.toFixed(1)} ${next.height.toFixed(1)}`);
-      root.classList.toggle("is-zoomed", next.width < full.width * 0.92);
+      const box = clampViewBox(next);
+      current = { ...box };
+      map.setAttribute("viewBox", `${box.x.toFixed(1)} ${box.y.toFixed(1)} ${box.width.toFixed(1)} ${box.height.toFixed(1)}`);
+      root.classList.toggle("is-zoomed", box.width < full.width * 0.92);
+    };
+
+    const animateViewBox = (next: typeof full, duration = 480) => {
+      const target = clampViewBox(next);
+      cancelAnimationFrame(cameraFrame);
+      if (reduceAtlasMotion.matches || duration <= 0) { setViewBox(target); return; }
+      const from = { ...current };
+      const started = performance.now();
+      const easeOutCubic = (progress: number) => 1 - Math.pow(1 - progress, 3);
+      const step = (now: number) => {
+        const progress = Math.min(1, (now - started) / duration);
+        const eased = easeOutCubic(progress);
+        setViewBox({
+          x: from.x + (target.x - from.x) * eased,
+          y: from.y + (target.y - from.y) * eased,
+          width: from.width + (target.width - from.width) * eased,
+          height: from.height + (target.height - from.height) * eased,
+        });
+        if (progress < 1) cameraFrame = requestAnimationFrame(step);
+        else cameraFrame = 0;
+      };
+      cameraFrame = requestAnimationFrame(step);
     };
 
     const zoomAround = (x: number, y: number, factor: number) => {
@@ -298,13 +336,27 @@ const graticules = [
       let nextY = y - yRatio * height;
       nextX = Math.max(0, Math.min(full.width - width, nextX));
       nextY = Math.max(0, Math.min(full.height - height, nextY));
-      setViewBox({ x: nextX, y: nextY, width, height });
+      animateViewBox({ x: nextX, y: nextY, width, height });
+    };
+
+    const focusPlace = (x: number, y: number) => {
+      const zoom = 3.2;
+      const width = full.width / zoom;
+      const height = full.height / zoom;
+      animateViewBox({ x: x - width / 2, y: y - height / 2, width, height });
     };
 
     const selectPlace = (id: string, zoom = true) => {
       const marker = markers.find((item) => item.dataset.atlasMarker === id);
       if (!marker) return;
-      markers.forEach((item) => item.classList.toggle("is-selected", item === marker));
+      cancelAnimationFrame(selectionPulseFrame);
+      if (selectedMarkerId === id && marker.classList.contains("is-selected")) {
+        marker.classList.remove("is-selected");
+        selectionPulseFrame = requestAnimationFrame(() => { if (selectedMarkerId === id) marker.classList.add("is-selected"); });
+      } else {
+        selectedMarkerId = id;
+        markers.forEach((item) => item.classList.toggle("is-selected", item === marker));
+      }
       const name = marker.dataset.name || "Selected place";
       const years = marker.dataset.years?.split(/\s+/).filter(Boolean) || [];
       const activeYear = year?.value && years.includes(year.value) ? year.value : years[0];
@@ -317,7 +369,7 @@ const graticules = [
         selectedLink.href = `#atlas-content-${storyTarget}`;
         selectedLink.hidden = !root.querySelector(`#atlas-content-${storyTarget}`);
       }
-      if (zoom && marker.dataset.x && marker.dataset.y) zoomAround(Number(marker.dataset.x), Number(marker.dataset.y), 3.2);
+      if (zoom && marker.dataset.x && marker.dataset.y) focusPlace(Number(marker.dataset.x), Number(marker.dataset.y));
     };
 
     search?.addEventListener("input", applyFilters);
@@ -326,7 +378,11 @@ const graticules = [
       if (match?.dataset.atlasMarker) selectPlace(match.dataset.atlasMarker);
     });
     year?.addEventListener("change", applyFilters);
-    year?.addEventListener("change", () => document.dispatchEvent(new CustomEvent("vnm:atlas-year-selected", { detail: { year: year.value } })));
+    year?.addEventListener("change", () => {
+      if (year && /^20\d{2}$/.test(year.value)) {
+        document.dispatchEvent(new CustomEvent("vnm:atlas-year-selected", { detail: { year: year.value } }));
+      }
+    });
     country?.addEventListener("change", applyFilters);
     continent?.addEventListener("change", applyFilters);
     countryLabelsToggle?.addEventListener("change", () => root.classList.toggle("show-country-labels", Boolean(countryLabelsToggle.checked)));
@@ -335,10 +391,45 @@ const graticules = [
       event.preventDefault();
       if (marker.dataset.atlasMarker) selectPlace(marker.dataset.atlasMarker);
     }));
+    let panStart: { pointerId: number; x: number; y: number; view: typeof full; moved: boolean } | null = null;
+    let suppressPanClick = false;
+    map?.addEventListener("pointerdown", (event) => {
+      if (!root.classList.contains("is-zoomed") || event.button !== 0) return;
+      if (event.target instanceof Element && event.target.closest(".atlas-marker")) return;
+      cancelAnimationFrame(cameraFrame);
+      cameraFrame = 0;
+      panStart = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, view: { ...current }, moved: false };
+      map.setPointerCapture(event.pointerId);
+      map.classList.add("is-panning");
+    });
+    map?.addEventListener("pointermove", (event) => {
+      if (!panStart || event.pointerId !== panStart.pointerId) return;
+      const rect = map.getBoundingClientRect();
+      const dx = event.clientX - panStart.x;
+      const dy = event.clientY - panStart.y;
+      if (Math.hypot(dx, dy) > 5) panStart.moved = true;
+      if (!panStart.moved || rect.width <= 0 || rect.height <= 0) return;
+      setViewBox({
+        ...panStart.view,
+        x: panStart.view.x - dx / rect.width * panStart.view.width,
+        y: panStart.view.y - dy / rect.height * panStart.view.height,
+      });
+    });
+    const finishPan = (event: PointerEvent, cancelled = false) => {
+      if (!panStart || event.pointerId !== panStart.pointerId) return;
+      suppressPanClick = panStart.moved;
+      panStart = null;
+      map?.classList.remove("is-panning");
+      if (suppressPanClick) window.setTimeout(() => { suppressPanClick = false; }, 0);
+      if (!cancelled) event.preventDefault();
+    };
+    map?.addEventListener("pointerup", (event) => finishPan(event as PointerEvent));
+    map?.addEventListener("pointercancel", (event) => finishPan(event as PointerEvent, true));
     // SVG anchors at nearby coordinates can overlap. For pointer input, choose
     // the closest visible marker in screen space; equal-distance markers cycle.
     let overlapCycle = 0;
     map?.addEventListener("click", (event) => {
+      if (suppressPanClick) { event.preventDefault(); event.stopImmediatePropagation(); suppressPanClick = false; return; }
       if (event.detail === 0) return;
       const candidates = markers
         .filter((marker) => !marker.classList.contains("is-filtered-out"))
@@ -365,7 +456,7 @@ const graticules = [
     }));
     root.querySelector<HTMLButtonElement>("[data-atlas-zoom-in]")?.addEventListener("click", () => zoomAround(current.x + current.width / 2, current.y + current.height / 2, 1.35));
     root.querySelector<HTMLButtonElement>("[data-atlas-zoom-out]")?.addEventListener("click", () => zoomAround(current.x + current.width / 2, current.y + current.height / 2, 1 / 1.35));
-    root.querySelector<HTMLButtonElement>("[data-atlas-reset]")?.addEventListener("click", () => setViewBox(full));
+    root.querySelector<HTMLButtonElement>("[data-atlas-reset]")?.addEventListener("click", () => animateViewBox(full));
 
     applyFilters();
     document.addEventListener("vnm:year-selected", ((event: CustomEvent<{ year: string }>) => {
@@ -546,4 +637,22 @@ const graticules = [
   .country-directory-item a small{flex:0 0 auto;color:#3e5563;font-size:.65rem}
   @media(max-width:650px){.country-directory{padding:.8rem}.country-directory-heading{display:block}.country-directory-heading>p{margin-top:.45rem}.country-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:430px){.country-directory-grid{grid-template-columns:1fr}.country-directory-item a{min-height:40px}}
+  @media(prefers-reduced-motion:no-preference){
+    .atlas-marker.is-selected .atlas-marker-glow{animation:atlas-pulse 2.8s cubic-bezier(.22,1,.36,1) infinite}
+    @keyframes atlas-pulse{0%,100%{fill-opacity:.3;stroke-opacity:.85}50%{fill-opacity:.15;stroke-opacity:.5}}
+  }
+  @media(max-width:560px){.atlas-zoom button{min-width:44px;height:44px}}
+  .journey-atlas.is-zoomed .atlas-map{touch-action:none;cursor:grab}
+  .journey-atlas.is-zoomed .atlas-map.is-panning{cursor:grabbing}
+  .atlas-country-label-toggle{min-height:44px;padding:.45rem .65rem}
+  @media(max-width:560px){
+    .atlas-zoom button{min-width:44px;height:44px}
+    .atlas-country-label-toggle{top:auto;bottom:.6rem;left:.6rem;min-height:44px}
+    .atlas-country-label-toggle input{width:20px;height:20px}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .atlas-marker.is-selected .atlas-marker-glow{animation:atlas-selection-pulse 1.35s cubic-bezier(.22,1,.36,1) 1}
+    @keyframes atlas-selection-pulse{0%{r:6;fill-opacity:.12;stroke-opacity:.55}55%{r:13;fill-opacity:.42;stroke-opacity:1}100%{r:10;fill-opacity:.35;stroke-opacity:1}}
+  }
+  @media(prefers-reduced-motion:reduce){.atlas-marker.is-selected .atlas-marker-glow{animation:none}}
 </style>

@@ -217,6 +217,7 @@ const featuredFilms = [
 
 <div class="journey-documentary" data-journey-documentary>
   <header class="journey-intro" style={heroPhoto ? `--hero-photo:url(${heroPhoto})` : undefined}>
+    {heroPhoto && <img class="journey-hero-image" src={heroPhoto} alt="" aria-hidden="true" fetchpriority="high" loading="eager" decoding="async" />}
     <div class="intro-inner">
       <div>
         <p class="eyebrow">Visio Nova Mundi presents</p>
@@ -306,19 +307,19 @@ const featuredFilms = [
                           <article class:list={["destination-card", !hero && "destination-card--written", feature && "destination-card--feature", lead && "destination-card--lead", flip && "is-flip"]} id={place.anchor} data-destination-card>
                             {hero?.type === "photo" ? <figure class="destination-photo">
                               <button type="button" class="photo-open" data-lightbox-src={hero.src} data-lightbox-alt={hero.alt} data-lightbox-caption={hero.alt} data-lightbox-credit={hero.still ? `A frame from my film · ${label}` : `Florin · ${label}`} aria-label={`View photograph: ${hero.alt}`}>
-                                <img class="backdrop" src={hero.src} alt="" aria-hidden="true" loading="lazy" decoding="async" /><img src={hero.src} srcset={hero.srcset} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 32vw" alt={hero.alt} loading="lazy" decoding="async" />
+                                <img src={hero.src} srcset={hero.srcset} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 32vw" alt={hero.alt} loading="lazy" decoding="async" />
                               </button>
                               {counts && <span class="media-count">{counts}</span>}
                               <figcaption><span>{hero.still ? "A frame from my film" : "From my travels"}</span><small>{hero.alt}</small></figcaption>
                             </figure>
                             : hero?.type === "film" ? <figure class="destination-photo destination-photo--film">
-                              <button type="button" class="film-play" data-film-src={hero.src} data-film-alt={hero.alt} aria-label={`Play film: ${hero.alt}`}><img class="backdrop" src={hero.poster} alt="" aria-hidden="true" loading="lazy" decoding="async" /><img src={hero.poster} alt={hero.alt} loading="lazy" decoding="async" /><span class="play-icon" aria-hidden="true"></span></button>
+                              <button type="button" class="film-play" data-film-src={hero.src} data-film-poster={hero.poster} data-film-alt={hero.alt} aria-label={`Play film: ${hero.alt}`}><img src={hero.poster} alt={hero.alt} loading="lazy" decoding="async" /><span class="play-icon" aria-hidden="true"></span></button>
                               {counts && <span class="media-count">{counts}</span>}
                               <figcaption><span>Filmed on my travels</span><small>{hero.alt}</small></figcaption>
                             </figure>
                             : hero?.type === "support" ? <figure class="destination-photo">
                               <button type="button" class="photo-open" data-lightbox-src={hero.src} data-lightbox-alt={hero.alt} data-lightbox-caption={hero.alt} data-lightbox-credit={hero.credit} data-lightbox-source={hero.sourceUrl} data-lightbox-license={hero.license} data-lightbox-license-url={hero.licenseUrl} aria-label={`View photograph: ${hero.alt}`}>
-                                <img class="backdrop" src={hero.src} alt="" aria-hidden="true" loading="lazy" decoding="async" /><img src={hero.src} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 32vw" alt={hero.alt} loading="lazy" decoding="async" />
+                                <img src={hero.src} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 32vw" alt={hero.alt} loading="lazy" decoding="async" />
                               </button>
                               <figcaption><span>{hero.alt}</span><small class="photo-credit">{hero.credit}</small></figcaption>
                             </figure>
@@ -339,7 +340,7 @@ const featuredFilms = [
                                   </div>}
                                   {(morePhotos.length > 0 || moreFilms.length > 0) && <div class="photo-gallery" aria-label={`${place.name} photographs and films`}>
                                     <h5>Through my lens</h5>
-                                    {moreFilms.map((film: any) => <figure class="gallery-film"><button type="button" class="film-play" data-film-src={film.src} data-film-alt={film.alt} aria-label={`Play film: ${film.alt}`}><img src={film.poster} alt={film.alt} loading="lazy" decoding="async" /><span class="play-icon" aria-hidden="true"></span></button><figcaption><span>{film.alt}</span><small>Film</small></figcaption></figure>)}
+                                    {moreFilms.map((film: any) => <figure class="gallery-film"><button type="button" class="film-play" data-film-src={film.src} data-film-poster={film.poster} data-film-alt={film.alt} aria-label={`Play film: ${film.alt}`}><img src={film.poster} alt={film.alt} loading="lazy" decoding="async" /><span class="play-icon" aria-hidden="true"></span></button><figcaption><span>{film.alt}</span><small>Film</small></figcaption></figure>)}
                                     {morePhotos.map((item: any) => <figure><button type="button" class="photo-open" data-lightbox-src={item.src} data-lightbox-alt={item.alt} data-lightbox-caption={item.alt} data-lightbox-credit={`Florin · ${label}`} aria-label={`View photograph: ${item.alt}`}><img src={item.src} sizes="(max-width: 680px) 50vw, 24vw" alt={item.alt} loading="lazy" decoding="async" /></button><figcaption><span>{item.alt}</span></figcaption></figure>)}
                                   </div>}
                                 </div>
@@ -368,7 +369,7 @@ const featuredFilms = [
     <section class="motion-section" id="journey-act-3" aria-labelledby="motion-title">
       <div class="motion-heading"><p class="eyebrow">Act III · Moments in motion</p><h2 id="motion-title">A journey in motion</h2><p>{featuredFilms.length ? "Moments I filmed along the way." : "Quiet water, gardens, architecture and city reflections."}</p></div>
       <div class="motion-grid">
-        {featuredFilms.length ? featuredFilms.map((film) => <figure class="motion-card"><video muted loop playsinline controls preload="none" poster={film.poster} aria-label={`${film.title}: ${film.cap}`}><source src={film.src} type="video/mp4" /></video><figcaption><strong>{film.title}</strong><span>{film.cap}</span></figcaption></figure>) : clips.map((clip) => <figure class="motion-card" data-clip-frame><video data-clip muted loop playsinline controls preload="none" poster={`/images/journey/cinematic/${clip.name}-poster.webp`} aria-label={`${clip.title}: ${clip.cap}. Silent clip.`}><source src={`/media/journey/cinematic/${clip.name}.webm`} data-src={`/media/journey/cinematic/${clip.name}.webm`} type="video/webm" /><source src={`/media/journey/cinematic/${clip.name}.mp4`} data-src={`/media/journey/cinematic/${clip.name}.mp4`} type="video/mp4" /></video><p class="clip-status" data-clip-status role="status" aria-live="polite" hidden>This clip could not be played. Its still image remains available.</p><button class="clip-retry" data-clip-retry type="button" hidden>Retry this clip</button><figcaption><strong>{clip.title}</strong><span>{clip.cap}</span></figcaption></figure>)}
+        {featuredFilms.length ? featuredFilms.map((film) => <figure class="motion-card" data-clip-frame><video muted loop playsinline controls preload="none" poster={film.poster} aria-label={`${film.title}: ${film.cap}`}><source src={film.src} data-src={film.src} type="video/mp4" /></video><p class="clip-status" data-clip-status role="status" aria-live="polite" hidden>This film could not be played. Retry it when you are ready.</p><button class="clip-retry" data-clip-retry type="button" hidden>Retry this film</button><figcaption><strong>{film.title}</strong><span>{film.cap}</span></figcaption></figure>) : clips.map((clip) => <figure class="motion-card" data-clip-frame><video data-clip muted loop playsinline controls preload="none" poster={`/images/journey/cinematic/${clip.name}-poster.webp`} aria-label={`${clip.title}: ${clip.cap}. Silent clip.`}><source src={`/media/journey/cinematic/${clip.name}.webm`} data-src={`/media/journey/cinematic/${clip.name}.webm`} type="video/webm" /><source src={`/media/journey/cinematic/${clip.name}.mp4`} data-src={`/media/journey/cinematic/${clip.name}.mp4`} type="video/mp4" /></video><p class="clip-status" data-clip-status role="status" aria-live="polite" hidden>This clip could not be played. Its still image remains available.</p><button class="clip-retry" data-clip-retry type="button" hidden>Retry this clip</button><figcaption><strong>{clip.title}</strong><span>{clip.cap}</span></figcaption></figure>)}
       </div>
     </section>
 
@@ -419,14 +420,56 @@ const featuredFilms = [
 
 <script>
   document.addEventListener("click", (event) => {
-    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-film-src]");
+    const target = event.target;
+    const button = target instanceof Element ? target.closest<HTMLButtonElement>("[data-film-src]") : null;
     if (!button) return;
+    const root = button.closest<HTMLElement>("[data-journey-documentary]");
     const video = document.createElement("video");
     video.className = "film-playing";
-    video.controls = true; video.autoplay = true; video.playsInline = true;
+    video.controls = true; video.autoplay = true; video.playsInline = true; video.preload = "metadata";
+    video.poster = button.dataset.filmPoster || "";
     video.src = button.dataset.filmSrc || "";
+    video.dataset.retrySource = video.src;
     video.setAttribute("aria-label", `Film: ${button.dataset.filmAlt || ""}`);
-    document.querySelectorAll<HTMLVideoElement>("video.film-playing").forEach((other) => other.pause());
+    root?.querySelectorAll<HTMLVideoElement>("video").forEach((other) => { if (!other.paused) other.pause(); });
+    const frame = button.closest<HTMLElement>("[data-clip-frame]") || button.closest<HTMLElement>("figure");
+    let status = frame?.querySelector<HTMLElement>("[data-clip-status]");
+    if (frame && !status) {
+      status = document.createElement("p");
+      status.className = "clip-status";
+      status.dataset.clipStatus = "";
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      status.hidden = true;
+      frame.insertBefore(status, frame.querySelector("figcaption"));
+    }
+    let retry = frame?.querySelector<HTMLButtonElement>("[data-clip-retry]");
+    if (frame && !retry) {
+      retry = document.createElement("button");
+      retry.className = "clip-retry";
+      retry.dataset.clipRetry = "";
+      retry.type = "button";
+      retry.textContent = "Retry this film";
+      retry.hidden = true;
+      frame.insertBefore(retry, frame.querySelector("figcaption"));
+    }
+    const showError = () => {
+      if (status) { status.textContent = "This film did not load. You can retry it."; status.hidden = false; }
+      if (retry) retry.hidden = false;
+    };
+    video.addEventListener("loadeddata", () => { if (status) status.hidden = true; if (retry) retry.hidden = true; });
+    video.addEventListener("error", showError);
+    retry?.addEventListener("click", async () => {
+      const source = video.dataset.retrySource || video.src;
+      const retryUrl = new URL(source, window.location.href);
+      retryUrl.searchParams.set("retry", String(Date.now()));
+      video.src = retryUrl.href;
+      if (status) { status.textContent = "Retrying this film."; status.hidden = false; }
+      retry.hidden = true;
+      video.load();
+      try { await video.play(); }
+      catch { if (status) { status.textContent = "The film is ready. Use its Play control to start it."; status.hidden = false; } }
+    });
     button.replaceWith(video);
     video.focus();
   });
@@ -439,12 +482,64 @@ const featuredFilms = [
     const years = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-year-choice]"));
     const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-year-panel]"));
     const mobileYear = root.querySelector<HTMLOutputElement>("[data-current-year]");
+    const pauseAllVideos = () => {
+      root.querySelectorAll<HTMLVideoElement>("video").forEach((video) => { if (!video.paused) video.pause(); });
+    };
+    const videoIsVisible = (video: HTMLVideoElement) => {
+      if (!video.isConnected || document.visibilityState !== "visible" || getComputedStyle(video).visibility === "hidden") return false;
+      const rect = video.getBoundingClientRect();
+      const area = rect.width * rect.height;
+      if (area <= 0) return false;
+      const width = Math.max(0, Math.min(rect.right, innerWidth) - Math.max(rect.left, 0));
+      const height = Math.max(0, Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0));
+      return (width * height) / area >= 0.12;
+    };
+    let videoObserver: IntersectionObserver | null = null;
+    if ("IntersectionObserver" in window) {
+      videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target as HTMLVideoElement;
+          if ((!entry.isIntersecting || entry.intersectionRatio < 0.12) && !video.paused) video.pause();
+        });
+      }, { threshold: [0, 0.12] });
+      root.querySelectorAll<HTMLVideoElement>("video").forEach((video) => videoObserver?.observe(video));
+      const addedVideos = new MutationObserver((records) => {
+        records.forEach((record) => record.addedNodes.forEach((node) => {
+          if (node instanceof HTMLVideoElement) videoObserver?.observe(node);
+          else if (node instanceof Element) node.querySelectorAll<HTMLVideoElement>("video").forEach((video) => videoObserver?.observe(video));
+        }));
+      });
+      addedVideos.observe(root, { childList: true, subtree: true });
+    }
+    document.addEventListener("visibilitychange", () => { if (document.hidden) pauseAllVideos(); });
+    const syncCinemaState = () => {
+      const active = Array.from(root.querySelectorAll<HTMLVideoElement>("video")).find((video) => !video.paused && !video.ended);
+      root.classList.toggle("cinema-active", Boolean(active));
+      root.querySelectorAll<HTMLElement>(".motion-card.is-playing, .destination-card.is-playing").forEach((card) => {
+        if (!active || !card.contains(active)) card.classList.remove("is-playing");
+      });
+      active?.closest<HTMLElement>(".motion-card, .destination-card")?.classList.add("is-playing");
+    };
+    root.addEventListener("play", (event) => {
+      const activeVideo = event.target;
+      if (!(activeVideo instanceof HTMLVideoElement)) return;
+      if (!videoIsVisible(activeVideo)) { activeVideo.pause(); return; }
+      root.querySelectorAll<HTMLVideoElement>("video").forEach((video) => {
+        if (video !== activeVideo && !video.paused) video.pause();
+      });
+      syncCinemaState();
+    }, true);
+    root.addEventListener("playing", syncCinemaState, true);
+    root.addEventListener("pause", syncCinemaState, true);
+    root.addEventListener("ended", syncCinemaState, true);
     const setCountry = (panel: HTMLElement, countryId?: string) => {
+      pauseAllVideos();
       const tabs = Array.from(panel.querySelectorAll<HTMLButtonElement>("[data-country-tab]"));
       const selected = tabs.find((tab) => tab.dataset.countryTab === countryId) || tabs.find((tab) => tab.dataset.default === "true") || tabs[0];
       for (const tab of tabs) {
         const active = tab === selected;
         tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
         const group = panel.querySelector<HTMLElement>(`[data-country-panel="${tab.dataset.countryTab}"]`);
         if (group) group.hidden = !active;
       }
@@ -469,7 +564,11 @@ const featuredFilms = [
     };
     years.forEach((button) => button.addEventListener("click", () => {
       setYear(button.dataset.yearChoice || "2023");
-      root.querySelector<HTMLElement>(".year-summary h2")?.focus({ preventScroll: true });
+      const mobileMenu = button.closest<HTMLDetailsElement>(".all-years");
+      if (mobileMenu?.open) {
+        mobileMenu.removeAttribute("open");
+        mobileMenu.querySelector<HTMLElement>("summary")?.focus({ preventScroll: true });
+      }
     }));
     root.querySelectorAll<HTMLButtonElement>("[data-country-tab]").forEach((tab) => tab.addEventListener("click", () => {
       const panel = tab.closest<HTMLElement>("[data-year-panel]");
@@ -532,13 +631,29 @@ const featuredFilms = [
     const dialogCount = dialog?.querySelector<HTMLElement>("[data-dialog-count]");
     const prevButton = dialog?.querySelector<HTMLButtonElement>("[data-dialog-prev]");
     const nextButton = dialog?.querySelector<HTMLButtonElement>("[data-dialog-next]");
+    let dialogStatus = dialog?.querySelector<HTMLElement>("[data-dialog-status]");
+    if (dialog && !dialogStatus) {
+      dialogStatus = document.createElement("p");
+      dialogStatus.className = "dialog-status";
+      dialogStatus.dataset.dialogStatus = "";
+      dialogStatus.setAttribute("role", "status");
+      dialogStatus.setAttribute("aria-live", "polite");
+      dialogStatus.textContent = "Loading photograph…";
+      dialogStatus.hidden = true;
+      dialog.insertBefore(dialogStatus, prevButton || dialog.querySelector("figure"));
+    }
     let gallery: HTMLButtonElement[] = [];
     let position = 0;
     let closing = false;
-    const apply = (button: HTMLButtonElement) => {
+    let transitionToken = 0;
+    let transitionTimer = 0;
+    let closeTimer = 0;
+    const apply = (button: HTMLButtonElement, decodedSource?: string) => {
       if (!dialogImage) return;
-      dialogImage.src = button.dataset.lightboxSrc || "";
+      dialogImage.src = decodedSource || button.dataset.lightboxSrc || "";
       dialogImage.alt = button.dataset.lightboxAlt || "";
+      dialogImage.classList.remove("is-loading");
+      if (dialogStatus) dialogStatus.hidden = true;
       if (dialogCaption) dialogCaption.textContent = button.dataset.lightboxCaption || "";
       if (dialogCredit) dialogCredit.textContent = button.dataset.lightboxCredit || "";
       const sourceUrl = button.dataset.lightboxSource || "";
@@ -549,54 +664,107 @@ const featuredFilms = [
       if (prevButton) prevButton.hidden = gallery.length < 2;
       if (nextButton) nextButton.hidden = gallery.length < 2;
     };
-    const show = (index: number, direction = 0) => {
+    const show = async (index: number, direction = 0) => {
       if (!dialogImage || !gallery.length) return;
       position = (index + gallery.length) % gallery.length;
       const button = gallery[position];
-      if (direction && dialog?.open && !reduceMotion.matches) {
+      const token = ++transitionToken;
+      window.clearTimeout(transitionTimer);
+      const source = button.dataset.lightboxSrc || "";
+      if (dialogStatus) { dialogStatus.textContent = "Loading photograph…"; dialogStatus.hidden = false; }
+      dialogImage.classList.add("is-loading");
+      const decoded = new Image();
+      decoded.decoding = "async";
+      decoded.src = source;
+      if (typeof decoded.decode === "function") {
+        await new Promise<void>((resolve) => {
+          let settled = false;
+          const finish = () => { if (!settled) { settled = true; window.clearTimeout(timer); resolve(); } };
+          const timer = window.setTimeout(finish, 1800);
+          decoded.decode().then(finish, finish);
+        });
+      }
+      if (token !== transitionToken || !dialog?.open) return;
+      const decodedSource = decoded.naturalWidth ? (decoded.currentSrc || source) : source;
+      if (direction && !reduceMotion.matches) {
         dialogImage.style.setProperty("--dir", String(direction));
         dialogImage.classList.add("is-leaving");
-        setTimeout(() => {
-          apply(button);
+        transitionTimer = window.setTimeout(() => {
+          if (token !== transitionToken || !dialog.open) return;
+          apply(button, decodedSource);
           dialogImage.classList.remove("is-leaving");
           dialogImage.classList.add("is-entering");
-          requestAnimationFrame(() => requestAnimationFrame(() => dialogImage.classList.remove("is-entering")));
+          requestAnimationFrame(() => {
+            if (token !== transitionToken) return;
+            requestAnimationFrame(() => { if (token === transitionToken) dialogImage.classList.remove("is-entering"); });
+          });
         }, 150);
-      } else apply(button);
+      } else {
+        apply(button, decodedSource);
+      }
       const upcoming = gallery[(position + 1) % gallery.length];
-      if (upcoming && upcoming !== button) new Image().src = upcoming.dataset.lightboxSrc || "";
+      if (upcoming && upcoming !== button) {
+        const prefetch = new Image();
+        prefetch.decoding = "async";
+        prefetch.src = upcoming.dataset.lightboxSrc || "";
+      }
     };
     const closeDialog = () => {
       if (!dialog?.open || closing) return;
+      transitionToken += 1;
+      window.clearTimeout(transitionTimer);
+      dialogImage?.classList.remove("is-loading", "is-leaving", "is-entering");
       if (reduceMotion.matches) { dialog.close(); return; }
       closing = true;
       dialog.classList.add("is-closing");
-      setTimeout(() => { dialog.close(); dialog.classList.remove("is-closing"); closing = false; }, 200);
+      closeTimer = window.setTimeout(() => { dialog.close(); dialog.classList.remove("is-closing"); closing = false; }, 200);
     };
     root.querySelectorAll<HTMLButtonElement>("[data-lightbox-src]").forEach((button) => button.addEventListener("click", () => {
       if (!dialog || !dialogImage) return;
       const scope = button.closest<HTMLElement>(".destination-card") || root;
       gallery = Array.from(scope.querySelectorAll<HTMLButtonElement>("[data-lightbox-src]"));
-      show(Math.max(0, gallery.indexOf(button)));
       dialog.showModal();
+      void show(Math.max(0, gallery.indexOf(button)));
     }));
     prevButton?.addEventListener("click", () => show(position - 1, -1));
     nextButton?.addEventListener("click", () => show(position + 1, 1));
     dialog?.addEventListener("keydown", (event) => {
       if (event.key === "ArrowRight") { event.preventDefault(); show(position + 1, 1); }
       else if (event.key === "ArrowLeft") { event.preventDefault(); show(position - 1, -1); }
+      else if (event.key === "Home" && gallery.length > 1) { event.preventDefault(); show(0, -1); }
+      else if (event.key === "End" && gallery.length > 1) { event.preventDefault(); show(gallery.length - 1, 1); }
     });
-    let swipeStart: number | null = null;
-    dialog?.querySelector("figure")?.addEventListener("pointerdown", (event) => { swipeStart = (event as PointerEvent).clientX; });
-    dialog?.querySelector("figure")?.addEventListener("pointerup", (event) => {
-      if (swipeStart === null) return;
-      const distance = (event as PointerEvent).clientX - swipeStart; swipeStart = null;
-      if (Math.abs(distance) > 60) show(position + (distance < 0 ? 1 : -1), distance < 0 ? 1 : -1);
+    const dialogFigure = dialog?.querySelector<HTMLElement>("figure");
+    let swipeStart: { pointerId: number; x: number; y: number } | null = null;
+    dialogFigure?.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || (event.target instanceof Element && event.target.closest("button, a"))) return;
+      swipeStart = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+      dialogFigure.setPointerCapture(event.pointerId);
     });
+    dialogFigure?.addEventListener("pointermove", (event) => {
+      if (!swipeStart || event.pointerId !== swipeStart.pointerId) return;
+      const dx = event.clientX - swipeStart.x;
+      const dy = event.clientY - swipeStart.y;
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+        dialogFigure.classList.add("is-swiping");
+        dialogFigure.style.setProperty("--swipe-x", `${dx}px`);
+      }
+    });
+    const finishSwipe = (event: PointerEvent, cancelled = false) => {
+      if (!swipeStart || event.pointerId !== swipeStart.pointerId) return;
+      const dx = event.clientX - swipeStart.x;
+      const dy = event.clientY - swipeStart.y;
+      swipeStart = null;
+      dialogFigure?.classList.remove("is-swiping");
+      dialogFigure?.style.removeProperty("--swipe-x");
+      if (!cancelled && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.2) show(position + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    };
+    dialogFigure?.addEventListener("pointerup", (event) => finishSwipe(event as PointerEvent));
+    dialogFigure?.addEventListener("pointercancel", (event) => finishSwipe(event as PointerEvent, true));
     dialog?.addEventListener("cancel", (event) => { event.preventDefault(); closeDialog(); });
     dialog?.querySelector(".dialog-close")?.addEventListener("click", (event) => { event.preventDefault(); closeDialog(); });
     dialog?.addEventListener("click", (event) => { if (event.target === dialog) closeDialog(); });
-    root.querySelectorAll<HTMLVideoElement>("video[data-clip]").forEach((video) => {
+    root.querySelectorAll<HTMLVideoElement>("[data-clip-frame] video").forEach((video) => {
       const frame = video.closest<HTMLElement>("[data-clip-frame]");
       const status = frame?.querySelector<HTMLElement>("[data-clip-status]");
       const retry = frame?.querySelector<HTMLButtonElement>("[data-clip-retry]");
@@ -612,15 +780,23 @@ const featuredFilms = [
       });
       retry?.addEventListener("click", async () => {
         const timestamp = Date.now();
-        for (const source of Array.from(video.querySelectorAll<HTMLSourceElement>("source[data-src]"))) {
+        const sources = Array.from(video.querySelectorAll<HTMLSourceElement>("source[data-src]"));
+        for (const source of sources) {
           const base = source.dataset.src || "";
           source.src = `${base}${base.includes("?") ? "&" : "?"}retry=${timestamp}`;
+        }
+        if (!sources.length) {
+          const base = video.dataset.retrySource || video.currentSrc || video.src;
+          const retryUrl = new URL(base, window.location.href);
+          retryUrl.searchParams.set("retry", String(timestamp));
+          video.src = retryUrl.href;
         }
         if (status) { status.textContent = "Retrying this clip…"; status.hidden = false; }
         retry.hidden = true;
         video.dataset.loaded = "false";
         video.load();
-        try { await video.play(); } catch { /* Native controls remain available after a successful reload. */ }
+        try { await video.play(); }
+        catch { if (!video.error && status) status.textContent = "The clip is ready. Use its Play control to start it."; }
       });
     });
   }
@@ -643,6 +819,8 @@ const featuredFilms = [
   .range-heading h2 span{color:var(--j-blue)}
   .range-heading>p{max-width:410px;margin:0;color:var(--j-muted);line-height:1.55}
   .year-navigation--desktop{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:.4rem;margin:0 0 1.45rem}
+  .year-navigation--desktop button{padding-inline:.15rem;white-space:nowrap}
+  @media(min-width:681px) and (max-width:1180px){.year-navigation--desktop{grid-template-columns:repeat(11,minmax(0,1fr))}}
   .year-navigation button{min-height:46px;border:1px solid var(--j-line);border-radius:10px;background:#fff;color:var(--j-ink);font-size:.9rem;cursor:pointer;transition:background-color .35s var(--j-ease),color .35s var(--j-ease),border-color .35s var(--j-ease),transform .35s var(--j-ease)}
   .year-navigation button:hover{border-color:var(--j-primary);transform:translateY(-1px)}
   .year-navigation button:focus-visible,.country-tabs button:focus-visible,.story-details summary:focus-visible,.photo-open:focus-visible,.atlas-disclosure summary:focus-visible,.journey-close a:focus-visible{outline:3px solid var(--j-primary);outline-offset:3px}
@@ -654,8 +832,8 @@ const featuredFilms = [
   .year-summary h2{margin:0;font:400 clamp(2rem,4vw,3rem)/1 var(--j-serif)}
   .year-summary>p{margin:0;color:var(--j-muted);font-size:.95rem}
   .open-year{font-family:var(--j-serif);font-size:1.18rem!important}
-  .country-tabs{display:flex;gap:.55rem;overflow-x:auto;padding:.4rem .2rem .65rem;margin:0 0 1rem;border-bottom:1px solid var(--j-line);scrollbar-width:thin}
-  .country-tabs button{flex:none;min-height:46px;padding:.6rem .85rem;border:1px solid var(--j-line);border-radius:999px;background:#fff;color:var(--j-ink);cursor:pointer;white-space:nowrap}
+  .country-tabs{display:flex;gap:.55rem;overflow-x:auto;padding:.4rem .2rem .65rem;margin:0 0 1rem;border-bottom:1px solid var(--j-line);scrollbar-width:thin;scroll-padding-inline:.5rem;scroll-snap-type:x proximity}
+  .country-tabs button{flex:none;min-height:46px;padding:.6rem .85rem;border:1px solid var(--j-line);border-radius:999px;background:#fff;color:var(--j-ink);cursor:pointer;white-space:nowrap;scroll-snap-align:start}
   .country-tabs button[aria-selected="true"]{background:#112b38;border-color:#112b38;color:#fff}
   .country-tabs span{display:inline-grid;place-items:center;min-width:1.45rem;height:1.45rem;margin-left:.5rem;padding:0 .25rem;border-radius:50%;background:#e3eef0;color:#112b38;font-size:.75rem;font-weight:700}
   .country-heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin:1.2rem 0 .9rem}
@@ -728,7 +906,7 @@ const featuredFilms = [
   .atlas-disclosure>summary strong{color:#112b38;font:500 1.2rem/1.2 var(--j-serif)}
   .atlas-chevron{display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:50%;background:#e3eef0;color:#1d4ed8;font-size:1.25rem;transition:transform .2s}
   .atlas-disclosure[open] .atlas-chevron{transform:rotate(45deg)}
-  .atlas-disclosure :global(.journey-atlas){padding:1.5rem clamp(1rem,3vw,2.5rem);background:#112b38;overflow:clip}
+  .atlas-disclosure :global(.journey-atlas){padding:1.5rem clamp(1rem,3vw,2.5rem);overflow:clip}
   .atlas-disclosure :global(.atlas-heading){margin-bottom:1.2rem}
   .atlas-disclosure :global(.atlas-heading h2){font-size:clamp(2rem,4vw,3.5rem)}
   .motion-section{padding:3.2rem clamp(1rem,4vw,3.25rem);background:#e3eef0}
@@ -941,12 +1119,73 @@ const featuredFilms = [
   .dialog-count:empty{display:none}
   @media(max-width:680px){.dialog-nav{width:44px;height:44px}.dialog-prev{left:.4rem}.dialog-next{right:.4rem}}
   @media (prefers-reduced-motion:reduce){.photo-dialog,.photo-dialog::backdrop,.photo-dialog.is-closing,.photo-dialog.is-closing::backdrop{animation:none!important}.photo-dialog img{transition:none}.act-bridge:before,.act-bridge .bridge-num{transition:none}.has-interacted .year-panel .year-summary,.has-interacted .country-panel .country-heading{animation:none}.journey-close.is-in .finale-route path,.journey-close.is-in .finale-route .wp{animation:none}.destination-card--feature .photo-open img.is-wide:not(.backdrop){animation:none}.motion-ready .act-bridge[data-stage]:not(.is-in):before{transform:none}.motion-ready .act-bridge[data-stage]:not(.is-in) .bridge-num{clip-path:none;opacity:1;transform:none}.motion-ready .journey-close:not(.is-in) .finale-inner>*:not(.finale-lines),.motion-ready .journey-close:not(.is-in) .finale-lines span{opacity:1;transform:none;transition:none}.motion-ready .journey-close:not(.is-in) .finale-route path{stroke-dashoffset:0}.motion-ready .journey-close:not(.is-in) .finale-route .wp{opacity:1}}
+  .journey-intro.is-offscreen:before,.journey-close.is-offscreen:before,.journey-close.is-offscreen .finale-track{animation-play-state:paused}
+  @media(prefers-reduced-motion:no-preference){
+    .journey-intro .eyebrow,.journey-intro h1,.journey-intro .intro-sub,.journey-intro .intro-thought{animation:hero-rise .9s var(--j-ease) backwards}
+    .journey-intro .eyebrow{animation-delay:.05s}.journey-intro h1{animation-delay:.16s}.journey-intro .intro-sub{animation-delay:.3s}.journey-intro .intro-thought{animation-delay:.44s}
+    @keyframes hero-rise{from{opacity:0;transform:translateY(14px)}}
+    .journey-close .finale-inner>*:not(.finale-lines),.journey-close .finale-lines span{transition-duration:.75s}
+    .finale-route{--route-start:.35s;--route-dur:1.2s}
+    .finale-inner>h2{--fd:.08s}.finale-inner>.finale-route{--fd:.35s}.finale-inner>.finale-beginning{--fd:1.15s}.finale-inner>.finale-brand{--fd:1.35s}.finale-inner>a{--fd:1.5s}
+    .finale-lines span:nth-child(1){--sd:.15s}.finale-lines span:nth-child(2){--sd:.35s}.finale-lines span:nth-child(3){--sd:.55s}
+  }
+  @media(max-width:680px){
+    .journey-intro{padding-block:1.5rem}
+    .journey-intro .intro-inner{min-height:0;display:grid;gap:1rem;padding:1.5rem 0}
+    .journey-intro h1{font-size:2.5rem;line-height:1.02}
+    .journey-intro .intro-thought{font-size:.93rem;line-height:1.55}
+  }
+  /* Full-bleed story surfaces retain a readable measure for editorial copy. */
+  .journey-documentary{position:relative;isolation:isolate;min-width:0}
+  .journey-intro .journey-hero-image{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;animation:kenburns 28s ease-in-out infinite alternate}
+  .journey-intro:before{z-index:1;background:linear-gradient(180deg,rgba(11,31,58,.55) 0%,rgba(11,31,58,.35) 40%,rgba(11,31,58,.92) 100%),linear-gradient(90deg,rgba(11,31,58,.8),rgba(11,31,58,.1) 70%)}
+  .journey-intro .intro-inner{z-index:2}
+  .journey-intro:before,.journey-hero-image{pointer-events:none}
+  .journey-documentary__content{min-width:0}
+  .journey-documentary::after{content:"";position:fixed;z-index:18;inset:0;background:rgba(3,10,20,.17);opacity:0;pointer-events:none;transition:opacity .28s var(--j-ease)}
+  .journey-documentary.cinema-active::after{opacity:1}
+  .journey-documentary .motion-card.is-playing,.journey-documentary .destination-card.is-playing{position:relative;z-index:19;transform:scale(1.012);box-shadow:0 20px 58px #07141b55;transition:transform .35s var(--j-ease),box-shadow .35s var(--j-ease)}
+  .journey-documentary .motion-card video:focus-visible{outline:3px solid #8fb8ff;outline-offset:3px}
+  .journey-intro.is-offscreen .journey-hero-image,.journey-intro.is-offscreen:before,.journey-close.is-offscreen:before,.journey-close.is-offscreen .finale-track,.journey-atlas.is-offscreen .atlas-marker.is-selected .atlas-marker-glow{animation-play-state:paused}
+  .motion-card .clip-status{color:#112b38;background:#fff}
+  @media(prefers-reduced-motion:no-preference){
+    .has-interacted .year-panel:not([hidden])>.year-summary{animation:soft-in .42s var(--j-ease) both}
+    .has-interacted .country-panel:not([hidden]) .country-heading{animation:soft-in .42s var(--j-ease) both}
+  }
+  @supports (interpolate-size:allow-keywords){
+    .story-details{interpolate-size:allow-keywords}
+    .story-details::details-content{height:0;overflow:clip;transition:height .38s var(--j-ease),content-visibility .38s allow-discrete}
+    .story-details[open]::details-content{height:auto}
+  }
+  .dialog-status{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:.6rem .9rem;border-radius:999px;background:#112b38e8;color:#fff;font-size:.86rem;pointer-events:none}
+  .photo-dialog img.is-loading{opacity:.25}
+  .photo-dialog figure{touch-action:pan-y}
+  .photo-dialog figure.is-swiping img{transition:none;transform:translateX(var(--swipe-x,0));opacity:.8}
+  .photo-dialog figure.is-swiping{cursor:grabbing}
+  .dialog-close{min-height:44px}
+  @media(max-width:680px){
+    .journey-intro .intro-inner{width:min(100%,1320px)}
+    .journey-intro h1{max-width:14ch;overflow-wrap:normal}
+    .year-navigation--mobile{min-width:0}
+    .country-tabs{max-width:100%;overscroll-behavior-x:contain}
+    .motion-section{padding-inline:1rem}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .journey-intro .journey-hero-image{animation:none}
+    .journey-documentary::after{transition:none}
+    .journey-documentary .motion-card.is-playing,.journey-documentary .destination-card.is-playing{transform:none}
+    .story-details::details-content{transition:none!important}
+  }
 </style>
 
 <script>
   const root = document.querySelector<HTMLElement>("[data-journey-documentary]");
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (root && "IntersectionObserver" in window && !calm.matches) {
+    const ambientObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle("is-offscreen", !entry.isIntersecting));
+    }, { rootMargin: "120px 0px" });
+    root.querySelectorAll<HTMLElement>(".journey-intro, .journey-close, .journey-atlas").forEach((section) => ambientObserver.observe(section));
     // Content is visible by default. Only elements that are still below the fold get their reveal state, so nothing is hidden before this runs.
     root.querySelectorAll<HTMLElement>(".destination-card, .motion-card, .photo-gallery figure").forEach((el) => el.setAttribute("data-reveal", ""));
     const visibleNow = (el: HTMLElement) => el.getClientRects().length > 0 && el.getBoundingClientRect().top < innerHeight * 0.92;
@@ -1015,6 +1254,8 @@ const featuredFilms = [
     if (hero && !calm.matches) hero.style.setProperty("--hero-shift", `${Math.min(20, Math.max(0, scrollY) * 0.05).toFixed(1)}px`);
   };
   const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+  if (doc && typeof ResizeObserver !== "undefined") new ResizeObserver(schedule).observe(doc);
+  document.addEventListener("toggle", schedule, true);
   addEventListener("scroll", schedule, { passive: true }); addEventListener("resize", schedule); addEventListener("load", schedule);
   document.addEventListener("vnm:selection-changed", schedule);
   frame();
