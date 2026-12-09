@@ -42,8 +42,13 @@ const routes = mode === 'FULL' ? [...new Set([...fullRoutes, ...changedRoutes])]
 const axePath = resolve('output/release-qa/axe-core/package/axe.min.js');
 const require = createRequire(import.meta.url);
 async function runtime() {
+  if (process.env.VNM_PLAYWRIGHT_MODULE) {
+    const candidate = resolve(process.env.VNM_PLAYWRIGHT_MODULE);
+    const pkg = JSON.parse(await readFile(join(candidate, '..', 'package.json'), 'utf8'));
+    assert.equal(pkg.version, playwrightVersion, `VNM_PLAYWRIGHT_MODULE must point to pinned Playwright ${playwrightVersion}`);
+    return require(candidate);
+  }
   const candidates = [];
-  if (process.env.VNM_PLAYWRIGHT_MODULE) candidates.push(resolve(process.env.VNM_PLAYWRIGHT_MODULE));
   try { candidates.push(require.resolve('playwright')); } catch {}
   const npmCache = execFileSync(process.platform === 'win32' ? 'cmd.exe' : 'npm', process.platform === 'win32' ? ['/d', '/s', '/c', 'npm config get cache'] : ['config', 'get', 'cache'], { encoding: 'utf8' }).trim();
   const cache = join(npmCache, '_npx');
@@ -98,26 +103,48 @@ async function staticChecks() {
   assert(builtJourney.includes('property="og:image"') && builtJourney.includes('name="twitter:card"'), 'Journey social sharing metadata is incomplete');
   assert(!/Facebook photo record|photo capture \d{4}-\d{2}-\d{2}|checkInLabels|albumEvidence|mediaPostEvidence/i.test(builtJourney), 'Private archive metadata leaked into the public Journey page');
   const publicAtlas = JSON.parse(await readFile('src/data/journey-atlas-destinations.json', 'utf8'));
-  assert.equal(publicAtlas.destinations.length, 82, 'Expected the 82 supported public atlas place references after adding confirmed chronology destinations');
+  assert(publicAtlas.destinations.length >= 82, 'The supported public atlas destinations unexpectedly decreased below the reviewed baseline');
+  assert.equal(new Set(publicAtlas.destinations.map((destination) => destination.id)).size, publicAtlas.destinations.length, 'Public atlas destination IDs must be unique');
   const addedChronologyMarkers = new Map([
     ['budapest', '2013'],
     ['morahalom', '2013'],
     ['copenhagen', '2022'],
     ['lisbon', '2023'],
     ['santa-cruz-de-tenerife', '2026'],
-    ['podgorica', '2025'],
   ]);
+  const heldPrivateDestinations = ['basel', 'podgorica'];
   for (const [id, year] of addedChronologyMarkers) {
     const destination = publicAtlas.destinations.find((item) => item.id === id);
     assert(destination, `Chronology marker is missing: ${id}`);
     assert(destination.years.includes(year), `Chronology marker ${id} is missing its supported year ${year}`);
   }
+  for (const id of heldPrivateDestinations) {
+    assert(!publicAtlas.destinations.some((item) => item.id === id), `Held-back Journey destination is public in the atlas: ${id}`);
+  }
   assert(publicAtlas.destinations.every(destination => !Object.hasOwn(destination, 'archive')), 'Private per-place archive evidence must remain outside the public atlas data');
   const publicImageManifest = JSON.parse(await readFile('src/data/journey-image-variants.json', 'utf8'));
-  assert.equal(Object.keys(publicImageManifest).length, 12, 'Only the 12 cleared Journey photographs may be shipped');
-  for (const family of Object.values(publicImageManifest)) {
+  assert.equal(Object.keys(publicImageManifest).length, 0, 'Legacy Journey photographs are retired: only founder-cleared media listed in src/data/journey-media-manifest.json may ship');
+  // A previously cleared photograph stays mandatory unless the founder-cleared personal media for that
+  // destination (src/data/journey-published-media.json) replaces it on the page.
+  const componentSource = await readFile('src/components/JourneyDocumentary.astro', 'utf8');
+  const publishedMedia = JSON.parse(await readFile('src/data/journey-published-media.json', 'utf8'));
+  for (const id of heldPrivateDestinations) {
+    assert(!Object.keys(publishedMedia).some((key) => key.startsWith(`${id}|`)), `Held-back Journey destination has published media: ${id}`);
+    assert(!new RegExp(`\\b${id}\\b`, 'i').test(builtJourney), `Held-back Journey destination is visible in the public page: ${id}`);
+  }
+  const familyOwner = new Map([...componentSource.matchAll(/["']?([a-z0-9-]+)["']?:\s*\{\s*src:\s*"([^"]+)"/g)].map((match) => [match[2], match[1]]));
+  const replacedByPersonalMedia = (familySrc) => {
+    const owner = familyOwner.get(familySrc);
+    const baseName = familySrc.split('/').pop();
+    return Object.entries(publishedMedia).some(([key, media]) => {
+      const destination = key.split('|')[0];
+      const hasPersonalMedia = media.photos.length || media.videos.length;
+      return hasPersonalMedia && ((owner && (owner === destination || owner.startsWith(`${destination}-`))) || baseName.includes(destination));
+    });
+  };
+  for (const [familySrc, family] of Object.entries(publicImageManifest)) {
     for (const variant of family.variants) {
-      assert(builtJourney.includes(variant.src), `Journey image variant is not referenced by the page: ${variant.src}`);
+      if (!builtJourney.includes(variant.src)) assert(replacedByPersonalMedia(familySrc), `Journey image variant is not referenced by the page: ${variant.src}`);
       const imageBytes = await readFile(resolve('public', `.${variant.src}`));
       assert.equal(imageBytes.length, variant.bytes, `Image byte manifest mismatch: ${variant.src}`);
       assert.equal(createHash('sha256').update(imageBytes).digest('hex'), variant.sha256, `Image hash manifest mismatch: ${variant.src}`);
@@ -127,10 +154,12 @@ async function staticChecks() {
   const builtContentFiles = await files('dist');
   const builtReferenceFiles = builtContentFiles.filter(path => /\.(?:html|css|js|xml)$/i.test(path));
   const builtReferenceText = (await Promise.all(builtReferenceFiles.map(path => readFile(path, 'utf8')))).join('\n');
-  for (const asset of (await files('public/images/journey')).map(path => path.replaceAll('\\', '/').split('/public/')[1])) {
-    if (!/\.(?:webp|svg|png)$/i.test(asset)) continue;
-    assert(builtReferenceText.includes('/' + asset), `Unreferenced Journey image asset in the release: /${asset}`);
+  // No legacy Journey media (AI-enhanced, natural, quality, cinematic stills or clips) may exist in the source or in the build.
+  for (const legacyDir of ['public/images/journey', 'public/media/journey', 'dist/images/journey', 'dist/media/journey']) {
+    assert(!existsSync(legacyDir), `Legacy Journey media directory must not ship: ${legacyDir}`);
   }
+  const unlistedJourneyFiles = (await files('dist')).map(path => path.replaceAll('\\', '/')).filter(path => /(^|\/)(journey-media|images\/journey|media\/journey)\//.test(path) && !/^dist\/journey-media\//.test(path));
+  assert.deepEqual(unlistedJourneyFiles, [], 'Journey media outside the approved manifest found in the build');
   for (const route of ['/impact/', '/programmes/', '/work/']) assert(!existsSync(join('dist', route, 'index.html')), 'Retired route ' + route + ' must not be generated as an HTML page');
   for (const route of fullRoutes) assert(existsSync(join('dist', route, 'index.html')), `Missing built route ${route}`);
   for (const route of changedRoutes) assert(existsSync(join('dist', route, 'index.html')), `Missing changed route ${route}`);
@@ -258,6 +287,12 @@ async function qa(base, chromium) {
         await main.waitFor({ state: 'visible' });
         await page.waitForTimeout(700);
         if (!reduced && (viewport.width === 1440 || viewport.width === 390)) {
+          // Scroll-reveal sections fade in over up to ~0.95 s (0.7 s opacity plus a staggered delay). Contrast must be measured on the settled
+          // page, not mid-transition, so wait for every finite in-flight animation to finish (looping marquees are excluded). Nothing is skipped.
+          await page.evaluate(() => Promise.race([
+            Promise.allSettled(document.getAnimations().filter(animation => animation.effect && animation.effect.getComputedTiming().iterations !== Infinity).map(animation => animation.finished)),
+            new Promise(resolve => setTimeout(resolve, 5000)),
+          ]));
           await page.addScriptTag({ path: axePath });
           const result = await page.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } }));
           const violations = result.violations.map(violation => ({ id: violation.id, impact: violation.impact, targets: violation.nodes.map(node => node.target), help: violation.help }));
@@ -265,6 +300,27 @@ async function qa(base, chromium) {
           assert.equal(violations.length, 0, `axe-core found ${violations.length} WCAG 2.2 AA violation(s) on ${route} at ${viewport.width}px: ${JSON.stringify(violations)}`);
         }
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Horizontal overflow at initial viewport');
+        if (route === '/journey/') {
+          const bleedLayout = await page.evaluate(() => {
+            const surface = document.querySelector('.journey-documentary');
+            if (!surface) return { missing: true };
+            const surfaceRect = surface.getBoundingClientRect();
+            const clippingAncestors = [];
+            for (let ancestor = surface.parentElement; ancestor; ancestor = ancestor.parentElement) {
+              const overflowX = getComputedStyle(ancestor).overflowX;
+              if (!['hidden', 'clip', 'auto', 'scroll'].includes(overflowX)) continue;
+              const rect = ancestor.getBoundingClientRect();
+              if (surfaceRect.left < rect.left - 1 || surfaceRect.right > rect.right + 1) {
+                clippingAncestors.push({ element: ancestor.tagName.toLowerCase(), id: ancestor.id || null, className: typeof ancestor.className === 'string' ? ancestor.className : null, overflowX, left: rect.left, right: rect.right });
+              }
+            }
+            return { missing: false, left: surfaceRect.left, right: surfaceRect.right, contentWidth: surface.scrollWidth, viewportWidth: innerWidth, clippingAncestors };
+          });
+          assert(!bleedLayout.missing, 'Journey documentary surface is missing');
+          assert(bleedLayout.left >= -1 && bleedLayout.right <= bleedLayout.viewportWidth + 1, `Journey surface must fit the viewport: ${JSON.stringify(bleedLayout)}`);
+          assert(bleedLayout.contentWidth <= bleedLayout.viewportWidth + 1, `Journey content must not overflow inside its page shell: ${JSON.stringify(bleedLayout)}`);
+          assert.equal(bleedLayout.clippingAncestors.length, 0, `Journey surface is clipped by an ancestor: ${JSON.stringify(bleedLayout.clippingAncestors)}`);
+        }
         assert(await page.title(), 'Missing title');
         assert.equal(await main.locator('h1').count(), 1, 'Expected one page heading');
         assert(await page.locator('meta[name="description"]').getAttribute('content'), 'Missing meta description');
@@ -414,46 +470,67 @@ async function qa(base, chromium) {
     catch (error) { report.contrastStates = error.report; throw error; }
     const imageManifest = JSON.parse(await readFile('src/data/journey-image-variants.json', 'utf8'));
     const imageBytes = new Map(Object.values(imageManifest).flatMap(image => image.variants.map(variant => [new URL(variant.src, base).href, variant.bytes])));
+    // Founder-cleared personal media is validated by the versioned media manifest (src/data/journey-media-manifest.json):
+    // each file is addressed locally (/journey-media/) or on the versioned media domain, with its recorded byte size.
+    const mediaManifest = JSON.parse(await readFile('src/data/journey-media-manifest.json', 'utf8'));
+    for (const [name, entry] of Object.entries(mediaManifest.files)) {
+      imageBytes.set(new URL(`/journey-media/${encodeURIComponent(name)}`, base).href, entry.bytes);
+      imageBytes.set(`https://media.visionovamundi.com/journey/${mediaManifest.version}/${encodeURIComponent(name)}`, entry.bytes);
+    }
     report.journeyImagePerformance = [];
     for (const dpr of [1, 2]) {
       const imageContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: dpr, reducedMotion: 'reduce', serviceWorkers: 'block' });
       try {
         const imagePage = await imageContext.newPage();
         await imagePage.goto(base + '/journey/', { waitUntil: 'domcontentloaded', timeout: 45000 });
+        await imagePage.locator('.journey-documentary [data-year-panel="2023"] .country-tabs [data-country-tab="morocco"]').click();
+        const images = imagePage.locator('.journey-documentary [data-year-panel]:not([hidden]) .country-panel:not([hidden]) .destination-card img').locator('visible=true');
+        assert(await images.count() > 0, 'The 2023 Morocco chapter has no selected destination photography');
+        const firstImage = images.first();
+        await firstImage.scrollIntoViewIfNeeded();
         await imagePage.waitForFunction(() => {
-          const hero = document.querySelector('.title-sequence img');
-          return hero?.complete && hero.naturalWidth > 0;
+          const image = [...document.querySelectorAll('.journey-documentary [data-year-panel]:not([hidden]) .country-panel:not([hidden]) .destination-card img')].find(item => item.offsetParent !== null);
+          return image?.complete && image.naturalWidth > 0;
         }, undefined, { timeout: 15000 });
-        const firstViewUrls = await imagePage.evaluate(() => [...document.querySelectorAll('.title-sequence img')].filter(image => image.complete && image.naturalWidth > 0).map(image => image.currentSrc));
+        const firstViewUrls = await imagePage.evaluate(() => [...document.querySelectorAll('.journey-documentary [data-year-panel]:not([hidden]) .country-panel:not([hidden]) .destination-card img')].filter(image => image.complete && image.naturalWidth > 0).map(image => image.currentSrc));
         const firstViewBytes = [...new Set(firstViewUrls)].reduce((sum, src) => sum + (imageBytes.get(src) || 0), 0);
-        await imagePage.evaluate(() => {
-          for (const image of document.querySelectorAll('img[data-src]')) {
-            image.src = image.dataset.src || '';
-            image.srcset = image.dataset.srcset || '';
-            image.removeAttribute('data-src');
-            image.removeAttribute('data-srcset');
-          }
-        });
-        const images = imagePage.locator('.film img');
         for (let index = 0; index < await images.count(); index += 1) {
           const image = images.nth(index);
           await image.scrollIntoViewIfNeeded();
-          await imagePage.waitForFunction(i => {
-            const current = document.querySelectorAll('.film img')[i];
-            return current?.complete && current.naturalWidth > 0;
-          }, index, { timeout: 15000 });
+          await imagePage.waitForFunction(element => element?.complete && element.naturalWidth > 0, await image.elementHandle(), { timeout: 15000 });
         }
         const fullUrls = await images.evaluateAll(items => items.map(image => image.currentSrc).filter(Boolean));
         const uniqueUrls = [...new Set(fullUrls)];
         const missingImages = uniqueUrls.filter(src => !imageBytes.has(src));
         assert.deepEqual(missingImages, [], 'Journey used a responsive image that is absent from the byte manifest');
         const fullBytes = uniqueUrls.reduce((sum, src) => sum + imageBytes.get(src), 0);
-        const metric = { deviceScaleFactor: dpr, firstViewportImageBytes: firstViewBytes, fullJourneyUniqueImageBytes: fullBytes, uniqueResponsiveFiles: uniqueUrls.length, files: uniqueUrls.map(src => ({ path: new URL(src).pathname, bytes: imageBytes.get(src) })).sort((a, b) => b.bytes - a.bytes) };
+        const metric = { deviceScaleFactor: dpr, firstSelectedYearImageBytes: firstViewBytes, selectedYearUniqueImageBytes: fullBytes, uniqueResponsiveFiles: uniqueUrls.length, files: uniqueUrls.map(src => ({ path: new URL(src).pathname, bytes: imageBytes.get(src) })).sort((a, b) => b.bytes - a.bytes) };
         report.journeyImagePerformance.push(metric);
-        assert(firstViewBytes <= 1_200_000, `Journey first-view images exceed the 1.2 MB @1x budget: ${firstViewBytes} bytes`);
-        if (dpr === 2) assert(fullBytes <= 4_000_000, `Journey responsive photography exceeds the 4 MB @2x budget after scrolling: ${fullBytes} bytes`);
+        assert(firstViewBytes <= 1_200_000, `Journey first selected-year photograph exceeds the 1.2 MB @1x budget: ${firstViewBytes} bytes`);
+        if (dpr === 2) assert(fullBytes <= 4_000_000, `Journey selected-year responsive photography exceeds the 4 MB @2x budget: ${fullBytes} bytes`);
       } finally { await imageContext.close(); }
     }
+    report.cityGalleryLoads = [];
+    const galleryContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block' });
+    try {
+      const galleryPage = await galleryContext.newPage();
+      await galleryPage.goto(base + '/journey/', { waitUntil: 'domcontentloaded', timeout: 45000 });
+      await galleryPage.locator('.year-navigation--desktop [data-year-choice="2025"]').click();
+      await galleryPage.locator('.journey-documentary [data-year-panel="2025"] .country-tabs [data-country-tab="germany"]').click();
+      const flensburg = galleryPage.locator('.journey-documentary [data-year-panel="2025"] [data-destination-card][id*="flensburg"]');
+      assert(await flensburg.count() > 0, 'The 2025 Germany chapter is missing its Flensburg destination card');
+      const storyDetails = flensburg.locator('.story-details');
+      const image = storyDetails.locator('.photo-gallery img').first();
+      assert(await image.count() > 0, 'Flensburg destination does not expose its selected expandable gallery image');
+      await storyDetails.evaluate(element => { element.open = true; });
+      await image.scrollIntoViewIfNeeded();
+      await galleryPage.waitForFunction(element => element?.complete && element.naturalWidth > 0, await image.elementHandle(), { timeout: 15000 });
+      const loaded = await image.evaluate(element => ({ src: element.currentSrc, alt: element.alt, width: element.naturalWidth }));
+      assert(loaded.alt.trim(), 'Flensburg gallery image is missing alternative text');
+      assert(imageBytes.has(loaded.src), `Destination gallery image is absent from the approved responsive image manifest: ${loaded.src}`);
+      report.cityGalleryLoads.push({ story: await flensburg.getAttribute('id'), src: new URL(loaded.src).pathname, width: loaded.width, bytes: imageBytes.get(loaded.src) });
+      assert(report.cityGalleryLoads.length > 0, 'No expandable destination gallery images were exercised');
+    } finally { await galleryContext.close(); }
     const request = await browser.newContext();
     try {
       for (const link of links) {

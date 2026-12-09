@@ -3,6 +3,7 @@ const {
   title = "Visio Nova Mundi",
   description = "Visio Nova Mundi CIC — Innovation, research and systems reform for long-term community impact.",
   socialImage = "/images/vnm-social-card.png",
+  fullBleed = false,
 } = Astro.props;
 const siteOrigin = "https://www.visionovamundi.com";
 const canonical = new URL(Astro.url.pathname, siteOrigin).href;
@@ -39,7 +40,7 @@ const socialImageUrl = new URL(socialImage, siteOrigin).href;
   <meta name="twitter:image:alt" content="Visio Nova Mundi — A New Vision of the World" />
 </head>
 
-<body>
+<body class={fullBleed ? "has-cinematic-journey" : undefined}>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="bg-glow"></div>
 
@@ -78,7 +79,7 @@ const socialImageUrl = new URL(socialImage, siteOrigin).href;
     </div>
   </header>
 
-  <main class="container" id="main-content" tabindex="-1">
+  <main class:list={["container", fullBleed && "container--full-bleed"]} id="main-content" tabindex="-1">
     <slot />
   </main>
 
@@ -169,6 +170,9 @@ const socialImageUrl = new URL(socialImage, siteOrigin).href;
     margin: 0 auto;
     padding: 40px 20px;
   }
+
+  .container--full-bleed { max-width: none; padding: 0; }
+  .has-cinematic-journey .bg-glow { display: none; }
 
   /* Navigation */
   .nav {
@@ -1174,7 +1178,7 @@ const socialImageUrl = new URL(socialImage, siteOrigin).href;
       "main .pilotFlow > div",
       "main .branchGrid span",
       "main [data-reveal]",
-    ].join(", ")));
+    ].join(", "))).filter((element) => !element.closest("[data-journey-documentary]"));
 
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {

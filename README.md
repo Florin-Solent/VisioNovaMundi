@@ -6,7 +6,7 @@ Built with [Astro](https://astro.build/) and hosted on Cloudflare Pages. A push 
 
 ## Commands
 
-Use Node.js 22 (`>=22.19 <23`).
+Use the exact Node.js version in `.node-version`. On Windows, run commands through `scripts/with-node.ps1` so a fresh shell and any worktree selects the verified user-local runtime without changing the system PATH. Cloudflare Pages and GitHub Actions read the same repository version file.
 
 | Command | What it does |
 | :-- | :-- |

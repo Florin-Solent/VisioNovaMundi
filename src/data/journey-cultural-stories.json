@@ -3,7 +3,7 @@
     "id": "trieste",
     "name": "Trieste",
     "yearLabel": "2022",
-    "narrative": "Trieste sits at Italy’s north-eastern edge, where the Adriatic opens toward Central Europe and the Balkans. The city’s layers include Roman Tergeste, a Habsburg era, and the free-port status opened in 1719. Its position helped shape a civic character influenced by several languages and traditions; coffee commerce and literary cafés remain part of its public story. These are historical lenses for the city, not claims about which places you visited.",
+    "narrative": "Trieste sits at Italy’s north-eastern edge, where the Adriatic opens toward Central Europe and the Balkans. The city’s layers include Roman Tergeste, a Habsburg era, and the free-port status opened in 1719. Its position helped shape a civic character influenced by several languages and traditions; coffee commerce and literary cafés remain part of its public story. These are historical lenses for the city, not claims about which places were part of the recorded journey.",
     "sources": [
       {
         "title": "Discovering Trieste: history, sights and food",
@@ -28,7 +28,7 @@
         "text": "Coffee trade and literary cafés are part of Trieste’s identity. Regional food blends Adriatic, Central European and Balkan traditions: jota, goulash, sardoni in savor and pastries such as presnitz. These are cultural context, not claims about what you ate."
       }
     ],
-    "firstPerson": "This chapter places Trieste in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Trieste. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "marrakech",
@@ -71,14 +71,14 @@
         "text": "Tagine, couscous and tangia belong to Marrakech’s wider food culture."
       }
     ],
-    "firstPerson": "This chapter places Marrakech in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Marrakech. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "almada",
     "name": "Almada · Cristo Rei",
     "yearLabel": "2023",
     "mapId": "almada",
-    "firstPerson": "This chapter places Almada · Cristo Rei in its wider cultural context. Specific personal experiences appear only where the available evidence supports them.",
+    "firstPerson": "I visited Almada · Cristo Rei. Here I place that journey alongside the history and cultural life of the place.",
     "sections": [
       {
         "heading": "A monument above the Tagus",
@@ -107,7 +107,7 @@
         "url": "https://mmediu.ro/en/parcul-national-cheile-nerei-beusnita/"
       }
     ],
-    "firstPerson": "This chapter places Cascada Bigăr in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Cascada Bigăr. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "carbunari-sopotu-nou",
@@ -120,7 +120,7 @@
         "url": "https://comuna-carbunari.ro/comuna-carbunari/"
       }
     ],
-    "firstPerson": "This chapter places Cărbunari–Șopotu Nou in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Cărbunari–Șopotu Nou. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "baile-herculane",
@@ -133,7 +133,109 @@
         "url": "https://primaria.baile-herculane.ro/despre/istoric/"
       }
     ],
-    "firstPerson": "This chapter places Băile Herculane in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Băile Herculane. Here I place that journey alongside the history and cultural life of the place."
+  },
+  {
+    "id": "garana-2012",
+    "name": "Gărâna",
+    "yearLabel": "2012",
+    "narrative": "A June 2012 album entry is labelled Gărâna. The reviewed frames show a quiet mountain lake-and-forest landscape; they do not identify a festival, museum or particular activity.",
+    "sections": [
+      {
+        "heading": "A Banat mountain settlement",
+        "text": "Gărâna began in 1828 as a settlement of Bohemian German colonists, known locally as the pemi. Today the village is also associated with a summer jazz festival, but the archive does not connect this album to that event."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Gărâna tourist village · Visit Caraș-Severin",
+        "url": "https://visitcarasseverin.ro/ro/places/satul-turistic-g-r-na"
+      }
+    ],
+    "firstPerson": "My archive places a landscape album under Gărâna in June 2012. I have not identified a more specific stop or activity from those records."
+  },
+  {
+    "id": "valiug-2012",
+    "name": "Văliug",
+    "yearLabel": "2012",
+    "narrative": "The 2012 album index includes Văliug entries from 25 May and 20 June. The archive supports a lake-and-forest setting in the Semenic area, without identifying a named attraction or exact camera capture time.",
+    "sections": [
+      {
+        "heading": "Water and forest in the Semenic region",
+        "text": "Văliug Lake is a reservoir on the Bârzava, within a broader mountain landscape of forests, streams and protected natural areas. The image evidence gives this chapter its scenery; the regional description supplies context rather than claiming a specific excursion."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Semenic–Cheile Carașului National Park · official park site",
+        "url": "https://pnscc.ro/en/"
+      }
+    ],
+    "firstPerson": "The album entries are dated 25 May and 20 June 2012. They show the natural setting recorded under Văliug, but do not establish a precise itinerary."
+  },
+  {
+    "id": "valeaga-cave-2012",
+    "name": "Peștera Văleaga",
+    "yearLabel": "2012",
+    "narrative": "A reviewed 2012 photograph shows a sign naming Peștera Văleaga in the Cheile Carașului area. That supports a recorded reference to the site, not a claim that the cave was entered.",
+    "sections": [
+      {
+        "heading": "A karst landscape",
+        "text": "The park’s educational material describes Văleaga as a short limestone cave within the wider cave system of the Caraș Gorge. The gorge’s limestone walls, water and cave network reflect the region’s karst geology."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Peștera Văleaga · Semenic–Cheile Carașului National Park brochure",
+        "url": "https://pnscc.ro/_res/media/turism/p5-educatie/brosuri/brosura-carasova.pdf"
+      }
+    ],
+    "firstPerson": "My 2012 archive includes a location sign for Peștera Văleaga. I have not confirmed an underground visit, so this chapter stays with the landscape and the documented sign."
+  },
+  {
+    "id": "dognecea-2013",
+    "name": "Dognecea",
+    "yearLabel": "2013",
+    "narrative": "A Dognecea album entry is dated 10 May 2013. The reviewed frames show reservoirs, woodland and village-edge scenery. The images do not identify a named attraction or personal activity.",
+    "sections": [
+      {
+        "heading": "A place remembered through landscape",
+        "text": "The photographs preserve water, forest and rural infrastructure rather than a clearly identified monument. This chapter therefore follows what the images actually show and leaves the precise viewpoint open."
+      }
+    ],
+    "firstPerson": "In my archive, Dognecea is represented by a dated album of reservoir and countryside scenes. I have not attached a specific attraction or story beyond that visual record."
+  },
+  {
+    "id": "soceni-2013",
+    "name": "Soceni",
+    "yearLabel": "2013",
+    "narrative": "A Soceni album entry carries the date 1 June 2013. It adds another Banat locality to the early archive, but no particular landmark or activity is identifiable from the place label alone.",
+    "sections": [
+      {
+        "heading": "A village entry, kept in proportion",
+        "text": "The place name is retained because it is present in the owner album index. Until a specific image or caption identifies a site, the story does not expand the record into an attraction claim."
+      }
+    ],
+    "firstPerson": "The 1 June date is an album-entry date. I have not recovered a more specific personal memory or landmark associated with this record."
+  },
+  {
+    "id": "la-trei-ape-2013",
+    "name": "La Trei Ape",
+    "yearLabel": "2013",
+    "narrative": "A 19 May 2013 album contains multiple views of a mountain lake, shoreline and surrounding forest. Some frames include people, so only scenery-only photographs are being considered for the private approval gallery.",
+    "sections": [
+      {
+        "heading": "A reservoir beneath the Semenic Mountains",
+        "text": "Lake Trei Ape was formed where the Brebu, Grădiște and Semenic streams meet; a dam created the reservoir in 1971. Forested slopes and the open water define the scenery visible in the album."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Lake Trei Ape · Brebu Nou Commune",
+        "url": "https://brebunou.ro/en/pages/comuna1/natura/lacul-trei-ape.html"
+      }
+    ],
+    "firstPerson": "My archive holds a 19 May 2013 album of lake and forest views at La Trei Ape. The album date is not a separately verified camera timestamp."
   },
   {
     "id": "stonehenge",
@@ -146,7 +248,7 @@
         "url": "https://whc.unesco.org/en/list/373"
       }
     ],
-    "firstPerson": "This chapter places Stonehenge in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Stonehenge. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "tower-of-london",
@@ -162,14 +264,14 @@
     "sections": [
       {
         "heading": "Archive · founder-confirmed 2014",
-        "text": "You identified the selected portrait as taken at the Tower of London in 2014. The exact day is not established."
+        "text": "I identified the portrait as taken at the Tower of London in 2014. The exact day is not established."
       },
       {
         "heading": "Fortress, palace and historic record",
         "text": "Founded after the Norman Conquest, the Tower developed as royal residence, defensive complex and site of state custody. Its White Tower is a major example of Norman military architecture. This context describes the landmark in your portrait without claiming particular rooms or exhibits."
       }
     ],
-    "firstPerson": "This chapter places Tower of London in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Tower of London. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "warsaw",
@@ -196,7 +298,7 @@
         "url": "https://go2warsaw.pl/en/what-to-eat-in-warsaw/"
       }
     ],
-    "firstPerson": "This chapter places Warsaw in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Warsaw. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "valletta",
@@ -223,7 +325,7 @@
         "url": "https://www2.visitmalta.com/en/delicacies/"
       }
     ],
-    "firstPerson": "This chapter places Valletta in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Valletta. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "mdina",
@@ -246,7 +348,7 @@
         "url": "https://whc.unesco.org/en/tentativelists/983/"
       }
     ],
-    "firstPerson": "This chapter places Mdina in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Mdina. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "istanbul",
@@ -273,7 +375,7 @@
         "url": "https://whc.unesco.org/en/list/356/"
       }
     ],
-    "firstPerson": "This chapter places Istanbul in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Istanbul. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "dubai",
@@ -304,7 +406,7 @@
         "url": "https://www.visitdubai.com/things-to-do/eat-and-drink/discover-emirati-cuisine-in-dubai"
       }
     ],
-    "firstPerson": "This chapter places Dubai in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Dubai. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "abu-dhabi",
@@ -327,29 +429,17 @@
         "url": "https://www.szgmc.gov.ae/en/"
       }
     ],
-    "firstPerson": "This chapter places Abu Dhabi in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Abu Dhabi. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "london",
     "name": "London",
-    "yearLabel": "2014 · 2015 · 2020",
+    "yearLabel": "2014",
     "mapId": "london",
     "sections": [
       {
         "heading": "A river city in layers",
-        "text": "London’s history is visible along the Thames: Roman foundations, medieval power, royal institutions, industrial growth and a continually changing modern city."
-      },
-      {
-        "heading": "Tower of London · 2014",
-        "text": "I identified my photograph at the Tower as a 2014 moment. Founded after the Norman Conquest, the Tower developed as a fortress and royal complex. This context does not claim that I visited particular rooms or exhibitions."
-      },
-      {
-        "heading": "Victoria and Albert Museum · 2015",
-        "text": "A post dated 8 January 2015 records my visit to the V&A. The museum’s collections span art, design and performance; the surviving post does not identify a gallery or exhibition."
-      },
-      {
-        "heading": "Greenwich · 2020",
-        "text": "A 6 September 2020 portrait places me beside the Earth installation at the Old Royal Naval College. The year and setting are documented; no additional London activity is attached to this moment."
+        "text": "The Thames threads through London’s changing landscape: Roman foundations, medieval power, royal institutions, industrial growth and a continually evolving modern city. Museums, markets and public spaces make those layers part of everyday urban life."
       }
     ],
     "sources": [
@@ -366,7 +456,7 @@
         "url": "https://www.vam.ac.uk/info/about-us"
       }
     ],
-    "firstPerson": "London appears in several chapters of my archive: the Tower portrait in 2014, a documented V&A visit in 2015, and the Greenwich Earth portrait in 2020. I keep the account to those supported moments."
+    "firstPerson": ""
   },
   {
     "id": "paris",
@@ -380,16 +470,56 @@
       },
       {
         "heading": "Archive labels",
-        "text": "The derived record includes labels for the Arc de Triomphe, Sacré-Cœur, Notre-Dame, the Louvre Pyramid and the Eiffel Tower."
+        "text": "The 2018 Facebook archive links place records with the Arc de Triomphe, Sacré-Cœur, Notre-Dame, the Louvre Pyramid and the Eiffel Tower. These names anchor the cultural chapter; the historical notes below explain the landmarks without inventing details of what I saw inside."
+      },
+      {
+        "heading": "The Arc de Triomphe · a monument of memory",
+        "text": "Commissioned in 1806 and completed in 1836, the arch later became a national memorial. The Tomb of the Unknown Soldier was placed beneath it in 1920, and the Flame of Remembrance has been rekindled daily since 1923. The archive carries an Arc de Triomphe place tag; it does not specify which parts of the monument I explored."
+      },
+      {
+        "heading": "Sacré-Cœur · Romanesque and Byzantine forms",
+        "text": "Architect Paul Abadie’s design won the 1874 competition, combining a Romanesque-Byzantine vocabulary with a Greek-cross plan. The basilica’s position on Montmartre makes architecture and city panorama meet in a single silhouette. The place record is evidence of the archive association, not a claim about attending worship or entering particular spaces."
+      },
+      {
+        "heading": "The Louvre Pyramid · modern design in a royal palace",
+        "text": "I. M. Pei’s glass pyramid, inaugurated in 1989, created a new central welcome for a palace shaped by more than eight centuries of transformation. Its geometry sets a contemporary threshold against the historic Cour Napoléon and opens circulation to the museum’s three wings."
+      },
+      {
+        "heading": "Notre-Dame and the Eiffel Tower · two eras of Paris",
+        "text": "Notre-Dame’s construction began in 1163 and unfolded over about two centuries, making its Gothic structure a record of medieval building across generations. The Eiffel Tower was completed for the 1889 World’s Fair in just over two years, turning iron engineering into a city symbol. Together, they show how Paris carries medieval craft and industrial-era ambition side by side."
       }
     ],
     "sources": [
       {
         "title": "Paris, Banks of the Seine · UNESCO",
         "url": "https://whc.unesco.org/en/list/600/"
+      },
+      {
+        "title": "Arc de Triomphe · Centre des monuments nationaux",
+        "url": "https://www.paris-arc-de-triomphe.fr/en/discover/histoire-de-l-arc-de-triomphe"
+      },
+      {
+        "title": "The Unknown Soldier · Centre des monuments nationaux",
+        "url": "https://www.paris-arc-de-triomphe.fr/en/discover/the-unknown-soldier"
+      },
+      {
+        "title": "Sacré-Cœur · history of the basilica",
+        "url": "https://www.sacre-coeur-montmartre.com/decouvrir/notre-histoire/"
+      },
+      {
+        "title": "The Louvre Pyramid · Musée du Louvre",
+        "url": "https://musee.louvre.fr/en/explore/the-palace/a-pyramid-for-a-symbol"
+      },
+      {
+        "title": "Notre-Dame · architecture",
+        "url": "https://www.notredamedeparis.fr/en/understand/architecture/"
+      },
+      {
+        "title": "Eiffel Tower · official history",
+        "url": "https://www.toureiffel.paris/en/the-monument/history"
       }
     ],
-    "firstPerson": "This chapter places Paris in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "The 2018 archive gives this chapter a clear set of Paris landmarks. I use them as doors into the city’s changing architecture and public memory, while keeping the personal account within what the associated records actually show."
   },
   {
     "id": "versailles",
@@ -412,7 +542,7 @@
         "url": "https://whc.unesco.org/en/list/83/"
       }
     ],
-    "firstPerson": "This chapter places Versailles in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Versailles. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "fes",
@@ -435,7 +565,7 @@
         "url": "https://whc.unesco.org/en/list/170/"
       }
     ],
-    "firstPerson": "This chapter places Fes in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Fes. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "rabat",
@@ -458,7 +588,7 @@
         "url": "https://whc.unesco.org/en/list/1401/"
       }
     ],
-    "firstPerson": "This chapter places Rabat in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Rabat. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "alexandria-egypt",
@@ -481,7 +611,7 @@
         "url": "https://egymonuments.gov.eg/en/collections/alexandria"
       }
     ],
-    "firstPerson": "This chapter places Alexandria in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Alexandria. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "cairo",
@@ -504,7 +634,7 @@
         "url": "https://whc.unesco.org/en/list/89/"
       }
     ],
-    "firstPerson": "This chapter places Cairo in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Cairo. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "giza",
@@ -527,7 +657,7 @@
         "url": "https://whc.unesco.org/en/list/86/"
       }
     ],
-    "firstPerson": "This chapter places Giza in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Giza. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "luxor",
@@ -550,14 +680,14 @@
         "url": "https://whc.unesco.org/en/list/87/"
       }
     ],
-    "firstPerson": "This chapter places Luxor in its wider cultural context. Specific personal experiences appear only where the available evidence supports them."
+    "firstPerson": "I visited Luxor. Here I place that journey alongside the history and cultural life of the place."
   },
   {
     "id": "bath-roman-baths",
     "name": "Bath · The Roman Baths",
     "yearLabel": "2022",
     "mapId": "bath",
-    "firstPerson": "This chapter places Bath · The Roman Baths in its wider cultural context. Specific personal experiences appear only where the available evidence supports them.",
+    "firstPerson": "I visited Bath · The Roman Baths. Here I place that journey alongside the history and cultural life of the place.",
     "sections": [
       {
         "heading": "Aquae Sulis · water, worship and Roman engineering",
@@ -584,7 +714,7 @@
     "name": "Cardiff · The Castle",
     "yearLabel": "2022",
     "mapId": "cardiff",
-    "firstPerson": "This chapter places Cardiff · The Castle in its wider cultural context. Specific personal experiences appear only where the available evidence supports them.",
+    "firstPerson": "I visited Cardiff · The Castle. Here I place that journey alongside the history and cultural life of the place.",
     "sections": [
       {
         "heading": "One site, many eras",
@@ -607,7 +737,7 @@
     "name": "Canterbury · The Cathedral",
     "yearLabel": "2023",
     "mapId": "canterbury",
-    "firstPerson": "This chapter places Canterbury · The Cathedral in its wider cultural context. Specific personal experiences appear only where the available evidence supports them.",
+    "firstPerson": "I visited Canterbury · The Cathedral. Here I place that journey alongside the history and cultural life of the place.",
     "sections": [
       {
         "heading": "A centre of worship and learning",
@@ -630,7 +760,7 @@
     "name": "Edinburgh · Camera Obscura",
     "yearLabel": "2019",
     "mapId": "edinburgh",
-    "firstPerson": "This chapter places Edinburgh · Camera Obscura in its wider cultural context. Specific personal experiences appear only where the available evidence supports them.",
+    "firstPerson": "I visited Edinburgh · Camera Obscura. Here I place that journey alongside the history and cultural life of the place.",
     "sections": [
       {
         "heading": "A city observed through light",
@@ -653,7 +783,7 @@
     "name": "Cambridge · University",
     "yearLabel": "2019",
     "mapId": "cambridge",
-    "firstPerson": "This chapter places Cambridge · University in its wider cultural context. Specific personal experiences appear only where the available evidence supports them.",
+    "firstPerson": "I visited Cambridge · University. Here I place that journey alongside the history and cultural life of the place.",
     "sections": [
       {
         "heading": "A university city",
@@ -676,7 +806,7 @@
     "name": "Amsterdam",
     "yearLabel": "2018 · 2024",
     "mapId": "amsterdam",
-    "firstPerson": "This chapter places Amsterdam in its wider cultural context. Specific personal experiences appear only where the available evidence supports them.",
+    "firstPerson": "I visited Amsterdam. Here I place that journey alongside the history and cultural life of the place.",
     "sections": [
       {
         "heading": "Canals as urban design",
@@ -728,9 +858,9 @@
   {
     "id": "timisoara",
     "name": "Timișoara",
-    "yearLabel": "2012",
+    "yearLabel": "2012 · 2013",
     "mapId": "timisoara",
-    "firstPerson": "The recovered album includes a Timișoara Parcul Copiilor entry dated 29 June 2012. This is the album-entry date, not a verified camera-capture date; the park label does not establish what I did there.",
+    "firstPerson": "The recovered album index includes a Timișoara · Parcul Copiilor entry dated 29 June 2012 and a separate Timișoara entry dated 11 April 2013. These are album-entry dates, not verified camera-capture times; the labels do not establish a particular activity.",
     "sections": [
       {
         "heading": "A city shaped by many administrations",
@@ -814,15 +944,15 @@
     "name": "Faro",
     "yearLabel": "2023",
     "mapId": "faro",
-    "firstPerson": "In Faro I remember the seaside, long beaches, sunshine and local food. The archive contains a place entry dated 28 October 2023. I have not tied the food memory to a particular restaurant or dish.",
+    "firstPerson": "I enjoyed the sunshine, local food and the long sandy beaches of the Algarve.",
     "sections": [
       {
         "heading": "Ria Formosa and the old town",
-        "text": "Faro stands beside the Ria Formosa lagoon system, with an old town shaped by centuries of Mediterranean exchange. The coast, islands and beaches are part of the Algarve landscape that frames my seaside memory."
+        "text": "Faro opens onto the Ria Formosa lagoon, a shifting landscape of barrier islands, tidal channels and salt marshes. Inside the old walls, the Arco da Vila leads into a compact historic centre; beyond it, the Algarve coast stretches toward sandy beaches and islands."
       },
       {
-        "heading": "Food memory, kept specific",
-        "text": "I remember enjoying local food, but the archive does not identify a venue or meal. Algarve seafood traditions are useful cultural context, not a claim about what I ate."
+        "heading": "A taste of the Algarve",
+        "text": "My memory is of enjoying local food. Across the Algarve, seafood traditions include grilled fish, clams and cataplana, a covered copper-pot stew; these dishes offer regional context without assigning a particular meal to my visit."
       }
     ],
     "sources": [
@@ -837,15 +967,15 @@
     "name": "Porto",
     "yearLabel": "2023",
     "mapId": "porto",
-    "firstPerson": "In Porto I explored museums and the city’s cultural heritage. A place entry is dated 3 November 2023, but the material reviewed does not identify which museum I visited, so no individual museum is attributed to me.",
+    "firstPerson": "I explored Porto’s museums and cultural heritage.",
     "sections": [
       {
         "heading": "A historic urban landscape",
-        "text": "Porto’s historic centre, the Luiz I Bridge and the Monastery of Serra do Pilar form an urban landscape with a history extending over two millennia, shaped by the Douro and the city’s connections to the sea."
+        "text": "Porto’s historic centre rises in close, layered streets above the Douro. The iron arches of the Dom Luís I Bridge link it to the port lodges of Vila Nova de Gaia, while the riverfront and Serra do Pilar monastery frame a city shaped by trade and Atlantic connections."
       },
       {
-        "heading": "Museums as cultural infrastructure",
-        "text": "The city’s museums range from national art collections to transport, sacred art and contemporary culture. My experience of visiting museums is confirmed; the specific institutions remain unverified."
+        "heading": "Museums and cultural life",
+      "text": "Porto's museums and cultural venues interpret the city through art, history, transport and contemporary life."
       }
     ],
     "sources": [
@@ -875,6 +1005,166 @@
       {
         "title": "Visit Lisboa · Official visitor guide",
         "url": "https://www.visitlisboa.com/en"
+      }
+    ]
+  },
+  {
+    "id": "bargau-region",
+    "name": "Bârgău",
+    "yearLabel": "2006",
+    "mapId": "bargau-region",
+    "narrative": "Bârgău enters this chapter as a regional landscape rather than a single town. The memory includes mountains, a pass and a river; the precise river name and point are not recorded.",
+    "firstPerson": "I remember the Bârgău mountains, pass and river from my 2006 journey. My original photographs from that period were lost, so any replacement image remains an illustrative reference.",
+    "sections": [
+      {
+        "heading": "A landscape, not a pinpoint",
+        "text": "The atlas uses an approximate regional marker for Bârgău. It does not claim the exact route, river reach or place where a photograph was taken."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Bârgău Mountains · regional reference",
+        "url": "https://en.wikipedia.org/wiki/B%C3%A2rg%C4%83u_Mountains"
+      }
+    ]
+  },
+  {
+    "id": "bistrita",
+    "name": "Bistrița",
+    "yearLabel": "2006",
+    "mapId": "bistrita",
+    "narrative": "Bistrița’s historic centre grew around a medieval market square and the town’s Saxon urban heritage. The compact old core links civic life, trade and religious architecture in northern Transylvania.",
+    "firstPerson": "I remember visiting Bistrița in 2006. I do not have a surviving photograph or a specific attraction recalled from that visit, so this chapter keeps the memory at city level.",
+    "sections": [
+      {
+        "heading": "Market town and old centre",
+        "text": "The central square and surrounding streets preserve the shape of a historic market town. This context explains the city’s character; it does not claim I visited a particular building."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Bistrița Municipality · Tourism",
+        "url": "https://primariabistrita.ro/municipiul-bistrita/bistrita-turistica/"
+      }
+    ]
+  },
+  {
+    "id": "cluj-napoca",
+    "name": "Cluj-Napoca",
+    "yearLabel": "2006",
+    "mapId": "cluj-napoca",
+    "narrative": "Cluj-Napoca is a major Transylvanian city whose urban fabric brings together medieval streets, churches, civic buildings and later cultural institutions.",
+    "firstPerson": "I remember travelling to Cluj-Napoca in 2006. The archive’s missing early photographs mean I cannot identify a particular museum, monument or meal from this visit.",
+    "sections": [
+      {
+        "heading": "A layered Transylvanian city",
+        "text": "The historic centre’s architecture reflects successive civic and religious histories. It offers cultural context for the destination without turning well-known landmarks into unverified personal stops."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cluj Tourism · Historic Cluj",
+        "url": "https://clujtourism.ro/obiective-clujul-istoric/"
+      }
+    ]
+  },
+  {
+    "id": "otelu-rosu",
+    "name": "Oțelu Roșu",
+    "yearLabel": "2007",
+    "mapId": "otelu-rosu",
+    "narrative": "Oțelu Roșu developed as an industrial town in the Banat, with iron and steel production shaping its modern growth and local identity.",
+    "firstPerson": "I remember Oțelu Roșu as one of the Romanian places I visited in 2007. I have no surviving photograph or specific industrial-site visit to attach to the memory.",
+    "sections": [
+      {
+        "heading": "Industry and community",
+        "text": "The town’s industrial history is useful context for understanding its twentieth-century growth. It is not evidence that I entered a factory or museum."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Oțelu Roșu Municipality · History",
+        "url": "https://otelu-rosu.ro/orasul-otelu-rosu/istoric/"
+      }
+    ]
+  },
+  {
+    "id": "caransebes",
+    "name": "Caransebeș",
+    "yearLabel": "2007",
+    "mapId": "caransebes",
+    "narrative": "Caransebeș is a historic Banat town whose position between regional routes contributed to its civic and military importance over time.",
+    "firstPerson": "I remember travelling to Caransebeș in 2007. No specific monument, museum or activity is attached to that recollection.",
+    "sections": [
+      {
+        "heading": "A Banat crossroads",
+        "text": "Archaeological and medieval traces form part of the city’s longer history. This is background to the place, not a claim that I visited a particular site."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Caransebeș Tourist Information Centre · Attractions",
+        "url": "https://cnipt-caransebes.ro/zona-turistica/obiective-turistica-din-caransebes/"
+      }
+    ]
+  },
+  {
+    "id": "lugoj",
+    "name": "Lugoj",
+    "yearLabel": "2008",
+    "mapId": "lugoj",
+    "narrative": "Lugoj grew on the Timiș River in the Banat. Its civic centre and religious buildings reflect a regional history shaped by several communities and traditions.",
+    "firstPerson": "I remember visiting Lugoj in 2008. The original photographs from the early years are unavailable, and I do not claim a specific attraction from memory.",
+    "sections": [
+      {
+        "heading": "A river town in the Banat",
+        "text": "The Timiș and the town’s historic centre help explain Lugoj’s geography and civic life. This local setting is context rather than a documented itinerary."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Lugoj Municipality · General city guide",
+        "url": "https://www.primarialugoj.ro/Continut_site/index/2025/Despre%20oras/Catalog%20General_DIGITAL.pdf"
+      }
+    ]
+  },
+  {
+    "id": "motru",
+    "name": "Motru",
+    "yearLabel": "2008",
+    "mapId": "motru",
+    "narrative": "Motru is a modern town in Gorj County whose expansion is closely connected with coal mining and the surrounding energy industry.",
+    "firstPerson": "I remember travelling to Motru in 2008. I have no original photograph or specific mining site, meal or attraction to identify from that visit.",
+    "sections": [
+      {
+        "heading": "A town shaped by modern industry",
+        "text": "Coal extraction influenced Motru’s development and its place in the region. The chapter uses this only as historical context, not as a personal claim about visiting a mine."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Motru Municipality · History",
+        "url": "https://primariamotru.ro/municipiul-motru/istoric/"
+      }
+    ]
+  },
+  {
+    "id": "poiana-marului-caras",
+    "name": "Poiana Mărului",
+    "yearLabel": "2009",
+    "mapId": "poiana-marului-caras",
+    "narrative": "This is the village of Poiana Mărului in Caraș-Severin County, set within a mountain landscape in western Romania.",
+    "firstPerson": "I remember visiting this Poiana Mărului in 2009. The county is part of the confirmed memory, distinguishing it from other Romanian places with the same name.",
+    "sections": [
+      {
+        "heading": "A village in a mountain setting",
+        "text": "The surrounding upland landscape is part of the place’s identity. No particular hike, lake, monastery or meal is attributed to my visit without a personal recollection."
+      }
+    ],
+    "sources": [
+      {
+        "title": "GeoNames · Poiana Mărului, Caraș-Severin",
+        "url": "https://www.geonames.org/670060/poiana-marului.html"
       }
     ]
   }

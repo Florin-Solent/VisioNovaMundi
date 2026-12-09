@@ -1,7 +1,7 @@
 ---
 import countryData from "../data/world-countries-50m.json";
 import atlasData from "../data/journey-atlas-destinations.json";
-import cityStories from "../data/journey-cultural-stories.json";
+import { journeyEditorialRecords } from "../lib/journey-editorial-content";
 
 const width = 1200;
 const height = 620;
@@ -30,23 +30,38 @@ const geometryPath = (geometry: any) => {
   return polygons.flatMap((polygon: number[][][]) => polygon.map(ringPath)).join(" ");
 };
 
+const allCityStories = journeyEditorialRecords;
+const canonicalCountry: Record<string, string> = {
+  TUR: "Türkiye", CZE: "Czechia", USA: "United States", GBR: "United Kingdom",
+  BIH: "Bosnia and Herzegovina", VAT: "Vatican City",
+};
+const displayCountry = (code: string, fallback?: string) => canonicalCountry[code] || fallback || code;
 const destinations = atlasData.destinations.map((destination: any) => ({
   ...destination,
   xy: project(destination.coordinates),
   years: destination.years || [],
+  storyTarget: `${destination.id}-${(destination.years || ["2006"])[0]}`,
   searchable: `${destination.name} ${destination.continent} ${destination.countryLabel || destination.countryCode}`.toLowerCase(),
 }));
 const recordedCountries = new Set(destinations.map((destination: any) => destination.countryCode));
 const countryNames = new Map(countryData.features.map((feature: any) => [feature.properties.iso3, feature.properties.name]));
 const countries = countryData.features.map((feature: any) => ({
   ...feature.properties,
+  name: displayCountry(feature.properties.iso3, feature.properties.name),
   d: geometryPath(feature.geometry),
   recorded: recordedCountries.has(feature.properties.iso3),
 }));
-const countryLabels = atlasData.countryLabels.map((label: any) => ({ ...label, xy: project(label.coordinates) }));
-const years = Array.from({ length: 17 }, (_, index) => 2010 + index);
-const countryOptions = [...new Map(destinations.map((destination: any) => [destination.countryCode, destination.countryLabel || (destination.countryCode === "TUR" ? "Türkiye" : countryNames.get(destination.countryCode)) || destination.countryCode])).entries()]
+const countryLabels = atlasData.countryLabels.map((label: any) => ({ ...label, name: displayCountry(label.countryCode, label.name), xy: project(label.coordinates) }));
+const years = Array.from({ length: 21 }, (_, index) => 2006 + index);
+const countryOptions = [...new Map(destinations.map((destination: any) => [destination.countryCode, displayCountry(destination.countryCode, destination.countryLabel || countryNames.get(destination.countryCode))])).entries()]
   .sort((a, b) => String(a[1]).localeCompare(String(b[1])));
+const countryDirectory = countryOptions.map(([code, name]) => ({
+  code,
+  name,
+  places: destinations
+    .filter((destination: any) => destination.countryCode === code)
+    .sort((a: any, b: any) => a.name.localeCompare(b.name)),
+}));
 const oceans = [
   { name: "ARCTIC OCEAN", at: [-35, 72] },
   { name: "NORTH PACIFIC", at: [-145, 20] },
@@ -66,12 +81,31 @@ const graticules = [
 
 <section class="journey-atlas" id="journey-map" aria-labelledby="atlas-title" data-journey-atlas>
   <header class="atlas-heading">
-    <p class="atlas-eyebrow">A personal archive · 2010–2026</p>
+    <p class="atlas-eyebrow">A journey across places · 2006–2026</p>
     <h2 id="atlas-title">Places, held in memory</h2>
-        <p class="atlas-intro">Explore places represented in the journey. Year labels are archive references and do not independently confirm a visit.</p>
+        <p class="atlas-intro">Explore the cities, landscapes and cultural histories that have shaped my journey.</p>
   </header>
 
-  <div class="atlas-toolbar" aria-label="Filter places in the archive">
+  <nav class="country-directory" aria-label="Explore the journey by country">
+    <div class="country-directory-heading">
+      <div><p class="atlas-eyebrow">Explore by country</p><h3>Countries first. Cities and places within.</h3></div>
+      <p>Choose a country to jump straight to its cities and cultural chapters.</p>
+    </div>
+    <div class="country-directory-grid">
+      {countryDirectory.map((country: any) => (
+        <details class="country-directory-item">
+          <summary><span>{country.name}</span><small>{country.places.length} {country.places.length === 1 ? "place" : "places"}</small></summary>
+          <ul>
+            {country.places.map((place: any) => (
+              <li><a href={`#atlas-content-${place.storyTarget}`}><span>{place.name}</span><small>{place.years.length ? place.years.join(" · ") : "Explore place"}</small></a></li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
+  </nav>
+
+  <div class="atlas-toolbar" aria-label="Explore the journey map">
     <label class="atlas-control atlas-search" for="atlas-search">
       <span>Find a place</span>
       <input id="atlas-search" type="search" placeholder="Try Trieste, Marrakech or Valletta" list="atlas-destination-options" autocomplete="off" />
@@ -83,7 +117,7 @@ const graticules = [
       <span>Year</span>
       <select id="atlas-year">
         <option value="all">All years</option>
-        <option value="undated">Undated archive places</option>
+        <option value="undated">No year listed</option>
         {years.map((year) => <option value={year}>{year}</option>)}
       </select>
     </label>
@@ -111,7 +145,7 @@ const graticules = [
       <div class="atlas-map-frame">
         <svg class="atlas-map" viewBox={`0 0 ${width} ${height}`} role="group" aria-labelledby="atlas-map-title atlas-map-description" data-atlas-map>
           <title id="atlas-map-title">World map of places represented in the journey</title>
-          <desc id="atlas-map-description">A Natural Earth projection with country outlines and individual location markers. Select a marker or a place in the index to zoom to its location. Year labels do not independently confirm a visit.</desc>
+          <desc id="atlas-map-description">A Natural Earth projection with country outlines and destination markers. Select a marker or a place in the index to zoom to its location.</desc>
           <rect class="atlas-ocean" x="0" y="0" width={width} height={height} />
           <g class="atlas-graticules" aria-hidden="true">{graticules.map((d) => <path d={d} />)}</g>
           <g class="atlas-country-layer" aria-label="Country boundaries">
@@ -123,13 +157,13 @@ const graticules = [
           <g class="atlas-country-labels" aria-hidden="true">
             {countryLabels.map((label: any) => <text x={label.xy[0]} y={label.xy[1]} data-country-label={label.countryCode}>{label.name}</text>)}
           </g>
-          <g class="atlas-marker-layer" aria-label="Archive place markers">
+          <g class="atlas-marker-layer" aria-label="Journey place markers">
             {destinations.map((destination: any) => (
-              <a class="atlas-marker" href={`#atlas-story-${destination.id}`} aria-label={`Select ${destination.name}, ${destination.years.length ? `archive reference years ${destination.years.join(", ")}` : "year not available"}`} data-atlas-marker={destination.id} data-name={destination.name} data-search={destination.searchable} data-country-code={destination.countryCode} data-continent={destination.continent} data-years={destination.years.join(" ")} data-evidence="Place reference only; a year label does not confirm a visit" data-x={destination.xy[0].toFixed(1)} data-y={destination.xy[1].toFixed(1)}>
+            <a class="atlas-marker" href={`#atlas-content-${destination.storyTarget}`} aria-label={`Select ${destination.name}${destination.years.length ? `, journey years ${destination.years.join(", ")}` : ""}`} data-atlas-marker={destination.id} data-story-target={destination.storyTarget} data-name={destination.name} data-search={destination.searchable} data-country-code={destination.countryCode} data-continent={destination.continent} data-years={destination.years.join(" ")} data-x={destination.xy[0].toFixed(1)} data-y={destination.xy[1].toFixed(1)}>
                 <circle class="atlas-marker-hit" cx={destination.xy[0]} cy={destination.xy[1]} r="14" />
                 <circle class="atlas-marker-glow" cx={destination.xy[0]} cy={destination.xy[1]} r="7" />
                 <circle class="atlas-marker-dot" cx={destination.xy[0]} cy={destination.xy[1]} r="3.2" />
-                <title>{destination.name} · {destination.years.length ? destination.years.join(", ") : "date not available"}</title>
+                <title>{destination.name}{destination.years.length ? ` · ${destination.years.join(", ")}` : ""}</title>
               </a>
             ))}
           </g>
@@ -141,55 +175,50 @@ const graticules = [
         </div>
         <label class="atlas-country-label-toggle"><input type="checkbox" data-atlas-country-labels /> <span>Country labels</span></label>
       </div>
-      <p class="atlas-map-caption">The map uses the Natural Earth projection and locally bundled Natural Earth 1:50m country outlines. Pins are place references from the archive, not precise photo locations. No route lines are drawn between places.</p>
+      <p class="atlas-map-caption">Explore by year, country or city. The map helps you discover the places and stories connected across my journey. When zoomed in, drag the map or use the zoom buttons to move between places.</p>
     </div>
 
     <aside class="atlas-selected" aria-live="polite" aria-atomic="true" data-atlas-selected>
       <p class="atlas-eyebrow">Selected place</p>
       <h3 data-atlas-selected-name>Choose a marker</h3>
       <p class="atlas-selected-meta" data-atlas-selected-meta>Use a map marker or browse the destination index.</p>
-      <p data-atlas-selected-note>A place reference or year label does not by itself establish a visit date or a specific attraction.</p>
+      <p data-atlas-selected-note>Choose a place to explore its cultural story.</p>
       <a class="atlas-story-link" data-atlas-story-link href="#atlas-stories" hidden>Read this city chapter <span aria-hidden="true">↗</span></a>
     </aside>
   </div>
 
   <div class="atlas-bottom-row">
     <details class="atlas-index-details">
-      <summary>Browse the {destinations.length}-place index</summary>
+      <summary>Browse all {destinations.length} places</summary>
       <div class="atlas-index-tools"><p>Choose a place to zoom in and explore its chapter.</p><p class="atlas-results-count" data-atlas-count aria-live="polite"></p></div>
       <ul class="atlas-index" data-atlas-index>
         {destinations.map((destination: any) => (
           <li data-atlas-index-item data-name={destination.name} data-search={destination.searchable} data-country-code={destination.countryCode} data-continent={destination.continent} data-years={destination.years.join(" ")}>
             <button type="button" data-atlas-select={destination.id}>
               <span>{destination.name}</span>
-              <small>{destination.years.length ? destination.years.join(" · ") : "date not available"}</small>
+            <small>{destination.years.length ? destination.years.join(" · ") : "Explore place"}</small>
             </button>
           </li>
         ))}
       </ul>
       <p class="atlas-empty" data-atlas-empty hidden>No places match those filters.</p>
     </details>
-    <p class="atlas-evidence-note"><strong>Reading the dates:</strong> year labels identify the supporting record period; they do not establish an exact travel date or confirm entry to a listed attraction.</p>
   </div>
 
   <section class="atlas-stories" id="atlas-stories" aria-labelledby="atlas-stories-title">
     <div class="atlas-stories-heading">
       <p class="atlas-eyebrow">Cultural chapters · places and perspectives</p>
-      <h3 id="atlas-stories-title">The archive opens a door</h3>
-      <p>Each chapter pairs cultural context with carefully bounded personal evidence. A city reference does not claim a specific visit, meal or attraction unless the experience is supported.</p>
+      <h3 id="atlas-stories-title">Every place has a story</h3>
+      <p>Explore the histories, architecture, traditions and landscapes that give each destination its character, alongside the journeys that brought me there.</p>
     </div>
-    {cityStories.map((story: any, index: number) => (
-      <article class="atlas-story" id={`atlas-story-${story.id}`}>
+    {allCityStories.map((story: any, index: number) => (
+      <article class="atlas-story" id={`atlas-content-${story.id}`}>
         <span class="atlas-story-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
         <details class="atlas-story-detail">
           <summary><span class="atlas-story-name">{story.name}</span><span class="atlas-story-year">{story.yearLabel}</span></summary>
           <div class="atlas-story-body">
-            <p class="atlas-story-archive">{story.firstPerson || story.archiveSummary}</p>
+            {story.intro && <p class="atlas-story-archive">{story.intro}</p>}{story.note && <p>{story.note}</p>}{story.link && <p><a href={story.link}>Read the principal London story</a></p>}
             {story.sections?.map((section: any) => <section class="atlas-story-section"><h5>{section.heading}</h5><p>{section.text}</p></section>)}
-            {!story.sections?.length && story.narrative && <section class="atlas-story-section"><h5>Place context</h5><p>{story.narrative}</p></section>}
-            {story.sources?.length > 0 && <div class="atlas-sources" aria-label={`Cultural sources for ${story.name}`}>
-              {story.sources.map((source: any) => <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}<span aria-hidden="true">↗</span></a>)}
-            </div>}
             <button class="atlas-story-map-link" type="button" data-atlas-select={story.mapId || story.id}>
               Locate on the world map <span aria-hidden="true">↗</span>
             </button>
@@ -221,6 +250,10 @@ const graticules = [
     const total = markers.length;
     const full = { x: 0, y: 0, width: 1200, height: 620 };
     let current = { ...full };
+    const reduceAtlasMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let cameraFrame = 0;
+    let selectedMarkerId = "";
+    let selectionPulseFrame = 0;
 
     const applyFilters = () => {
       const query = (search?.value || "").trim().toLowerCase();
@@ -253,11 +286,45 @@ const graticules = [
       if (empty) empty.hidden = shown !== 0;
     };
 
+    const clampViewBox = (box: typeof full) => {
+      const width = Math.max(165, Math.min(full.width, box.width));
+      const height = Math.max(86, Math.min(full.height, box.height));
+      return {
+        x: Math.max(full.x, Math.min(full.width - width, box.x)),
+        y: Math.max(full.y, Math.min(full.height - height, box.y)),
+        width,
+        height,
+      };
+    };
+
     const setViewBox = (next: typeof full) => {
       if (!map) return;
-      current = { ...next };
-      map.setAttribute("viewBox", `${next.x.toFixed(1)} ${next.y.toFixed(1)} ${next.width.toFixed(1)} ${next.height.toFixed(1)}`);
-      root.classList.toggle("is-zoomed", next.width < full.width * 0.92);
+      const box = clampViewBox(next);
+      current = { ...box };
+      map.setAttribute("viewBox", `${box.x.toFixed(1)} ${box.y.toFixed(1)} ${box.width.toFixed(1)} ${box.height.toFixed(1)}`);
+      root.classList.toggle("is-zoomed", box.width < full.width * 0.92);
+    };
+
+    const animateViewBox = (next: typeof full, duration = 480) => {
+      const target = clampViewBox(next);
+      cancelAnimationFrame(cameraFrame);
+      if (reduceAtlasMotion.matches || duration <= 0) { setViewBox(target); return; }
+      const from = { ...current };
+      const started = performance.now();
+      const easeOutCubic = (progress: number) => 1 - Math.pow(1 - progress, 3);
+      const step = (now: number) => {
+        const progress = Math.min(1, (now - started) / duration);
+        const eased = easeOutCubic(progress);
+        setViewBox({
+          x: from.x + (target.x - from.x) * eased,
+          y: from.y + (target.y - from.y) * eased,
+          width: from.width + (target.width - from.width) * eased,
+          height: from.height + (target.height - from.height) * eased,
+        });
+        if (progress < 1) cameraFrame = requestAnimationFrame(step);
+        else cameraFrame = 0;
+      };
+      cameraFrame = requestAnimationFrame(step);
     };
 
     const zoomAround = (x: number, y: number, factor: number) => {
@@ -269,25 +336,40 @@ const graticules = [
       let nextY = y - yRatio * height;
       nextX = Math.max(0, Math.min(full.width - width, nextX));
       nextY = Math.max(0, Math.min(full.height - height, nextY));
-      setViewBox({ x: nextX, y: nextY, width, height });
+      animateViewBox({ x: nextX, y: nextY, width, height });
+    };
+
+    const focusPlace = (x: number, y: number) => {
+      const zoom = 3.2;
+      const width = full.width / zoom;
+      const height = full.height / zoom;
+      animateViewBox({ x: x - width / 2, y: y - height / 2, width, height });
     };
 
     const selectPlace = (id: string, zoom = true) => {
       const marker = markers.find((item) => item.dataset.atlasMarker === id);
       if (!marker) return;
-      markers.forEach((item) => item.classList.toggle("is-selected", item === marker));
+      cancelAnimationFrame(selectionPulseFrame);
+      if (selectedMarkerId === id && marker.classList.contains("is-selected")) {
+        marker.classList.remove("is-selected");
+        selectionPulseFrame = requestAnimationFrame(() => { if (selectedMarkerId === id) marker.classList.add("is-selected"); });
+      } else {
+        selectedMarkerId = id;
+        markers.forEach((item) => item.classList.toggle("is-selected", item === marker));
+      }
       const name = marker.dataset.name || "Selected place";
       const years = marker.dataset.years?.split(/\s+/).filter(Boolean) || [];
+      const activeYear = year?.value && years.includes(year.value) ? year.value : years[0];
       const countryName = root.querySelector<HTMLOptionElement>(`#atlas-country option[value="${marker.dataset.countryCode}"]`)?.textContent || "";
       if (selectedName) selectedName.textContent = name;
-      const evidence = marker.dataset.evidence || "Archive date not available";
-      if (selectedMeta) selectedMeta.textContent = `${countryName}${years.length ? ` · archive years ${years.join(", ")}` : " · archive date not available"} · ${evidence}`;
-      if (years.length && year) { year.value = years[0]; applyFilters(); document.dispatchEvent(new CustomEvent("vnm:atlas-year-selected", { detail: { year: years[0] } })); }
+      if (selectedMeta) selectedMeta.textContent = `${countryName}${years.length ? ` · ${years.join(", ")}` : ""}`;
+      if (activeYear && year) { year.value = activeYear; applyFilters(); document.dispatchEvent(new CustomEvent("vnm:atlas-year-selected", { detail: { year: activeYear } })); }
       if (selectedLink) {
-        selectedLink.href = `#atlas-story-${id}`;
-        selectedLink.hidden = !root.querySelector(`#atlas-story-${id}`);
+        const storyTarget = `${id}-${activeYear || years[0] || ""}`;
+        selectedLink.href = `#atlas-content-${storyTarget}`;
+        selectedLink.hidden = !root.querySelector(`#atlas-content-${storyTarget}`);
       }
-      if (zoom && marker.dataset.x && marker.dataset.y) zoomAround(Number(marker.dataset.x), Number(marker.dataset.y), 3.2);
+      if (zoom && marker.dataset.x && marker.dataset.y) focusPlace(Number(marker.dataset.x), Number(marker.dataset.y));
     };
 
     search?.addEventListener("input", applyFilters);
@@ -296,7 +378,11 @@ const graticules = [
       if (match?.dataset.atlasMarker) selectPlace(match.dataset.atlasMarker);
     });
     year?.addEventListener("change", applyFilters);
-    year?.addEventListener("change", () => document.dispatchEvent(new CustomEvent("vnm:atlas-year-selected", { detail: { year: year.value } })));
+    year?.addEventListener("change", () => {
+      if (year && /^20\d{2}$/.test(year.value)) {
+        document.dispatchEvent(new CustomEvent("vnm:atlas-year-selected", { detail: { year: year.value } }));
+      }
+    });
     country?.addEventListener("change", applyFilters);
     continent?.addEventListener("change", applyFilters);
     countryLabelsToggle?.addEventListener("change", () => root.classList.toggle("show-country-labels", Boolean(countryLabelsToggle.checked)));
@@ -305,13 +391,72 @@ const graticules = [
       event.preventDefault();
       if (marker.dataset.atlasMarker) selectPlace(marker.dataset.atlasMarker);
     }));
+    let panStart: { pointerId: number; x: number; y: number; view: typeof full; moved: boolean } | null = null;
+    let suppressPanClick = false;
+    map?.addEventListener("pointerdown", (event) => {
+      if (!root.classList.contains("is-zoomed") || event.button !== 0) return;
+      if (event.target instanceof Element && event.target.closest(".atlas-marker")) return;
+      cancelAnimationFrame(cameraFrame);
+      cameraFrame = 0;
+      panStart = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, view: { ...current }, moved: false };
+      map.setPointerCapture(event.pointerId);
+      map.classList.add("is-panning");
+    });
+    map?.addEventListener("pointermove", (event) => {
+      if (!panStart || event.pointerId !== panStart.pointerId) return;
+      const rect = map.getBoundingClientRect();
+      const dx = event.clientX - panStart.x;
+      const dy = event.clientY - panStart.y;
+      if (Math.hypot(dx, dy) > 5) panStart.moved = true;
+      if (!panStart.moved || rect.width <= 0 || rect.height <= 0) return;
+      setViewBox({
+        ...panStart.view,
+        x: panStart.view.x - dx / rect.width * panStart.view.width,
+        y: panStart.view.y - dy / rect.height * panStart.view.height,
+      });
+    });
+    const finishPan = (event: PointerEvent, cancelled = false) => {
+      if (!panStart || event.pointerId !== panStart.pointerId) return;
+      suppressPanClick = panStart.moved;
+      panStart = null;
+      map?.classList.remove("is-panning");
+      if (suppressPanClick) window.setTimeout(() => { suppressPanClick = false; }, 0);
+      if (!cancelled) event.preventDefault();
+    };
+    map?.addEventListener("pointerup", (event) => finishPan(event as PointerEvent));
+    map?.addEventListener("pointercancel", (event) => finishPan(event as PointerEvent, true));
+    // SVG anchors at nearby coordinates can overlap. For pointer input, choose
+    // the closest visible marker in screen space; equal-distance markers cycle.
+    let overlapCycle = 0;
+    map?.addEventListener("click", (event) => {
+      if (suppressPanClick) { event.preventDefault(); event.stopImmediatePropagation(); suppressPanClick = false; return; }
+      if (event.detail === 0) return;
+      const candidates = markers
+        .filter((marker) => !marker.classList.contains("is-filtered-out"))
+        .map((marker) => {
+          const rect = marker.getBoundingClientRect();
+          const dx = event.clientX - (rect.left + rect.width / 2);
+          const dy = event.clientY - (rect.top + rect.height / 2);
+          return { marker, distance: Math.hypot(dx, dy) };
+        })
+        .filter((candidate) => candidate.distance <= 24)
+        .sort((a, b) => a.distance - b.distance);
+      if (!candidates.length) return;
+      const nearestDistance = candidates[0].distance;
+      const nearest = candidates.filter((candidate) => candidate.distance <= nearestDistance + 2);
+      const selected = nearest[overlapCycle % nearest.length].marker;
+      overlapCycle += 1;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (selected.dataset.atlasMarker) selectPlace(selected.dataset.atlasMarker);
+    }, true);
     root.querySelectorAll<HTMLButtonElement>("[data-atlas-select]").forEach((button) => button.addEventListener("click", () => {
       const id = button.dataset.atlasSelect;
       if (id) selectPlace(id);
     }));
     root.querySelector<HTMLButtonElement>("[data-atlas-zoom-in]")?.addEventListener("click", () => zoomAround(current.x + current.width / 2, current.y + current.height / 2, 1.35));
     root.querySelector<HTMLButtonElement>("[data-atlas-zoom-out]")?.addEventListener("click", () => zoomAround(current.x + current.width / 2, current.y + current.height / 2, 1 / 1.35));
-    root.querySelector<HTMLButtonElement>("[data-atlas-reset]")?.addEventListener("click", () => setViewBox(full));
+    root.querySelector<HTMLButtonElement>("[data-atlas-reset]")?.addEventListener("click", () => animateViewBox(full));
 
     applyFilters();
     document.addEventListener("vnm:year-selected", ((event: CustomEvent<{ year: string }>) => {
@@ -321,8 +466,8 @@ const graticules = [
 </script>
 
 <style>
-  .journey-atlas{--atlas-ink:#f8fafc;--atlas-muted:#c9d8dd;--atlas-accent:#2563eb;--atlas-deep:#102741;--atlas-land:#244858;--atlas-land-hot:#2563eb;--atlas-line:#385363;position:relative;padding:clamp(5rem,10vw,10rem) clamp(1.15rem,5vw,5rem);background:radial-gradient(ellipse at 53% 34%,#112b38 0%,#112b38 47%,#102741 100%);color:var(--atlas-ink);overflow:hidden}
-  .journey-atlas:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#2563eb06 62%,transparent 78%);pointer-events:none}
+  .journey-atlas{--atlas-ink:#f8fafc;--atlas-muted:#c9d8dd;--atlas-accent:#2563eb;--atlas-deep:#112b38;--atlas-land:#244858;--atlas-land-hot:#2563eb;--atlas-line:#385363;position:relative;padding:clamp(2rem,5vw,4rem) clamp(1.15rem,3vw,2.5rem);background:#112b38;color:var(--atlas-ink);overflow:clip}
+  .journey-atlas:before{content:none}
   .atlas-heading,.atlas-toolbar,.atlas-main,.atlas-bottom-row,.atlas-stories,.atlas-attribution{position:relative;z-index:1;max-width:1440px;margin-inline:auto}
   .atlas-heading{max-width:900px;margin-bottom:2.5rem}
   .atlas-eyebrow{margin:0 0 .8rem;color:var(--atlas-accent);font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
@@ -473,4 +618,41 @@ const graticules = [
   .journey-atlas .atlas-index-details{border-color:#c9d8dd}
   @media(max-width:900px){.journey-atlas .atlas-story{grid-template-columns:2rem minmax(0,1fr)}}
   @media(max-width:560px){.journey-atlas{padding:2rem 1rem}.journey-atlas .atlas-story{grid-template-columns:1.5rem minmax(0,1fr);gap:.5rem;padding:.45rem 0}.journey-atlas .atlas-stories{margin-top:2rem}}
+  .country-directory{position:relative;z-index:1;max-width:1440px;margin:0 auto 1.2rem;padding:1rem 1.1rem;border:1px solid #c9d8dd;border-radius:1rem;background:#fff;color:#112b38}
+  .country-directory-heading{display:flex;align-items:end;justify-content:space-between;gap:1.5rem;margin-bottom:.8rem}
+  .country-directory-heading h3{margin:0;color:#112b38;font-size:clamp(1.1rem,2vw,1.5rem);font-weight:600}
+  .country-directory-heading>p{max-width:500px;margin:0;color:#3e5563;font-size:.82rem;line-height:1.45}
+  .country-directory .atlas-eyebrow{margin:0 0 .15rem;color:#2563eb;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase}
+  .country-directory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:.45rem}
+  .country-directory-item{min-width:0;border:1px solid #d6e2ed;border-radius:.7rem;background:#f8fafc}
+  .country-directory-item>summary{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:44px;padding:.55rem .7rem;color:#112b38;cursor:pointer;list-style:none;font-weight:650}
+  .country-directory-item>summary::-webkit-details-marker{display:none}
+  .country-directory-item>summary:after{content:"+";color:#2563eb;font-size:1.05rem;font-weight:600}
+  .country-directory-item[open]>summary:after{content:"−"}
+  .country-directory-item>summary small{color:#3e5563;font-size:.68rem;font-weight:500;white-space:nowrap}
+  .country-directory-item ul{display:grid;gap:.15rem;margin:0;padding:.2rem .45rem .45rem;list-style:none}
+  .country-directory-item a{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;padding:.45rem .5rem;border-radius:.45rem;color:#112b38;text-decoration:none}
+  .country-directory-item a:hover{background:#e3eef0;color:#112b38}
+  .country-directory-item a:focus-visible{outline:3px solid #2563eb;outline-offset:1px}
+  .country-directory-item a small{flex:0 0 auto;color:#3e5563;font-size:.65rem}
+  @media(max-width:650px){.country-directory{padding:.8rem}.country-directory-heading{display:block}.country-directory-heading>p{margin-top:.45rem}.country-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:430px){.country-directory-grid{grid-template-columns:1fr}.country-directory-item a{min-height:40px}}
+  @media(prefers-reduced-motion:no-preference){
+    .atlas-marker.is-selected .atlas-marker-glow{animation:atlas-pulse 2.8s cubic-bezier(.22,1,.36,1) infinite}
+    @keyframes atlas-pulse{0%,100%{fill-opacity:.3;stroke-opacity:.85}50%{fill-opacity:.15;stroke-opacity:.5}}
+  }
+  @media(max-width:560px){.atlas-zoom button{min-width:44px;height:44px}}
+  .journey-atlas.is-zoomed .atlas-map{touch-action:none;cursor:grab}
+  .journey-atlas.is-zoomed .atlas-map.is-panning{cursor:grabbing}
+  .atlas-country-label-toggle{min-height:44px;padding:.45rem .65rem}
+  @media(max-width:560px){
+    .atlas-zoom button{min-width:44px;height:44px}
+    .atlas-country-label-toggle{top:auto;bottom:.6rem;left:.6rem;min-height:44px}
+    .atlas-country-label-toggle input{width:20px;height:20px}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .atlas-marker.is-selected .atlas-marker-glow{animation:atlas-selection-pulse 1.35s cubic-bezier(.22,1,.36,1) 1}
+    @keyframes atlas-selection-pulse{0%{r:6;fill-opacity:.12;stroke-opacity:.55}55%{r:13;fill-opacity:.42;stroke-opacity:1}100%{r:10;fill-opacity:.35;stroke-opacity:1}}
+  }
+  @media(prefers-reduced-motion:reduce){.atlas-marker.is-selected .atlas-marker-glow{animation:none}}
 </style>
