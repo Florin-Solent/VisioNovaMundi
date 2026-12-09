@@ -42,8 +42,13 @@ const routes = mode === 'FULL' ? [...new Set([...fullRoutes, ...changedRoutes])]
 const axePath = resolve('output/release-qa/axe-core/package/axe.min.js');
 const require = createRequire(import.meta.url);
 async function runtime() {
+  if (process.env.VNM_PLAYWRIGHT_MODULE) {
+    const candidate = resolve(process.env.VNM_PLAYWRIGHT_MODULE);
+    const pkg = JSON.parse(await readFile(join(candidate, '..', 'package.json'), 'utf8'));
+    assert.equal(pkg.version, playwrightVersion, `VNM_PLAYWRIGHT_MODULE must point to pinned Playwright ${playwrightVersion}`);
+    return require(candidate);
+  }
   const candidates = [];
-  if (process.env.VNM_PLAYWRIGHT_MODULE) candidates.push(resolve(process.env.VNM_PLAYWRIGHT_MODULE));
   try { candidates.push(require.resolve('playwright')); } catch {}
   const npmCache = execFileSync(process.platform === 'win32' ? 'cmd.exe' : 'npm', process.platform === 'win32' ? ['/d', '/s', '/c', 'npm config get cache'] : ['config', 'get', 'cache'], { encoding: 'utf8' }).trim();
   const cache = join(npmCache, '_npx');

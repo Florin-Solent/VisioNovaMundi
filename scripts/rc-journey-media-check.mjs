@@ -23,9 +23,151 @@ const failures = [], notes = [];
 const fail = (m) => { failures.push(m); console.error('FAIL', m); };
 const note = (m) => { notes.push(m); console.log(m); };
 
+async function waitForStableExpansion(details, label) {
+  return details.evaluate((el, name) => new Promise((resolve, reject) => {
+    const started = performance.now();
+    let previous = -1;
+    let stableFrames = 0;
+    const check = () => {
+      const style = getComputedStyle(el);
+      const rect = el.getBoundingClientRect();
+      const visible = el.open && style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+      const size = rect.height;
+      stableFrames = visible && Math.abs(size - previous) < 0.25 ? stableFrames + 1 : 0;
+      previous = size;
+      if (stableFrames >= 4) return resolve({ height: Number(size.toFixed(2)), elapsedMs: Math.round(performance.now() - started) });
+      if (performance.now() - started > 8000) return reject(new Error(`${name}: expanded details did not reach a visible, stable layout within 8 seconds`));
+      requestAnimationFrame(check);
+    };
+    requestAnimationFrame(check);
+  }), label);
+}
+
+async function waitForDecodedImage(image, label) {
+  await image.scrollIntoViewIfNeeded().catch(() => {});
+  return image.evaluate(async (el, name) => {
+    try {
+      await Promise.race([
+        el.decode(),
+        new Promise((_, reject) => setTimeout(() => reject(new Error(`${name}: image decode timed out after 12 seconds`)), 12000)),
+      ]);
+      return el.complete && el.naturalWidth > 0;
+    } catch (error) {
+      throw new Error(`${name}: ${error.message}`);
+    }
+  }, label);
+}
+
+async function findVisibleYearChoice(page, year) {
+  const choices = await page.locator('[data-year-choice]').all();
+  for (const choice of choices) {
+    if (await choice.getAttribute('data-year-choice') === year && await choice.isVisible()) return choice;
+  }
+  if (page.viewportSize().width <= 680) {
+    const menu = page.locator('.all-years');
+    if (!(await menu.evaluate((el) => el.open))) await menu.locator('summary').click();
+    for (const choice of await page.locator('[data-year-choice]').all()) {
+      if (await choice.getAttribute('data-year-choice') === year && await choice.isVisible()) return choice;
+    }
+  }
+  throw new Error(`Year ${year} has no visible selection control`);
+}
+
+async function selectChapter(page, details, label) {
+  const ids = await details.evaluate((el) => ({
+    year: el.closest('[data-year-panel]')?.getAttribute('data-year-panel'),
+    country: el.closest('[data-country-panel]')?.getAttribute('data-country-panel'),
+  }));
+  if (!ids.year || !ids.country) throw new Error(`${label}: chapter is missing its year or country panel`);
+  const yearChoice = await findVisibleYearChoice(page, ids.year);
+  await yearChoice.click();
+  const yearPanels = await page.locator('[data-year-panel]').all();
+  let yearPanel;
+  for (const panel of yearPanels) if (await panel.getAttribute('data-year-panel') === ids.year) { yearPanel = panel; break; }
+  if (!yearPanel || !(await yearPanel.isVisible())) throw new Error(`${label}: year ${ids.year} was not selected visibly`);
+  const tabs = await yearPanel.locator('[data-country-tab]').all();
+  let countryTab;
+  for (const tab of tabs) if (await tab.getAttribute('data-country-tab') === ids.country && await tab.isVisible()) { countryTab = tab; break; }
+  if (!countryTab) throw new Error(`${label}: country ${ids.country} has no visible tab in ${ids.year}`);
+  await countryTab.click();
+  if (await countryTab.getAttribute('aria-selected') !== 'true') throw new Error(`${label}: country ${ids.country} did not become selected`);
+  if (await details.evaluate((el) => Boolean(el.closest('[data-country-panel]')?.hidden))) throw new Error(`${label}: destination country panel is hidden after selection`);
+  return ids;
+}
+
+async function openFilm(page, src, label, { select = true } = {}) {
+  const buttons = await page.locator('button.film-play[data-film-src]').all();
+  let button;
+  for (const candidate of buttons) if (await candidate.getAttribute('data-film-src') === src) { button = candidate; break; }
+  if (!button) throw new Error(`${label}: film button not found for ${src}`);
+  const details = button.locator('xpath=ancestor::details[contains(concat(" ",normalize-space(@class)," ")," story-details ")][1]');
+  if (select) await selectChapter(page, details, label);
+  else {
+    const visibleState = await button.evaluate((el) => ({ yearHidden: el.closest('[data-year-panel]')?.hidden, countryHidden: el.closest('[data-country-panel]')?.hidden }));
+    if (visibleState.yearHidden || visibleState.countryHidden) throw new Error(`${label}: refusing to play a film in a hidden year/country panel`);
+  }
+  await details.scrollIntoViewIfNeeded();
+  if (!(await details.evaluate((el) => el.open))) await details.locator('summary').click();
+  await waitForStableExpansion(details, `${label} chapter expansion`);
+  // Resolve the unique button again after the panel changes, then require it to be visible before playback.
+  let activeButton;
+  for (const candidate of await page.locator('button.film-play[data-film-src]').all()) {
+    if (await candidate.getAttribute('data-film-src') === src) { activeButton = candidate; break; }
+  }
+  if (!activeButton || !(await activeButton.isVisible())) throw new Error(`${label}: film is not visible inside the active chapter`);
+  await activeButton.scrollIntoViewIfNeeded();
+  const selected = await activeButton.evaluate((el) => ({
+    year: el.closest('[data-year-panel]')?.getAttribute('data-year-panel'),
+    country: el.closest('[data-country-panel]')?.getAttribute('data-country-panel'),
+    yearHidden: el.closest('[data-year-panel]')?.hidden,
+    countryHidden: el.closest('[data-country-panel]')?.hidden,
+    storyOpen: el.closest('details.story-details')?.open,
+  }));
+  if (selected.yearHidden || selected.countryHidden || !selected.storyOpen) throw new Error(`${label}: selected film is not in the visible active story panel`);
+  await activeButton.click();
+  const expectedSrc = new URL(src, base).href;
+  await page.waitForFunction((wanted) => [...document.querySelectorAll('video.film-playing')].some((el) => el.src === wanted), expectedSrc, { timeout: 8000 });
+  let video;
+  for (const candidate of await page.locator('video.film-playing').all()) if (await candidate.evaluate((el) => el.src) === expectedSrc) { video = candidate; break; }
+  if (!video) throw new Error(`${label}: clicked film did not create its video player`);
+  await video.evaluate((el) => new Promise((resolve, reject) => {
+    if (el.error) return reject(new Error(`media error ${el.error.code}`));
+    if (!el.paused && el.readyState >= 2) return resolve();
+    const timer = setTimeout(() => reject(new Error('visible film did not begin playback within 15 seconds')), 15000);
+    el.addEventListener('playing', () => { clearTimeout(timer); resolve(); }, { once: true });
+    el.addEventListener('error', () => { clearTimeout(timer); reject(new Error(`media error ${el.error?.code}`)); }, { once: true });
+  }));
+  const duration = await video.evaluate((el) => el.duration);
+  if (!(duration > 0)) throw new Error(`${label}: film metadata has no valid duration`);
+  await video.evaluate((el) => new Promise((resolve, reject) => {
+    const target = el.duration / 2;
+    const timer = setTimeout(() => reject(new Error(`seek timed out at ${el.currentTime.toFixed(2)}s of ${el.duration.toFixed(2)}s`)), 15000);
+    el.addEventListener('seeked', () => { clearTimeout(timer); resolve(); }, { once: true });
+    el.currentTime = target;
+  }));
+  const seeked = await video.evaluate((el) => el.currentTime);
+  const before = seeked;
+  await video.evaluate((el) => el.play());
+  await video.evaluate((el, start) => new Promise((resolve, reject) => {
+    const started = performance.now();
+    const check = () => {
+      if (el.currentTime > start + 0.15 && !el.paused) return resolve();
+      if (performance.now() - started > 8000) return reject(new Error(`playback clock did not advance from ${start.toFixed(2)}s`));
+      requestAnimationFrame(check);
+    };
+    requestAnimationFrame(check);
+  }), before);
+  return { video, details, ids: selected, duration, seeked, advanced: true };
+}
+
 async function pw() {
+  if (process.env.VNM_PLAYWRIGHT_MODULE) {
+    const candidate = resolve(process.env.VNM_PLAYWRIGHT_MODULE);
+    const pkg = JSON.parse(await readFile(join(candidate, '..', 'package.json'), 'utf8'));
+    assert.equal(pkg.version, PW, `VNM_PLAYWRIGHT_MODULE must point to pinned Playwright ${PW}`);
+    return require(candidate);
+  }
   const c = [];
-  if (process.env.VNM_PLAYWRIGHT_MODULE) c.push(resolve(process.env.VNM_PLAYWRIGHT_MODULE));
   try { c.push(require.resolve('playwright')); } catch {}
   const cache = join(execFileSync(process.platform === 'win32' ? 'cmd.exe' : 'npm', process.platform === 'win32' ? ['/d', '/s', '/c', 'npm config get cache'] : ['config', 'get', 'cache'], { encoding: 'utf8' }).trim(), '_npx');
   if (existsSync(cache)) for (const f of await readdir(cache)) c.push(join(cache, f, 'node_modules', 'playwright', 'index.js'));
@@ -110,27 +252,87 @@ for (const [label, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fal
   let expandedOk = 0, expandedImgs = 0;
   for (const idx of picks) {
     const d = page.locator('details.story-details').nth(idx);
-    await d.evaluate((el) => {
-      // Drive the real UI: choose the chapter's year, then its country tab, then open the story.
-      const yp = el.closest('[data-year-panel]'), cp = el.closest('[data-country-panel]');
-      document.querySelector(`[data-year-choice="${yp.dataset.yearPanel}"]`)?.click();
-      document.querySelector(`[data-year-panel="${yp.dataset.yearPanel}"] [data-country-tab="${cp.dataset.countryPanel}"]`)?.click();
-      el.open = true;
-    });
-    if ((await d.locator('.photo-gallery').count()) && await d.locator('.photo-gallery').first().isHidden().catch(() => false)) fail(`[${label}] expanded gallery ${idx}: panel still hidden after selecting its year and country`);
-    await d.scrollIntoViewIfNeeded().catch(() => {});
-    const imgs = d.locator('.photo-gallery img:not(.backdrop)');
-    const n = await imgs.count();
-    let ok = true;
-    for (let i = 0; i < n; i++) {
-      const im = imgs.nth(i);
-      await im.scrollIntoViewIfNeeded().catch(() => {});
-      const loaded = await im.evaluate((el) => new Promise((r) => { const t = setTimeout(() => r(false), 12000); const done = () => { clearTimeout(t); r(el.naturalWidth > 0); }; el.complete ? done() : (el.onload = done, el.onerror = () => { clearTimeout(t); r(false); }); }));
-      expandedImgs++; if (!loaded) ok = false;
+    try {
+      await selectChapter(page, d, `[${label}] gallery ${idx}`);
+      await d.scrollIntoViewIfNeeded();
+      if (!(await d.evaluate((el) => el.open))) await d.locator('summary').click();
+      const galleries = d.locator('.photo-gallery');
+      const galleryCount = await galleries.count();
+      let ok = true;
+      for (let g = 0; g < galleryCount; g++) {
+        const gallery = galleries.nth(g);
+        await waitForStableExpansion(d, `[${label}] gallery ${idx} details`);
+        const visible = await gallery.isVisible();
+        if (!visible) throw new Error('gallery is not visible after the chapter reached a stable expanded state');
+        const imgs = gallery.locator('img:not(.backdrop)');
+        for (let i = 0, n = await imgs.count(); i < n; i++) {
+          const decoded = await waitForDecodedImage(imgs.nth(i), `[${label}] gallery ${idx} image ${g + 1}.${i + 1}`);
+          expandedImgs++;
+          if (!decoded) ok = false;
+        }
+      }
+      if (galleryCount && ok) expandedOk++;
+      else if (!galleryCount) note(`[${label}] chapter ${idx} has no gallery to expand`);
+      else if (!ok) throw new Error('one or more photographs failed to decode');
+    } catch (error) {
+      fail(`[${label}] expanded gallery ${idx}: ${error.message}`);
     }
-    if (ok) expandedOk++; else fail(`[${label}] expanded gallery ${idx}: image did not load on expand`);
   }
   note(`[${label}] expanded galleries loaded lazily: ${expandedOk}/${picks.length} chapters, ${expandedImgs} images`);
+
+  // Exercise an interrupted collapse/reopen and keyboard lightbox navigation on a real selected chapter.
+  try {
+    const detailsWithPhotographs = await page.locator('details.story-details').evaluateAll((items) => items.map((item, index) => ({
+      index,
+      photos: item.querySelectorAll('.photo-gallery button.photo-open[data-lightbox-src]').length,
+    })).filter((item) => item.photos > 0));
+    if (!detailsWithPhotographs.length) throw new Error('no destination gallery contains a keyboard-accessible photograph');
+    const activeDetails = page.locator('details.story-details').nth(detailsWithPhotographs.at(-1).index);
+    await selectChapter(page, activeDetails, `[${label}] rapid gallery toggle`);
+    await activeDetails.scrollIntoViewIfNeeded();
+    const summary = activeDetails.locator('summary');
+    if (!(await activeDetails.evaluate((el) => el.open))) await summary.click();
+    const galleries = activeDetails.locator('.photo-gallery');
+    if (await galleries.count()) {
+      await waitForStableExpansion(activeDetails, `[${label}] initial gallery`);
+      await summary.press('Enter');
+      await summary.press('Enter');
+      await waitForStableExpansion(activeDetails, `[${label}] interrupted gallery transition`);
+      if (!(await activeDetails.evaluate((el) => el.open))) throw new Error('chapter did not reopen after rapid collapse and expansion');
+      const firstPhoto = activeDetails.locator('.photo-gallery button.photo-open[data-lightbox-src]').first();
+      const galleryImages = activeDetails.locator('.photo-gallery button.photo-open[data-lightbox-src]');
+      await firstPhoto.waitFor({ state: 'visible', timeout: 8000 });
+      await firstPhoto.scrollIntoViewIfNeeded();
+      await firstPhoto.focus();
+      await page.keyboard.press('Enter');
+      const dialog = page.locator('[data-photo-dialog]');
+      await page.waitForFunction(() => document.querySelector('[data-photo-dialog]')?.open === true, undefined, { timeout: 5000 });
+      await page.waitForFunction(() => {
+        const image = document.querySelector('[data-photo-dialog] [data-dialog-image]');
+        return image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0;
+      }, undefined, { timeout: 12000 });
+      const photoScope = activeDetails.locator('xpath=ancestor::article[@data-destination-card][1]');
+      const scopedPhotos = photoScope.locator('button.photo-open[data-lightbox-src]');
+      if (await scopedPhotos.count() > 1) {
+        const ends = await scopedPhotos.evaluateAll((buttons) => ({
+          first: buttons[0]?.getAttribute('data-lightbox-src') || '',
+          last: buttons.at(-1)?.getAttribute('data-lightbox-src') || '',
+        }));
+        await page.keyboard.press('End');
+        await page.waitForFunction((wanted) => document.querySelector('[data-photo-dialog] [data-dialog-image]')?.src === wanted, new URL(ends.last, base).href, { timeout: 5000 });
+        await page.keyboard.press('Home');
+        await page.waitForFunction((wanted) => document.querySelector('[data-photo-dialog] [data-dialog-image]')?.src === wanted, new URL(ends.first, base).href, { timeout: 5000 });
+        await page.keyboard.press('End');
+        await page.keyboard.press('Home');
+        await page.waitForFunction((wanted) => document.querySelector('[data-photo-dialog] [data-dialog-image]')?.src === wanted, new URL(ends.first, base).href, { timeout: 5000 });
+      }
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => document.querySelector('[data-photo-dialog]')?.open === false, undefined, { timeout: 5000 });
+      note(`[${label}] gallery rapid toggle, keyboard activation, lightbox decode and Home/End navigation passed`);
+    }
+  } catch (error) {
+    fail(`[${label}] gallery keyboard/rapid-transition check: ${error.message}`);
+  }
 
   // Galleries: force-load every image and check it decodes; all must be from the manifest.
   const gal = await page.evaluate(async (__PART__) => {
@@ -168,23 +370,111 @@ for (const [label, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fal
   note(`[${label}] Range/MIME OK for ${seekOk}/${allFilms.size} films`);
   const sample = [...films].filter((_, i, a) => i % Math.max(1, Math.floor(a.length / 10)) === 0).slice(0, 10);
   let played = 0;
+  let firstVisibleVideo;
+  let lastVisibleVideo;
   for (const src of sample) {
-    const r = await page.evaluate(async (s) => {
-      const btn = [...document.querySelectorAll('button.film-play')].find((b) => b.dataset.filmSrc === s);
-      btn.closest('details')?.setAttribute('open', ''); const parent = btn.parentElement; btn.scrollIntoView({ block: 'center' }); btn.click();
-      const v = await new Promise((ok, no) => { const t = setTimeout(() => no(new Error('no video element')), 8000); const i = setInterval(() => { const x = parent.querySelector('video.film-playing'); if (x) { clearInterval(i); clearTimeout(t); ok(x); } }, 50); });
-      await new Promise((ok, no) => { if (v.readyState >= 1) return ok(); v.onloadedmetadata = ok; v.onerror = () => no(new Error('media error ' + v.error?.code)); setTimeout(() => no(new Error('metadata timeout')), 15000); });
-      const duration = v.duration; v.muted = true;
-      v.currentTime = duration / 2;
-      await new Promise((ok, no) => { v.onseeked = ok; setTimeout(() => no(new Error(`seek timeout (readyState ${v.readyState}, network ${v.networkState}, buffered ${v.buffered.length ? v.buffered.end(0).toFixed(1) : 0}s, duration ${duration})`)), 15000); });
-      const seeked = v.currentTime; const before = v.currentTime;
-      await v.play(); await new Promise((o) => setTimeout(o, 1200));
-      const advanced = v.currentTime > before; v.pause();
-      return { duration, seeked, advanced };
-    }, src).catch((e) => ({ error: String(e) }));
-    if (r.error || !(r.duration > 0) || Math.abs(r.seeked - r.duration / 2) > 1 || !r.advanced) fail(`[${label}] playback ${src}: ${JSON.stringify(r)}`); else played++;
+    try {
+      const result = await openFilm(page, src, `[${label}] playback ${src}`);
+      await result.video.evaluate((el) => { el.muted = true; });
+      const activeCount = await page.locator('video.film-playing').evaluateAll((videos) => videos.filter((el) => !el.paused && !el.ended).length);
+      if (activeCount !== 1) throw new Error(`expected exactly one active video after visible playback; found ${activeCount}`);
+      if (Math.abs(result.seeked - result.duration / 2) > 1) throw new Error(`seek settled at ${result.seeked.toFixed(2)}s, expected midpoint of ${result.duration.toFixed(2)}s`);
+      if (!firstVisibleVideo) firstVisibleVideo = result;
+      lastVisibleVideo = result;
+      played++;
+    } catch (error) {
+      fail(`[${label}] playback ${src}: ${error.message}`);
+    }
   }
   note(`[${label}] browser playback + seek OK for ${played}/${sample.length} sampled films`);
+
+  try {
+    const pair = await page.evaluate(() => {
+      for (const details of document.querySelectorAll('details.story-details')) {
+        const buttons = [...details.querySelectorAll('button.film-play[data-film-src]')];
+        if (buttons.length >= 2) return {
+          year: details.closest('[data-year-panel]')?.getAttribute('data-year-panel'),
+          country: details.closest('[data-country-panel]')?.getAttribute('data-country-panel'),
+          first: buttons[0].dataset.filmSrc,
+          second: buttons[1].dataset.filmSrc,
+        };
+      }
+      return null;
+    });
+    if (pair) {
+      const first = await openFilm(page, pair.first, `[${label}] single-active first film`);
+      const second = await openFilm(page, pair.second, `[${label}] single-active second film`, { select: false });
+      const firstPaused = await first.video.evaluate((el) => el.paused);
+      const activeCount = await page.locator('video.film-playing').evaluateAll((videos) => videos.filter((el) => !el.paused && !el.ended).length);
+      if (!firstPaused || activeCount !== 1) throw new Error(`expected first film paused and one active film; firstPaused=${firstPaused}, active=${activeCount}`);
+      lastVisibleVideo = second;
+      note(`[${label}] single-active behaviour passed with two films in the same visible story`);
+    } else {
+      note(`[${label}] no destination story contains two film buttons; active-count assertion remains covered for every sampled chapter`);
+    }
+  } catch (error) {
+    fail(`[${label}] single-active-video behaviour: ${error.message}`);
+  }
+
+  if (lastVisibleVideo) {
+    try {
+      // Selecting a different year hides the actual playing chapter; the visibility guard must pause it.
+      const currentYear = lastVisibleVideo.ids.year;
+      const choices = await page.locator('[data-year-choice]').all();
+      let nextYear;
+      for (const choice of choices) {
+        const year = await choice.getAttribute('data-year-choice');
+        if (year && year !== currentYear && await choice.isVisible()) { nextYear = year; break; }
+      }
+      if (!nextYear && page.viewportSize().width <= 680) {
+        const menu = page.locator('.all-years');
+        if (!(await menu.evaluate((el) => el.open))) await menu.locator('summary').click();
+        for (const choice of await page.locator('[data-year-choice]').all()) {
+          const year = await choice.getAttribute('data-year-choice');
+          if (year && year !== currentYear && await choice.isVisible()) { nextYear = year; break; }
+        }
+      }
+      if (!nextYear) throw new Error('could not find a different visible year to hide the active chapter');
+      await (await findVisibleYearChoice(page, nextYear)).click();
+      await lastVisibleVideo.video.evaluate((el) => new Promise((resolve, reject) => {
+        if (el.paused) return resolve();
+        const timer = setTimeout(() => reject(new Error('video remained playing after its year panel was hidden')), 5000);
+        el.addEventListener('pause', () => { clearTimeout(timer); resolve(); }, { once: true });
+      }));
+      if (!(await lastVisibleVideo.video.evaluate((el) => el.paused))) throw new Error('hidden video is not paused');
+      note(`[${label}] hidden-video pause passed after selecting year ${nextYear}`);
+    } catch (error) {
+      fail(`[${label}] hidden-video pause: ${error.message}`);
+    }
+
+    try {
+      // This error is injected by the test. It proves retry UI/reload wiring; it is not counted as a natural media failure.
+      await selectChapter(page, lastVisibleVideo.details, `[${label}] retry visibility`);
+      await lastVisibleVideo.details.scrollIntoViewIfNeeded();
+      await lastVisibleVideo.video.scrollIntoViewIfNeeded();
+      if (!(await lastVisibleVideo.video.isVisible())) throw new Error('retry test video is not visible in its selected chapter');
+      await lastVisibleVideo.video.evaluate((el) => el.dispatchEvent(new Event('error')));
+      const frame = lastVisibleVideo.video.locator('xpath=ancestor::figure[1]');
+      const status = frame.locator('[data-clip-status]');
+      const retry = frame.locator('button[data-clip-retry]');
+      await retry.waitFor({ state: 'visible', timeout: 3000 });
+      const statusText = await status.textContent();
+      if (!/retry/i.test(statusText || '')) throw new Error(`synthetic error status is not actionable: ${statusText}`);
+      await retry.click();
+      await lastVisibleVideo.video.evaluate((el) => new Promise((resolve, reject) => {
+        if (!el.paused && el.readyState >= 2 && !el.error) return resolve();
+        const timer = setTimeout(() => reject(new Error(`retry did not resume media (readyState ${el.readyState}, error ${el.error?.code || 'none'})`)), 15000);
+        el.addEventListener('playing', () => { clearTimeout(timer); resolve(); }, { once: true });
+        el.addEventListener('error', () => { clearTimeout(timer); reject(new Error(`retry media error ${el.error?.code}`)); }, { once: true });
+      }));
+      if (!new URL(await lastVisibleVideo.video.getAttribute('src'), base).searchParams.has('retry')) throw new Error('retry did not issue a cache-busted media request');
+      if (await retry.isVisible() || await status.isVisible()) throw new Error('retry success did not clear the error UI');
+      note(`[${label}] synthetic film error/retry passed; no natural media error was injected by the browser`);
+      await lastVisibleVideo.video.evaluate((el) => el.pause());
+    } catch (error) {
+      fail(`[${label}] synthetic film retry: ${error.message}`);
+    }
+  }
   if (axeSrc) {
     await page.addScriptTag({ content: axeSrc });
     const ax = await page.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] })).violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}(${v.nodes.length}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ') + ' :: ' + (n.any[0]?.message || n.failureSummary || '').slice(0, 160)).join(' | ')}`));
@@ -194,6 +484,58 @@ for (const [label, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fal
   if (errs.length) fail(`[${label}] console errors: ${errs.slice(0, 3).join(' | ')}`);
   await ctx.close();
 }
+
+// Reduced-motion mobile selection and gallery expansion, kept focused so the full media scan stays comparable.
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(base + '/journey/', { waitUntil: 'load', timeout: 60000 });
+    const reduced = await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (!reduced) throw new Error('browser did not enable prefers-reduced-motion: reduce');
+    const detailsList = await page.locator('details.story-details').all();
+    let target;
+    for (const details of detailsList) if (await details.locator('.photo-gallery img:not(.backdrop)').count()) { target = details; break; }
+    if (!target) throw new Error('no destination gallery available for reduced-motion verification');
+    const ids = await target.evaluate((el) => ({ year: el.closest('[data-year-panel]')?.dataset.yearPanel, country: el.closest('[data-country-panel]')?.dataset.countryPanel }));
+    const menu = page.locator('.all-years');
+    if (!(await menu.evaluate((el) => el.open))) await menu.locator('summary').click();
+    const yearChoice = await findVisibleYearChoice(page, ids.year);
+    await yearChoice.click();
+    const menuState = await menu.evaluate((el) => ({ open: el.open, focus: document.activeElement === el.querySelector('summary') }));
+    if (menuState.open || !menuState.focus) throw new Error(`mobile year menu did not close and restore summary focus: ${JSON.stringify(menuState)}`);
+    let panel;
+    for (const candidate of await page.locator('[data-year-panel]').all()) if (await candidate.getAttribute('data-year-panel') === ids.year) { panel = candidate; break; }
+    if (!panel || !(await panel.isVisible())) throw new Error(`mobile year ${ids.year} panel did not become visible`);
+    const tabList = await panel.locator('[data-country-tab]').all();
+    let countryTab;
+    for (const tab of tabList) if (await tab.getAttribute('data-country-tab') === ids.country && await tab.isVisible()) { countryTab = tab; break; }
+    if (!countryTab) throw new Error(`mobile country ${ids.country} was not available after selecting ${ids.year}`);
+    await countryTab.click();
+    await target.scrollIntoViewIfNeeded();
+    if (!(await target.evaluate((el) => el.open))) await target.locator('summary').click();
+    await waitForStableExpansion(target, '[mobile reduced-motion] gallery expansion');
+    const motion = await target.evaluate((el) => ({
+      duration: getComputedStyle(el, '::details-content').transitionDuration,
+      open: el.open,
+      yearHidden: el.closest('[data-year-panel]')?.hidden,
+      countryHidden: el.closest('[data-country-panel]')?.hidden,
+    }));
+    if (!motion.open || motion.yearHidden || motion.countryHidden || motion.duration.split(',').some((value) => parseFloat(value) > 0)) throw new Error(`reduced-motion gallery state is incorrect: ${JSON.stringify(motion)}`);
+    const gallery = target.locator('.photo-gallery').first();
+    await waitForStableExpansion(target, '[mobile reduced-motion] visible gallery');
+    for (let i = 0, count = await gallery.locator('img:not(.backdrop)').count(); i < count; i++) {
+      const decoded = await waitForDecodedImage(gallery.locator('img:not(.backdrop)').nth(i), `[mobile reduced-motion] image ${i + 1}`);
+      if (!decoded) throw new Error(`gallery image ${i + 1} was not decoded`);
+    }
+    note('[mobile reduced-motion] year-menu close/focus, gallery expansion, and decoded photographs passed with zero transition duration');
+  } catch (error) {
+    fail(`[mobile reduced-motion] focused gallery check: ${error.message}`);
+  } finally {
+    await ctx.close();
+  }
+}
+
 await browser.close(); if (!HOSTED) server.close();
 console.log(failures.length ? `\nRC MEDIA CHECK FAILED (${failures.length})` : '\nRC MEDIA CHECK PASSED');
 process.exit(failures.length ? 1 : 0);

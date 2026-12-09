@@ -1054,11 +1054,13 @@ const featuredFilms = [
   .finale-route circle{fill:#fff;opacity:1;transform-box:fill-box;transform-origin:center}.finale-route .wp--end{filter:drop-shadow(0 0 8px #8fb8ff)}
   @keyframes draw{from{stroke-dashoffset:1}}@keyframes wp-in{from{opacity:0;transform:scale(.3)}}
   .journey-close .finale-beginning{max-width:34ch;margin:.8rem auto 0;font:italic 400 clamp(1.25rem,2.4vw,1.75rem)/1.5 var(--j-serif);color:#fff}
-  .act-rail{position:fixed;z-index:30;right:1rem;top:50%;display:none;flex-direction:column;gap:.55rem;transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .4s}
+  .act-rail{position:fixed;z-index:30;right:max(1rem,calc((100vw - 1320px)/2 - 1rem));top:50%;display:none;flex-direction:column;gap:.35rem;padding:.45rem .4rem;border:1px solid #6f9be0;border-radius:999px;background:#071a31f5;box-shadow:0 12px 32px #05142366;backdrop-filter:blur(12px);transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .4s}
   .act-rail.is-on{opacity:1;pointer-events:auto}
-  .act-rail a{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;color:#6f8aa8;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-decoration:none}
-  .act-rail a em{max-width:0;overflow:hidden;white-space:nowrap;font-style:normal;transition:max-width .3s;text-transform:uppercase}
-  .act-rail a:hover em,.act-rail a.is-current em{max-width:8rem}
+  .act-rail a{display:flex;min-height:2rem;align-items:center;justify-content:flex-end;gap:.45rem;border-radius:999px;color:#eaf2ff;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-decoration:none}
+  .act-rail a em{box-sizing:content-box;max-width:0;overflow:hidden;padding:0;border-radius:.4rem;background:#0b1f3a;color:#f8fbff;opacity:0;white-space:nowrap;font-style:normal;transition:max-width .45s var(--j-ease),padding .25s var(--j-ease),opacity .2s ease;text-transform:uppercase}
+  .act-rail a:hover em,.act-rail a:focus-visible em{max-width:8rem;padding:.45rem .6rem;opacity:1}
+  .act-rail a:focus-visible{outline:3px solid #ffd166;outline-offset:3px;z-index:1}
+  .act-rail a:hover span,.act-rail a:focus-visible span{transform:scale(1.05)}
   .act-rail a span{display:grid;place-items:center;min-width:2rem;height:2rem;border:1px solid currentColor;border-radius:50%;background:#0b1f3add;backdrop-filter:blur(4px)}
   .act-rail a.is-current{color:#fff}.act-rail a.is-current span{background:#1d4ed8;border-color:#1d4ed8}
   @media(min-width:1280px){.act-rail{display:flex}}
@@ -1075,7 +1077,7 @@ const featuredFilms = [
   .photo-open{position:relative;overflow:clip}
   .journey-progress{background:#8fb8ff2e}
   .journey-progress b{position:absolute;top:0;width:2px;height:100%;margin-left:-1px;background:#0b1f3a99}
-  .act-rail a em{transition:max-width .45s var(--j-ease)}
+  .act-rail a em{transition:max-width .45s var(--j-ease),padding .25s var(--j-ease),opacity .2s ease}
   .act-rail a span{border:2px solid transparent;background:linear-gradient(#0b1f3a,#0b1f3a) padding-box,conic-gradient(#8fb8ff calc(var(--p,0)*1turn),#3a5473 0) border-box;transition:transform .3s var(--j-ease)}
   .act-rail a.is-current span{border-color:transparent;background:linear-gradient(#1d4ed8,#1d4ed8) padding-box,conic-gradient(#fff calc(var(--p,0)*1turn),#6f9be0 0) border-box;transform:scale(1.08)}
   .act-bridge:before{content:"";display:block;width:1px;height:clamp(40px,8vh,70px);background:linear-gradient(#6f9be000,#6f9be0);transform-origin:50% 0;transition:transform 1.1s var(--j-ease)}
@@ -1170,11 +1172,15 @@ const featuredFilms = [
     .country-tabs{max-width:100%;overscroll-behavior-x:contain}
     .motion-section{padding-inline:1rem}
   }
+  @media(min-width:1280px){
+    .motion-section{padding-right:max(14.5rem,calc(50vw - 28.625rem))}
+  }
   @media(prefers-reduced-motion:reduce){
     .journey-intro .journey-hero-image{animation:none}
     .journey-documentary::after{transition:none}
     .journey-documentary .motion-card.is-playing,.journey-documentary .destination-card.is-playing{transform:none}
     .story-details::details-content{transition:none!important}
+    .act-rail,.act-rail a em,.act-rail a span{transition:none!important}
   }
 </style>
 
